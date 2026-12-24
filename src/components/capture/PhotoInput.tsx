@@ -1,7 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AlertTriangle, Camera, Image as ImageIcon, Loader2, RefreshCw, Upload, X } from "lucide-react";
+import {
+  AlertTriangle,
+  Camera,
+  Check,
+  Image as ImageIcon,
+  Loader2,
+  RefreshCw,
+  Upload,
+  Video,
+  X,
+} from "lucide-react";
 import { compressDataUrl, compressFileToDataUrl } from "@/lib/client-utils";
 
 type PhotoInputProps = {
@@ -13,9 +23,10 @@ type PhotoInputProps = {
 
 function cameraErrorMessage(error: unknown): string {
   if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
-    return "Camera access is unavailable in this browser or preview. Open the app in a new tab, or upload a photograph instead.";
+    return "Camera access is unavailable in this browser or preview. Open the app in a new tab over HTTPS or localhost, or upload a photograph instead.";
   }
-  const name = typeof error === "object" && error !== null && "name" in error ? String((error as { name: unknown }).name) : "";
+  const name =
+    typeof error === "object" && error !== null && "name" in error ? String((error as { name: unknown }).name) : "";
   if (name === "NotAllowedError" || name === "PermissionDeniedError" || name === "SecurityError") {
     return "Camera permission was denied. Allow camera access in your browser settings, or upload a photograph instead.";
   }
@@ -28,7 +39,7 @@ function cameraErrorMessage(error: unknown): string {
   if (name === "OverconstrainedError") {
     return "The requested camera settings are not supported. Upload a photograph instead.";
   }
-  return "Camera access failed. Your browser or preview may block camera access — open the app in a new tab or upload a photograph instead.";
+  return "Camera access failed. Your browser or preview may block camera access — open the app in a new tab over HTTPS or localhost, or upload a photograph instead.";
 }
 
 export function PhotoInput({ value, onChange, disabled = false, idPrefix = "photo" }: PhotoInputProps) {
@@ -37,6 +48,7 @@ export function PhotoInput({ value, onChange, disabled = false, idPrefix = "phot
   const streamRef = useRef<MediaStream | null>(null);
 
   const [cameraOpen, setCameraOpen] = useState(false);
+  const [captured, setCaptured] = useState<string | null>(null);
   const [cameraReady, setCameraReady] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
@@ -53,8 +65,10 @@ export function PhotoInput({ value, onChange, disabled = false, idPrefix = "phot
     }
   }, []);
 
+  // Start / stop the live stream. Stopping happens whenever the camera is
+  // closed, a photo has been captured, or the component unmounts (page leave).
   useEffect(() => {
-    if (!cameraOpen) {
+    if (!cameraOpen || captured) {
       stopStream();
       setCameraReady(false);
       return;
@@ -100,9 +114,48 @@ export function PhotoInput({ value, onChange, disabled = false, idPrefix = "phot
       cancelled = true;
       stopStream();
     };
-  }, [cameraOpen, cameraAttempt, stopStream]);
+  }, [cameraOpen, captured, cameraAttempt, stopStream]);
 
-  useEffect(() => stopStream, [stopStream]);
+  // Guarantee tracks are released if the tab is closed or hidden away.
+  useEffect(() => {
+    const release = () => stopStream();
+    window.addEventListener("pagehide", release);
+    window.addEventListener("beforeunload", release);
+    return () => {
+      window.removeEventListener("pagehide", release);
+      window.removeEventListener("beforeunload", release);
+      stopStream();
+    };
+  }, [stopStream]);
+
+  const openCamera = () => {
+    setFileError(null);
+    setCameraError(null);
+    setCaptured(null);
+    setCameraOpen(true);
+  };
+
+  const closeCamera = () => {
+    stopStream();
+    setCaptured(null);
+    setCameraReady(false);
+    setCameraError(null);
+    setCameraOpen(false);
+  };
+
+  const retake = () => {
+    setCaptured(null);
+    setCameraError(null);
+    setCameraAttempt((n) => n + 1);
+  };
+
+  const useCapturedPhoto = () => {
+    if (!captured) return;
+    onChange(captured);
+    setCaptured(null);
+    setCameraOpen(false);
+    stopStream();
+  };
 
   const handleFile = async (file: File | undefined) => {
     if (!file) return;
@@ -135,8 +188,10 @@ export function PhotoInput({ value, onChange, disabled = false, idPrefix = "phot
       ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
       const raw = canvas.toDataURL("image/jpeg", 0.92);
       const compressed = await compressDataUrl(raw);
-      onChange(compressed);
-      setCameraOpen(false);
+      setCaptured(compressed);
+      // Capture completed — stop the camera immediately.
+      stopStream();
+      setCameraReady(false);
     } catch {
       setCameraError("The photograph could not be captured. Please try again or upload a file.");
     } finally {
@@ -162,13 +217,9 @@ export function PhotoInput({ value, onChange, disabled = false, idPrefix = "phot
 
       {value ? (
         <div className="panel-soft relative overflow-hidden p-3">
-          <div className="relative overflow-hidden rounded-xl border border-cyan-400/10 bg-black/50">
+          <div className="relative overflow-hidden rounded-xl border border-white/10 bg-black/40">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={value}
-              alt="Selected photograph preview"
-              className="mx-auto max-h-[360px] w-full object-contain"
-            />
+            <img src={value} alt="Selected photograph preview" className="mx-auto max-h-[360px] w-full object-contain" />
             <button
               type="button"
               onClick={() => {
@@ -176,23 +227,23 @@ export function PhotoInput({ value, onChange, disabled = false, idPrefix = "phot
                 setFileError(null);
               }}
               disabled={disabled || busy}
-              className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-black/65 text-slate-200 backdrop-blur transition hover:border-rose-300/40 hover:text-rose-200 disabled:opacity-50"
+              className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-black/60 text-slate-200 backdrop-blur transition hover:border-red-300/40 hover:text-red-200 disabled:opacity-50"
               aria-label="Remove photograph"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-            <p className="inline-flex items-center gap-1.5 text-xs text-emerald-300/90">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            <p className="inline-flex items-center gap-1.5 text-xs text-blue-300/90">
+              <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
               Photograph ready — compressed in your browser for upload
             </p>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={disabled || busy}
-                className="btn-ghost border border-cyan-400/15"
+                className="btn-ghost border border-white/10"
               >
                 <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                 Replace
@@ -200,22 +251,48 @@ export function PhotoInput({ value, onChange, disabled = false, idPrefix = "phot
               <button
                 type="button"
                 onClick={() => {
-                  setCameraError(null);
                   onChange(null);
-                  setCameraOpen(true);
+                  openCamera();
                 }}
                 disabled={disabled || busy}
-                className="btn-ghost border border-cyan-400/15"
+                className="btn-ghost border border-white/10"
               >
                 <Camera className="h-3.5 w-3.5" aria-hidden="true" />
-                Use camera
+                Retake with Camera
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : cameraOpen && captured ? (
+        <div className="panel-soft p-3">
+          <div className="relative overflow-hidden rounded-xl border border-blue-400/20 bg-black/40">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={captured} alt="Captured photograph preview" className="mx-auto max-h-[380px] w-full object-contain" />
+            <span className="absolute left-2 top-2 rounded-full border border-blue-300/30 bg-black/60 px-2.5 py-1 text-[10px] tracking-wider text-blue-100 backdrop-blur">
+              CAPTURED PHOTOGRAPH
+            </span>
+          </div>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs text-slate-400">Review the captured photo, then use it for face processing.</p>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" onClick={closeCamera} className="btn-ghost border border-white/10" disabled={busy}>
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
+                Close Camera
+              </button>
+              <button type="button" onClick={retake} className="btn-secondary px-3 py-2 text-xs" disabled={busy}>
+                <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                Retake Photo
+              </button>
+              <button type="button" onClick={useCapturedPhoto} className="btn-primary px-3 py-2 text-xs" disabled={busy}>
+                <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                Use This Photo
               </button>
             </div>
           </div>
         </div>
       ) : cameraOpen ? (
         <div className="panel-soft p-3">
-          <div className="relative overflow-hidden rounded-xl border border-cyan-400/15 bg-black">
+          <div className="relative overflow-hidden rounded-xl border border-blue-400/20 bg-black">
             <video
               ref={videoRef}
               autoPlay
@@ -225,19 +302,27 @@ export function PhotoInput({ value, onChange, disabled = false, idPrefix = "phot
               aria-label="Live camera preview"
             />
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-              <div className="h-[78%] w-[46%] rounded-[50%] border border-cyan-300/35 shadow-[0_0_0_9999px_rgba(2,6,16,0.34)]" />
-              <div className="animate-scan absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/80 to-transparent" />
+              <div className="h-[78%] w-[46%] rounded-[50%] border border-blue-300/40 shadow-[0_0_0_9999px_rgba(2,6,16,0.34)]" />
+              <div className="animate-scan absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-blue-400/80 to-transparent" />
             </div>
             {!cameraReady && !cameraError && (
-              <div className="absolute inset-0 flex items-center justify-center gap-2 bg-[#04070f]/70 text-sm text-cyan-100">
+              <div className="absolute inset-0 flex items-center justify-center gap-2 bg-[#0b0d11]/70 text-sm text-blue-100">
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                 Starting camera…
+              </div>
+            )}
+            {cameraError && (
+              <div className="absolute inset-0 flex items-center justify-center p-4 text-center text-sm text-red-100">
+                Camera unavailable
               </div>
             )}
           </div>
 
           {cameraError && (
-            <div role="alert" className="mt-3 flex items-start gap-2 rounded-xl border border-rose-400/25 bg-rose-500/10 p-3 text-xs leading-relaxed text-rose-100">
+            <div
+              role="alert"
+              className="mt-3 flex items-start gap-2 rounded-xl border border-red-400/25 bg-red-500/10 p-3 text-xs leading-relaxed text-red-100"
+            >
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <div>
                 <p>{cameraError}</p>
@@ -245,19 +330,19 @@ export function PhotoInput({ value, onChange, disabled = false, idPrefix = "phot
                   <button
                     type="button"
                     onClick={() => setCameraAttempt((n) => n + 1)}
-                    className="rounded-md border border-rose-300/30 px-2.5 py-1 text-rose-100 transition hover:bg-rose-400/15"
+                    className="rounded-md border border-red-300/30 px-2.5 py-1 text-red-100 transition hover:bg-red-400/15"
                   >
-                    Retry camera
+                    Retry Camera
                   </button>
                   <button
                     type="button"
                     onClick={() => {
-                      setCameraOpen(false);
+                      closeCamera();
                       fileInputRef.current?.click();
                     }}
-                    className="rounded-md border border-cyan-300/25 px-2.5 py-1 text-cyan-100 transition hover:bg-cyan-400/10"
+                    className="rounded-md border border-blue-300/25 px-2.5 py-1 text-blue-100 transition hover:bg-blue-400/10"
                   >
-                    Upload instead
+                    Upload Instead
                   </button>
                 </div>
               </div>
@@ -266,14 +351,10 @@ export function PhotoInput({ value, onChange, disabled = false, idPrefix = "phot
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
             <p className="text-xs text-slate-400">Centre your face in the oval. Only one face should be visible.</p>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() => setCameraOpen(false)}
-                className="btn-secondary px-3 py-2 text-xs"
-                disabled={busy}
-              >
-                Cancel
+            <div className="flex flex-wrap gap-2">
+              <button type="button" onClick={closeCamera} className="btn-secondary px-3 py-2 text-xs" disabled={busy}>
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
+                Close Camera
               </button>
               <button
                 type="button"
@@ -281,26 +362,34 @@ export function PhotoInput({ value, onChange, disabled = false, idPrefix = "phot
                 className="btn-primary px-3 py-2 text-xs"
                 disabled={busy || !cameraReady || Boolean(cameraError)}
               >
-                {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : <Camera className="h-3.5 w-3.5" aria-hidden="true" />}
-                Capture Photograph
+                {busy ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                ) : (
+                  <Camera className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+                Capture Photo
               </button>
             </div>
           </div>
         </div>
       ) : (
-        <div className="rounded-xl border border-dashed border-cyan-400/20 bg-[#040b17]/60 p-5">
+        <div className="rounded-xl border border-dashed border-blue-400/25 bg-white/[0.03] p-5 backdrop-blur">
           <div className="flex flex-col items-center text-center">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-300/20 bg-cyan-400/[0.07] text-cyan-300">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-blue-300/25 bg-blue-500/10 text-blue-200">
               {busy ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> : <ImageIcon className="h-5 w-5" aria-hidden="true" />}
             </span>
             <p className="mt-3 text-sm font-medium text-slate-200">
-              {busy ? "Preparing photograph…" : "Upload a photograph or capture with your camera"}
+              {busy ? "Preparing photograph…" : "Open your camera or upload a photograph"}
             </p>
             <p className="mt-1 max-w-md text-xs leading-relaxed text-slate-500">
               Exactly one front-facing face, well lit. JPEG, PNG or WebP. The original photo is processed in memory and
               never stored.
             </p>
             <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+              <button type="button" onClick={openCamera} disabled={disabled || busy} className="btn-primary">
+                <Video className="h-4 w-4" aria-hidden="true" />
+                Open Camera
+              </button>
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
@@ -310,25 +399,13 @@ export function PhotoInput({ value, onChange, disabled = false, idPrefix = "phot
                 <Upload className="h-4 w-4" aria-hidden="true" />
                 Upload Photograph
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setCameraError(null);
-                  setCameraOpen(true);
-                }}
-                disabled={disabled || busy}
-                className="btn-secondary"
-              >
-                <Camera className="h-4 w-4" aria-hidden="true" />
-                Capture Photograph Using Camera
-              </button>
             </div>
           </div>
         </div>
       )}
 
       {fileError && (
-        <p role="alert" className="mt-2 flex items-start gap-1.5 text-xs leading-relaxed text-rose-300">
+        <p role="alert" className="mt-2 flex items-start gap-1.5 text-xs leading-relaxed text-red-300">
           <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           {fileError}
         </p>

@@ -93,7 +93,7 @@ export default function VerifyPage() {
           <form onSubmit={handleSubmit} noValidate className="space-y-5">
             <div>
               <label htmlFor="verify-user-id" className="mb-1.5 block text-sm font-medium text-slate-200">
-                Registered User ID <span className="text-cyan-300">*</span>
+                Registered User ID <span className="text-blue-300">*</span>
               </label>
               <input
                 id="verify-user-id"
@@ -111,7 +111,7 @@ export default function VerifyPage() {
                 className="input-field mono tracking-[0.12em] uppercase"
               />
               {errors.userId ? (
-                <p id="verify-user-id-error" role="alert" className="mt-1.5 text-xs text-rose-300">{errors.userId}</p>
+                <p id="verify-user-id-error" role="alert" className="mt-1.5 text-xs text-red-300">{errors.userId}</p>
               ) : (
                 <p id="verify-user-id-help" className="mt-1.5 text-xs text-slate-500">
                   Use the unique ID shown after registration (it starts with FM-).
@@ -121,16 +121,16 @@ export default function VerifyPage() {
 
             <div>
               <p className="mb-1.5 text-sm font-medium text-slate-200">
-                New Selfie <span className="text-cyan-300">*</span>
+                New Selfie <span className="text-blue-300">*</span>
               </p>
               <PhotoInput value={photo} onChange={setPhoto} disabled={checking} idPrefix="verify" />
               {errors.photo && (
-                <p role="alert" className="mt-1.5 text-xs text-rose-300">{errors.photo}</p>
+                <p role="alert" className="mt-1.5 text-xs text-red-300">{errors.photo}</p>
               )}
             </div>
 
             {(errors.general || Object.keys(errors).length > 0) && (
-              <div role="alert" className="flex items-start gap-2 rounded-xl border border-rose-400/25 bg-rose-500/10 p-3.5 text-sm text-rose-100">
+              <div role="alert" className="flex items-start gap-2 rounded-xl border border-red-400/25 bg-red-500/10 p-3.5 text-sm text-red-100">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 <div>
                   <p className="font-medium">{errors.general || "Please fix the highlighted fields before continuing."}</p>
@@ -149,7 +149,7 @@ export default function VerifyPage() {
               </p>
               <p>
                 First time here?{" "}
-                <Link href="/register" className="text-cyan-300 underline-offset-4 hover:underline">
+                <Link href="/register" className="text-blue-300 underline-offset-4 hover:underline">
                   Register your face first
                 </Link>
               </p>
@@ -157,16 +157,16 @@ export default function VerifyPage() {
           </form>
 
           {lastResult && (
-            <div className="mt-5 flex flex-col gap-2 rounded-xl border border-cyan-400/15 bg-cyan-400/[0.04] p-3.5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-5 flex flex-col gap-2 rounded-xl border border-blue-400/15 bg-blue-400/[0.04] p-3.5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-2 text-xs leading-relaxed text-slate-300">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300/80" aria-hidden="true" />
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-blue-300/80" aria-hidden="true" />
                 <span>
                   Previous session in this tab:{" "}
                   <span className="font-medium text-slate-100">{lastResult.trace.decision.status}</span> for{" "}
                   <span className="mono">{lastResult.trace.registered.userId}</span>
                 </span>
               </div>
-              <Link href="/result" className="btn-ghost shrink-0 border border-cyan-400/15">
+              <Link href="/result" className="btn-ghost shrink-0 border border-blue-400/15">
                 View last result
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
@@ -184,7 +184,7 @@ export default function VerifyPage() {
             <ol className="mt-4 grid gap-2.5">
               {STEPS.map((step, index) => (
                 <li key={step} className="flex items-center gap-3 text-sm text-slate-300">
-                  <span className="mono flex h-6 w-9 shrink-0 items-center justify-center rounded-md border border-cyan-400/15 bg-cyan-400/[0.06] text-[10px] text-cyan-200">
+                  <span className="mono flex h-6 w-9 shrink-0 items-center justify-center rounded-md border border-blue-400/15 bg-blue-400/[0.06] text-[10px] text-blue-200">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   {step}
@@ -197,19 +197,19 @@ export default function VerifyPage() {
             <h2 className="text-base font-semibold text-slate-50">Honest verification rules</h2>
             <ul className="mt-3 space-y-3 text-sm leading-relaxed text-slate-300">
               <li className="flex gap-2.5">
-                <Eye className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300/80" aria-hidden="true" />
+                <Eye className="mt-0.5 h-4 w-4 shrink-0 text-blue-300/80" aria-hidden="true" />
                 <span>Mismatches never reveal another user&apos;s registered name; the screen shows IDENTITY NOT VERIFIED.</span>
               </li>
               <li className="flex gap-2.5">
-                <Lock className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300/80" aria-hidden="true" />
+                <Lock className="mt-0.5 h-4 w-4 shrink-0 text-blue-300/80" aria-hidden="true" />
                 <span>Your new photo is never stored. Only a verification record (score, threshold, status, time) is saved.</span>
               </li>
               <li className="flex gap-2.5">
-                <UserCheck className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300/80" aria-hidden="true" />
+                <UserCheck className="mt-0.5 h-4 w-4 shrink-0 text-blue-300/80" aria-hidden="true" />
                 <span>Cosine similarity measures vector angle; it is not a probability or a guaranteed confidence percentage.</span>
               </li>
               <li className="flex gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300/80" aria-hidden="true" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-300/80" aria-hidden="true" />
                 <span>The matching threshold is the SFace cosine threshold 0.363, not an invented universal value.</span>
               </li>
             </ul>

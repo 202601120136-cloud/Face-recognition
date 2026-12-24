@@ -38,26 +38,26 @@ export function DigitalFace() {
         transition={{ duration: 0.7, ease: "easeOut" }}
         className="panel grid-lines relative aspect-square w-full overflow-hidden p-5"
       >
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(34,211,238,0.14),transparent_58%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(59,130,246,0.14),transparent_58%)]" />
 
         <svg viewBox="0 0 400 400" className="relative h-full w-full" role="img" aria-label="Animated digital face landmark mesh illustrating face recognition mathematics">
           <defs>
             <linearGradient id="faceStroke" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#67e8f9" />
-              <stop offset="55%" stopColor="#38bdf8" />
-              <stop offset="100%" stopColor="#818cf8" />
+              <stop offset="0%" stopColor="#60a5fa" />
+              <stop offset="55%" stopColor="#3b82f6" />
+              <stop offset="100%" stopColor="#60a5fa" />
             </linearGradient>
             <radialGradient id="coreGlow" cx="50%" cy="45%" r="50%">
-              <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.18" />
-              <stop offset="100%" stopColor="#22d3ee" stopOpacity="0" />
+              <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="#3b82f6" stopOpacity="0" />
             </radialGradient>
           </defs>
 
-          <circle cx="200" cy="200" r="168" fill="none" stroke="rgba(56,189,248,0.14)" strokeDasharray="4 8" />
-          <circle cx="200" cy="200" r="128" fill="none" stroke="rgba(56,189,248,0.12)" />
+          <circle cx="200" cy="200" r="168" fill="none" stroke="rgba(96,165,250,0.14)" strokeDasharray="4 8" />
+          <circle cx="200" cy="200" r="128" fill="none" stroke="rgba(96,165,250,0.12)" />
           <circle cx="200" cy="200" r="150" fill="url(#coreGlow)" />
 
-          <g stroke="rgba(103,232,249,0.16)" strokeWidth="1">
+          <g stroke="rgba(147,197,253,0.16)" strokeWidth="1">
             <line x1="200" y1="20" x2="200" y2="380" strokeDasharray="2 7" />
             <line x1="20" y1="200" x2="380" y2="200" strokeDasharray="2 7" />
           </g>
@@ -79,7 +79,7 @@ export function DigitalFace() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5, duration: 0.8 }}
-            stroke="rgba(103,232,249,0.38)"
+            stroke="rgba(147,197,253,0.38)"
             strokeWidth="1"
           >
             <path d="M142 162 C158 150 174 150 186 160" fill="none" />
@@ -96,7 +96,7 @@ export function DigitalFace() {
                 y1={LANDMARKS[a].y}
                 x2={LANDMARKS[b].x}
                 y2={LANDMARKS[b].y}
-                stroke="rgba(56,189,248,0.28)"
+                stroke="rgba(96,165,250,0.28)"
                 strokeWidth="0.9"
                 initial={{ pathLength: 0, opacity: 0 }}
                 animate={{ pathLength: 1, opacity: 1 }}
@@ -113,17 +113,18 @@ export function DigitalFace() {
               transition={{ delay: 0.9 + index * 0.12, duration: 0.4 }}
               style={{ transformOrigin: `${point.x}px ${point.y}px` }}
             >
-              <circle cx={point.x} cy={point.y} r="10" fill="rgba(34,211,238,0.08)" />
+              <circle cx={point.x} cy={point.y} r="10" fill="rgba(59,130,246,0.08)" />
               <motion.circle
                 cx={point.x}
                 cy={point.y}
                 r="9"
                 fill="none"
-                stroke="rgba(34,211,238,0.45)"
+                stroke="rgba(59,130,246,0.45)"
+                initial={{ r: 9, opacity: 0.55 }}
                 animate={{ r: [7, 13], opacity: [0.55, 0] }}
                 transition={{ duration: 2.8, repeat: Infinity, delay: index * 0.35, ease: "easeOut" }}
               />
-              <circle cx={point.x} cy={point.y} r="3.4" fill="#67e8f9" />
+              <circle cx={point.x} cy={point.y} r="3.4" fill="#60a5fa" />
             </motion.g>
           ))}
 
@@ -132,9 +133,9 @@ export function DigitalFace() {
             animate={{ opacity: 1 }}
             transition={{ delay: 1.2, duration: 0.6 }}
           >
-            <rect x="108" y="180" width="184" height="212" rx="24" fill="none" stroke="rgba(103,232,249,0.5)" strokeWidth="1.5" strokeDasharray="14 7" />
-            <text x="114" y="174" fill="#8fe7f7" fontSize="11" fontFamily="monospace">FACE_BOX [x, y, w, h]</text>
-            <text x="258" y="380" fill="#8fe7f7" fontSize="10" fontFamily="monospace">score 0.91</text>
+            <rect x="108" y="180" width="184" height="212" rx="24" fill="none" stroke="rgba(147,197,253,0.5)" strokeWidth="1.5" strokeDasharray="14 7" />
+            <text x="114" y="174" fill="#93c5fd" fontSize="11" fontFamily="monospace">FACE_BOX [x, y, w, h]</text>
+            <text x="258" y="380" fill="#93c5fd" fontSize="10" fontFamily="monospace">score 0.91</text>
           </motion.g>
 
           <motion.rect
@@ -142,7 +143,7 @@ export function DigitalFace() {
             y="180"
             width="184"
             height="2"
-            fill="#67e8f9"
+            fill="#60a5fa"
             opacity="0.7"
             animate={{ y: [180, 392, 180] }}
             transition={{ duration: 4.4, repeat: Infinity, ease: "easeInOut" }}
@@ -155,7 +156,7 @@ export function DigitalFace() {
           </g>
         </svg>
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#04070f] to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0b0d11] to-transparent" />
       </motion.div>
 
       {CHIPS.map((chip, index) => (
@@ -167,7 +168,7 @@ export function DigitalFace() {
             opacity: { delay: 0.9 + index * 0.2, duration: 0.5 },
             y: { duration: 5 + index, repeat: Infinity, ease: "easeInOut", delay: index * 0.4 },
           }}
-          className={`panel-soft mono pointer-events-none absolute hidden px-3 py-1.5 text-[11px] text-cyan-100/90 shadow-lg sm:block ${chip.className}`}
+          className={`panel-soft mono pointer-events-none absolute hidden px-3 py-1.5 text-[11px] text-blue-100/90 shadow-lg sm:block ${chip.className}`}
         >
           {chip.text}
         </motion.div>

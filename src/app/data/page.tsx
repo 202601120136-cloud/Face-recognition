@@ -96,14 +96,14 @@ export default function DeleteDataPage() {
           {deletedId ? (
             <div aria-live="polite">
               <div className="flex items-start gap-3">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-emerald-300/30 bg-emerald-400/10 text-emerald-300">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-blue-300/30 bg-blue-400/10 text-blue-300">
                   <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <div>
                   <h2 className="text-xl font-semibold text-slate-50">Data deleted</h2>
                   <p className="mt-1 text-sm leading-relaxed text-slate-400">
                     The face template and all verification records for{" "}
-                    <span className="mono text-cyan-200">{deletedId}</span> were permanently removed. You can register
+                    <span className="mono text-blue-200">{deletedId}</span> were permanently removed. You can register
                     again at any time.
                   </p>
                 </div>
@@ -117,7 +117,7 @@ export default function DeleteDataPage() {
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
               <div>
                 <label htmlFor="delete-user-id" className="mb-1.5 block text-sm font-medium text-slate-200">
-                  Registered User ID <span className="text-cyan-300">*</span>
+                  Registered User ID <span className="text-blue-300">*</span>
                 </label>
                 <input
                   id="delete-user-id"
@@ -136,14 +136,14 @@ export default function DeleteDataPage() {
                 </p>
               </div>
 
-              <label htmlFor="delete-confirm" className="flex cursor-pointer items-start gap-3 rounded-xl border border-rose-400/15 bg-rose-500/[0.04] p-3.5 text-sm leading-relaxed text-slate-300">
+              <label htmlFor="delete-confirm" className="flex cursor-pointer items-start gap-3 rounded-xl border border-red-400/15 bg-red-500/[0.04] p-3.5 text-sm leading-relaxed text-slate-300">
                 <input
                   id="delete-confirm"
                   type="checkbox"
                   checked={confirm}
                   onChange={(event) => setConfirm(event.target.checked)}
                   disabled={deleting}
-                  className="mt-0.5 h-4 w-4 shrink-0 accent-rose-400"
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-red-400"
                 />
                 <span>
                   I understand this permanently deletes my face template and verification records. This action cannot be
@@ -152,17 +152,17 @@ export default function DeleteDataPage() {
               </label>
 
               {(error || apiError) && (
-                <div role="alert" className="flex items-start gap-2 rounded-xl border border-rose-400/25 bg-rose-500/10 p-3.5 text-sm text-rose-100">
+                <div role="alert" className="flex items-start gap-2 rounded-xl border border-red-400/25 bg-red-500/10 p-3.5 text-sm text-red-100">
                   <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                   <div>
                     <p className="font-medium">{apiError?.message || error}</p>
-                    {apiError?.recovery && <p className="mt-1 text-xs leading-relaxed text-rose-200/80">{apiError.recovery}</p>}
-                    {apiError && <p className="mono mt-1.5 text-[10px] uppercase tracking-wider text-rose-300/60">Code: {apiError.code}</p>}
+                    {apiError?.recovery && <p className="mt-1 text-xs leading-relaxed text-red-200/80">{apiError.recovery}</p>}
+                    {apiError && <p className="mono mt-1.5 text-[10px] uppercase tracking-wider text-red-300/60">Code: {apiError.code}</p>}
                   </div>
                 </div>
               )}
 
-              <button type="submit" disabled={deleting} className="btn-primary w-full bg-gradient-to-r from-rose-300 to-rose-400 text-rose-950">
+              <button type="submit" disabled={deleting} className="btn-primary w-full bg-gradient-to-r from-red-300 to-red-400 text-red-950">
                 {deleting ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -203,7 +203,7 @@ export default function DeleteDataPage() {
               record associated with your User ID, and clears cached session results in this browser tab.
             </li>
           </ul>
-          <Link href="/about#privacy" className="btn-ghost mt-4 border border-cyan-400/15">
+          <Link href="/about#privacy" className="btn-ghost mt-4 border border-blue-400/15">
             Read the privacy section
           </Link>
         </motion.aside>

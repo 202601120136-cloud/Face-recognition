@@ -47,7 +47,7 @@ const fadeUp = {
 export default function HomePage() {
   return (
     <div className="grid-lines relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(ellipse_at_top,rgba(14,165,233,0.12),transparent_65%)]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(ellipse_at_top,rgba(37,99,235,0.12),transparent_65%)]" />
 
       <div className="relative mx-auto w-full max-w-7xl px-4 pb-16 pt-12 sm:px-6 lg:px-8 lg:pt-16">
         <section className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
@@ -59,7 +59,7 @@ export default function HomePage() {
             <h1 className="text-gradient mt-5 text-5xl font-semibold tracking-tight sm:text-6xl lg:text-7xl">
               FACE MATH AI
             </h1>
-            <p className="mt-4 text-lg font-medium text-cyan-100/90 sm:text-xl">
+            <p className="mt-4 text-lg font-medium text-blue-100/90 sm:text-xl">
               Mathematics Behind AI-Based Face Recognition
             </p>
             <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
@@ -84,10 +84,10 @@ export default function HomePage() {
 
             <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-500">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Real YuNet + SFace models
+                <span className="h-1.5 w-1.5 rounded-full bg-blue-400" /> Real YuNet + SFace models
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" /> NumPy calculations
+                <span className="h-1.5 w-1.5 rounded-full bg-blue-400" /> NumPy calculations
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-blue-400" /> No mock values or random matching
@@ -106,8 +106,8 @@ export default function HomePage() {
         </section>
 
         <section className="mt-16 grid gap-5 md:grid-cols-2" aria-label="Choose a face workflow">
-          <motion.div {...fadeUp} className="panel group relative overflow-hidden p-6 transition hover:border-cyan-300/30 sm:p-7">
-            <div className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-cyan-400/10 blur-2xl transition group-hover:bg-cyan-400/15" />
+          <motion.div {...fadeUp} className="panel interactive-lift group relative overflow-hidden p-6 transition hover:border-blue-300/30 sm:p-7">
+            <div className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-blue-400/10 blur-2xl transition group-hover:bg-blue-400/15" />
             <div className="flex items-start justify-between gap-4">
               <div>
                 <span className="chip">Card 01</span>
@@ -117,14 +117,14 @@ export default function HomePage() {
                   mathematical template — never the original photograph.
                 </p>
               </div>
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-cyan-300/25 bg-cyan-400/10 text-cyan-300">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-blue-300/25 bg-blue-400/10 text-blue-300">
                 <UserPlus className="h-6 w-6" aria-hidden="true" />
               </span>
             </div>
             <ul className="mt-5 space-y-2 text-sm text-slate-300">
-              <li className="flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-cyan-300" /> Full name, auto-generated User ID, optional age</li>
-              <li className="flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-cyan-300" /> Upload a photo or capture with your camera</li>
-              <li className="flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-cyan-300" /> Real face detection and template extraction</li>
+              <li className="flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-blue-300" /> Full name, auto-generated User ID, optional age</li>
+              <li className="flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-blue-300" /> Upload a photo or capture with your camera</li>
+              <li className="flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-blue-300" /> Real face detection and template extraction</li>
             </ul>
             <Link href="/register" className="btn-primary mt-6 w-full sm:w-auto">
               Register My Face
@@ -132,7 +132,7 @@ export default function HomePage() {
             </Link>
           </motion.div>
 
-          <motion.div {...fadeUp} transition={{ ...fadeUp.transition, delay: 0.08 }} className="panel group relative overflow-hidden p-6 transition hover:border-cyan-300/30 sm:p-7">
+          <motion.div {...fadeUp} transition={{ ...fadeUp.transition, delay: 0.08 }} className="panel interactive-lift group relative overflow-hidden p-6 transition hover:border-blue-300/30 sm:p-7">
             <div className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-blue-500/10 blur-2xl transition group-hover:bg-blue-500/15" />
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -187,11 +187,11 @@ export default function HomePage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.4, delay: (index % 4) * 0.05 }}
-                  className="panel-soft relative p-4 transition hover:border-cyan-300/25"
+                  className="panel-soft relative p-4 transition hover:border-blue-300/25"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="mono text-[11px] tracking-widest text-cyan-300/70">{step.n}</span>
-                    <Icon className="h-4 w-4 text-cyan-300/70" aria-hidden="true" />
+                    <span className="mono text-[11px] tracking-widest text-blue-300/70">{step.n}</span>
+                    <Icon className="h-4 w-4 text-blue-300/70" aria-hidden="true" />
                   </div>
                   <h3 className="mt-3 text-sm font-semibold text-slate-100">{step.title}</h3>
                   <p className="mt-1 text-xs leading-relaxed text-slate-400">{step.text}</p>
@@ -207,7 +207,7 @@ export default function HomePage() {
             <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
               {FACTS.map((fact) => (
                 <div key={fact.label} className="panel-soft p-4">
-                  <p className="mono text-2xl font-semibold text-cyan-200">{fact.value}</p>
+                  <p className="mono text-2xl font-semibold text-blue-200">{fact.value}</p>
                   <p className="mt-1 text-xs font-medium text-slate-200">{fact.label}</p>
                   <p className="mt-0.5 text-[11px] leading-snug text-slate-500">{fact.detail}</p>
                 </div>
@@ -231,15 +231,15 @@ export default function HomePage() {
             <h2 className="mt-4 text-xl font-semibold text-slate-50">Your face stays yours</h2>
             <ul className="mt-4 space-y-3 text-sm leading-relaxed text-slate-300">
               <li className="flex gap-2.5">
-                <Database className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300/80" aria-hidden="true" />
+                <Database className="mt-0.5 h-4 w-4 shrink-0 text-blue-300/80" aria-hidden="true" />
                 <span>Only a 128-dimensional face template is stored in local SQLite — the original photograph is never saved.</span>
               </li>
               <li className="flex gap-2.5">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300/80" aria-hidden="true" />
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-blue-300/80" aria-hidden="true" />
                 <span>Stored templates are never returned by the API. Mismatches never reveal a registered name.</span>
               </li>
               <li className="flex gap-2.5">
-                <Camera className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300/80" aria-hidden="true" />
+                <Camera className="mt-0.5 h-4 w-4 shrink-0 text-blue-300/80" aria-hidden="true" />
                 <span>You can delete your registration and verification records at any time.</span>
               </li>
             </ul>

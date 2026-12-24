@@ -55,7 +55,7 @@ export default function ResultPage() {
           description="Verification results live only in this browser session. Complete a verification to see your final result."
         />
         <div className="panel mx-auto max-w-2xl p-7 text-center">
-          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-300/25 bg-cyan-400/10 text-cyan-300">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-300/25 bg-blue-400/10 text-blue-300">
             <ShieldCheck className="h-7 w-7" aria-hidden="true" />
           </span>
           <p className="mt-4 text-sm leading-relaxed text-slate-400">
@@ -95,14 +95,14 @@ export default function ResultPage() {
       <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }} className="space-y-5">
         <div
           className={`panel relative overflow-hidden p-6 sm:p-8 ${
-            matched ? "border-emerald-400/30" : "border-rose-400/30"
+            matched ? "border-blue-400/30" : "border-red-400/30"
           }`}
         >
           <div
             className={`pointer-events-none absolute inset-0 ${
               matched
-                ? "bg-[radial-gradient(ellipse_at_top_left,rgba(52,211,153,0.12),transparent_60%)]"
-                : "bg-[radial-gradient(ellipse_at_top_left,rgba(251,113,133,0.12),transparent_60%)]"
+                ? "bg-[radial-gradient(ellipse_at_top_left,rgba(96,165,250,0.12),transparent_60%)]"
+                : "bg-[radial-gradient(ellipse_at_top_left,rgba(248,113,113,0.12),transparent_60%)]"
             }`}
           />
           <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
@@ -110,27 +110,27 @@ export default function ResultPage() {
               <span
                 className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border ${
                   matched
-                    ? "border-emerald-400/35 bg-emerald-400/10 text-emerald-300"
-                    : "border-rose-400/35 bg-rose-500/10 text-rose-300"
+                    ? "border-blue-400/35 bg-blue-400/10 text-blue-300"
+                    : "border-red-400/35 bg-red-500/10 text-red-300"
                 }`}
               >
                 {matched ? <CheckCircle2 className="h-8 w-8" aria-hidden="true" /> : <XCircle className="h-8 w-8" aria-hidden="true" />}
               </span>
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Verification status</p>
-                <h2 className={`mt-1 text-3xl font-semibold tracking-tight sm:text-4xl ${matched ? "text-emerald-100" : "text-rose-100"}`}>
+                <h2 className={`mt-1 text-3xl font-semibold tracking-tight sm:text-4xl ${matched ? "text-blue-100" : "text-red-100"}`}>
                   {trace.decision.status}
                 </h2>
                 <p className="mono mt-2 text-sm text-slate-300">
-                  User ID: <span className="text-cyan-200">{trace.registered.userId}</span>
+                  User ID: <span className="text-blue-200">{trace.registered.userId}</span>
                 </p>
                 {matched ? (
-                  <div className="mt-3 inline-flex flex-col rounded-xl border border-emerald-400/20 bg-emerald-400/[0.06] px-3.5 py-2">
-                    <span className="text-[10px] uppercase tracking-[0.14em] text-emerald-200/70">Previously registered name</span>
+                  <div className="mt-3 inline-flex flex-col rounded-xl border border-blue-400/20 bg-blue-400/[0.06] px-3.5 py-2">
+                    <span className="text-[10px] uppercase tracking-[0.14em] text-blue-200/70">Previously registered name</span>
                     <span className="text-lg font-medium text-slate-50">{trace.registered.name}</span>
                   </div>
                 ) : (
-                  <p className="mt-3 max-w-md rounded-xl border border-rose-400/20 bg-rose-500/[0.06] px-3.5 py-2 text-xs leading-relaxed text-rose-100/85">
+                  <p className="mt-3 max-w-md rounded-xl border border-red-400/20 bg-red-500/[0.06] px-3.5 py-2 text-xs leading-relaxed text-red-100/85">
                     The new face did not satisfy the matching condition. No registered name is displayed for a mismatch.
                   </p>
                 )}
@@ -140,7 +140,7 @@ export default function ResultPage() {
             <div className="grid grid-cols-2 gap-3 lg:w-[330px]">
               <div className="panel-soft p-3.5">
                 <p className="text-[10px] uppercase tracking-wider text-slate-500">Cosine similarity</p>
-                <p className="mono mt-1 text-2xl font-semibold text-cyan-100">{formatFixed(similarity, 6)}</p>
+                <p className="mono mt-1 text-2xl font-semibold text-blue-100">{formatFixed(similarity, 6)}</p>
               </div>
               <div className="panel-soft p-3.5">
                 <p className="text-[10px] uppercase tracking-wider text-slate-500">Threshold</p>
@@ -150,7 +150,7 @@ export default function ResultPage() {
                 <p className="text-[10px] uppercase tracking-wider text-slate-500">Comparison</p>
                 <p className="mono mt-1 text-sm text-slate-200">
                   {formatFixed(similarity, 6)} {trace.threshold.operator} {formatFixed(threshold, 3)} →{" "}
-                  <span className={matched ? "text-emerald-300" : "text-rose-300"}>{matched ? "TRUE" : "FALSE"}</span>
+                  <span className={matched ? "text-blue-300" : "text-red-300"}>{matched ? "TRUE" : "FALSE"}</span>
                 </p>
               </div>
             </div>
@@ -174,23 +174,23 @@ export default function ResultPage() {
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <div className="panel-soft p-4">
-            <CalendarClock className="h-4 w-4 text-cyan-300/80" aria-hidden="true" />
+            <CalendarClock className="h-4 w-4 text-blue-300/80" aria-hidden="true" />
             <p className="mt-2 text-[10px] uppercase tracking-wider text-slate-500">Verified at</p>
             <p className="mt-1 text-sm text-slate-200">{formatDateTime(trace.session.timestamp)}</p>
             <p className="mono mt-0.5 text-[10px] text-slate-500">{trace.session.timestamp}</p>
           </div>
           <div className="panel-soft p-4">
-            <Sigma className="h-4 w-4 text-cyan-300/80" aria-hidden="true" />
+            <Sigma className="h-4 w-4 text-blue-300/80" aria-hidden="true" />
             <p className="mt-2 text-[10px] uppercase tracking-wider text-slate-500">Dot product A · B</p>
             <p className="mono mt-1 text-sm text-slate-200">{formatFixed(trace.dotProduct.total, 6)}</p>
           </div>
           <div className="panel-soft p-4">
-            <Fingerprint className="h-4 w-4 text-cyan-300/80" aria-hidden="true" />
+            <Fingerprint className="h-4 w-4 text-blue-300/80" aria-hidden="true" />
             <p className="mt-2 text-[10px] uppercase tracking-wider text-slate-500">Embedding dimension</p>
             <p className="mono mt-1 text-sm text-slate-200">{trace.embedding.dimension} values</p>
           </div>
           <div className="panel-soft p-4">
-            <Lock className="h-4 w-4 text-cyan-300/80" aria-hidden="true" />
+            <Lock className="h-4 w-4 text-blue-300/80" aria-hidden="true" />
             <p className="mt-2 text-[10px] uppercase tracking-wider text-slate-500">Original photo stored</p>
             <p className="mt-1 text-sm text-slate-200">No</p>
           </div>
@@ -248,12 +248,12 @@ export default function ResultPage() {
             </dl>
           </div>
 
-          <div className={`panel p-5 ${matched ? "border-emerald-400/20" : "border-amber-400/20"}`}>
+          <div className={`panel p-5 ${matched ? "border-blue-400/20" : "border-red-400/20"}`}>
             <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-100">
               {matched ? (
-                <ShieldCheck className="h-4 w-4 text-emerald-300" aria-hidden="true" />
+                <ShieldCheck className="h-4 w-4 text-blue-300" aria-hidden="true" />
               ) : (
-                <ShieldAlert className="h-4 w-4 text-amber-300" aria-hidden="true" />
+                <ShieldAlert className="h-4 w-4 text-red-300" aria-hidden="true" />
               )}
               Reading this result honestly
             </h3>

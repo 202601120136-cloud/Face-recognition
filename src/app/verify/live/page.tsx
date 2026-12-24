@@ -52,30 +52,30 @@ function ProcessingPhoto({ photo }: { photo: string | null }) {
         </span>
         <span className="mono text-[11px] text-slate-500">processing in memory</span>
       </div>
-      <div className="relative mx-auto flex min-h-[300px] w-full items-center justify-center overflow-hidden rounded-xl border border-cyan-400/10 bg-black/70 p-2">
+      <div className="relative mx-auto flex min-h-[300px] w-full items-center justify-center overflow-hidden rounded-xl border border-blue-400/10 bg-black/70 p-2">
         {photo ? (
           <div className="relative inline-block max-w-full">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={photo} alt="Actual photograph submitted for live verification" className="block max-h-[500px] max-w-full rounded-lg object-contain" />
             <div className="pointer-events-none absolute inset-0">
-              <span className="absolute left-2 top-2 h-6 w-6 border-l-2 border-t-2 border-cyan-300/70" />
-              <span className="absolute right-2 top-2 h-6 w-6 border-r-2 border-t-2 border-cyan-300/70" />
-              <span className="absolute bottom-2 left-2 h-6 w-6 border-b-2 border-l-2 border-cyan-300/70" />
-              <span className="absolute bottom-2 right-2 h-6 w-6 border-b-2 border-r-2 border-cyan-300/70" />
+              <span className="absolute left-2 top-2 h-6 w-6 border-l-2 border-t-2 border-blue-300/70" />
+              <span className="absolute right-2 top-2 h-6 w-6 border-r-2 border-t-2 border-blue-300/70" />
+              <span className="absolute bottom-2 left-2 h-6 w-6 border-b-2 border-l-2 border-blue-300/70" />
+              <span className="absolute bottom-2 right-2 h-6 w-6 border-b-2 border-r-2 border-blue-300/70" />
             </div>
             <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-lg">
-              <div className="animate-scan absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-300/80 to-transparent" />
+              <div className="animate-scan absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-blue-300/80 to-transparent" />
             </div>
-            <span className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full border border-cyan-300/25 bg-[#04070f]/85 px-3 py-1 text-[10px] tracking-wider text-cyan-100 backdrop-blur">
+            <span className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full border border-blue-300/25 bg-[#0b0d11]/85 px-3 py-1 text-[10px] tracking-wider text-blue-100 backdrop-blur">
               DETECTING FACE · ALIGNING · EXTRACTING EMBEDDING
             </span>
           </div>
         ) : (
-          <Loader2 className="h-6 w-6 animate-spin text-cyan-300" aria-hidden="true" />
+          <Loader2 className="h-6 w-6 animate-spin text-blue-300" aria-hidden="true" />
         )}
       </div>
       <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-slate-500">
-        <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyan-400/70" aria-hidden="true" />
+        <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-400/70" aria-hidden="true" />
         Your photograph stays in this browser session and server memory. The original image is never written to the
         database.
       </p>
@@ -230,7 +230,7 @@ export default function VerifyLivePage() {
 
       {phase === "loading" && (
         <div className="panel flex min-h-[320px] items-center justify-center gap-2 p-8 text-sm text-slate-400">
-          <Loader2 className="h-4 w-4 animate-spin text-cyan-300" aria-hidden="true" />
+          <Loader2 className="h-4 w-4 animate-spin text-blue-300" aria-hidden="true" />
           Loading verification session…
         </div>
       )}
@@ -263,21 +263,21 @@ export default function VerifyLivePage() {
                     key={stage.label}
                     className={`flex items-start gap-3 rounded-xl border p-3 transition ${
                       isActive
-                        ? "border-cyan-300/30 bg-cyan-400/[0.06]"
+                        ? "border-blue-300/30 bg-blue-400/[0.06]"
                         : isDone
-                          ? "border-emerald-400/15 bg-emerald-400/[0.03]"
+                          ? "border-blue-400/15 bg-blue-400/[0.03]"
                           : "border-white/[0.05] bg-white/[0.02]"
                     }`}
                   >
                     {isDone ? (
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-300" aria-hidden="true" />
                     ) : isActive ? (
-                      <Loader2 className="mt-0.5 h-4 w-4 shrink-0 animate-spin text-cyan-300" aria-hidden="true" />
+                      <Loader2 className="mt-0.5 h-4 w-4 shrink-0 animate-spin text-blue-300" aria-hidden="true" />
                     ) : (
                       <Circle className="mt-0.5 h-4 w-4 shrink-0 text-slate-600" aria-hidden="true" />
                     )}
                     <div>
-                      <p className={`text-sm font-medium ${isActive ? "text-cyan-50" : isDone ? "text-slate-200" : "text-slate-500"}`}>
+                      <p className={`text-sm font-medium ${isActive ? "text-blue-50" : isDone ? "text-slate-200" : "text-slate-500"}`}>
                         {stage.label}
                       </p>
                       <p className="mt-0.5 text-xs text-slate-500">{stage.detail}</p>
@@ -287,10 +287,10 @@ export default function VerifyLivePage() {
               })}
             </ol>
             <div className="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
-              <div className="h-full w-1/3 animate-pulse rounded-full bg-gradient-to-r from-cyan-400 to-blue-500" />
+              <div className="h-full w-1/3 animate-pulse rounded-full bg-gradient-to-r from-blue-400 to-blue-500" />
             </div>
             <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-slate-500">
-              <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyan-400/70" aria-hidden="true" />
+              <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-400/70" aria-hidden="true" />
               Typical processing time is a few seconds. If it fails, a clear error with a recovery action appears here —
               never an infinite loading screen.
             </p>
@@ -307,18 +307,18 @@ export default function VerifyLivePage() {
           {photo ? (
             <div className="panel p-3 sm:p-4">
               <div className="mb-3 flex items-center gap-2">
-                <span className="chip border-rose-400/25 bg-rose-500/10 text-rose-200">Processing stopped</span>
+                <span className="chip border-red-400/25 bg-red-500/10 text-red-200">Processing stopped</span>
               </div>
-              <div className="flex justify-center overflow-hidden rounded-xl border border-rose-400/15 bg-black/70 p-2">
+              <div className="flex justify-center overflow-hidden rounded-xl border border-red-400/15 bg-black/70 p-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={photo} alt="Photograph that could not be verified" className="block max-h-[480px] max-w-full rounded-lg object-contain opacity-75" />
               </div>
             </div>
           ) : null}
 
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="panel border-rose-400/25 p-5 sm:p-7" role="alert">
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="panel border-red-400/25 p-5 sm:p-7" role="alert">
             <div className="flex items-start gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-rose-400/30 bg-rose-500/10 text-rose-300">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-red-400/30 bg-red-500/10 text-red-300">
                 <AlertTriangle className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
@@ -327,11 +327,11 @@ export default function VerifyLivePage() {
               </div>
             </div>
             {error?.recovery && (
-              <p className="mt-4 rounded-xl border border-rose-400/15 bg-rose-500/[0.06] p-3 text-sm leading-relaxed text-rose-100/85">
+              <p className="mt-4 rounded-xl border border-red-400/15 bg-red-500/[0.06] p-3 text-sm leading-relaxed text-red-100/85">
                 <span className="font-medium">What to do:</span> {error.recovery}
               </p>
             )}
-            <p className="mono mt-3 text-[10px] uppercase tracking-wider text-rose-300/60">
+            <p className="mono mt-3 text-[10px] uppercase tracking-wider text-red-300/60">
               Error code: {error?.code || "UNKNOWN"} · HTTP status {error?.status ?? "unknown"}
             </p>
             <p className="mt-3 text-xs leading-relaxed text-slate-500">
@@ -359,7 +359,7 @@ export default function VerifyLivePage() {
 
       {phase === "empty" && (
         <div className="panel mx-auto max-w-2xl p-7 text-center sm:p-9">
-          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-300/25 bg-cyan-400/10 text-cyan-300">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-300/25 bg-blue-400/10 text-blue-300">
             <ShieldCheck className="h-7 w-7" aria-hidden="true" />
           </span>
           <h2 className="mt-4 text-xl font-semibold text-slate-50">No verification session in progress</h2>

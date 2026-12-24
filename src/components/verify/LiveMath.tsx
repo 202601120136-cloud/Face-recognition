@@ -117,7 +117,7 @@ function StepHeader({ stepIndex }: { stepIndex: number }) {
         <span className="chip border-blue-400/20 bg-blue-400/[0.06] text-blue-200/90">{step.concept}</span>
       </div>
       <div className="mt-3 flex items-start gap-3">
-        <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-300/25 bg-cyan-400/10 text-cyan-300">
+        <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-300/25 bg-blue-400/10 text-blue-300">
           <Icon className="h-5 w-5" aria-hidden="true" />
         </span>
         <div>
@@ -133,7 +133,7 @@ function FormulaBox({ formula, label }: { formula: string; label?: string }) {
   return (
     <div className="panel-soft px-4 py-3">
       {label && <p className="mb-1 text-[11px] font-medium uppercase tracking-[0.14em] text-slate-500">{label}</p>}
-      <div className="mono overflow-x-auto text-[13px] text-cyan-100/95">
+      <div className="mono overflow-x-auto text-[13px] text-blue-100/95">
         <KatexFormula formula={formula} display />
       </div>
     </div>
@@ -143,12 +143,12 @@ function FormulaBox({ formula, label }: { formula: string; label?: string }) {
 function ValuePill({ label, value, reveal = true, tone = "cyan" }: { label: string; value: string; reveal?: boolean; tone?: "cyan" | "blue" | "emerald" | "rose" }) {
   const toneClass =
     tone === "emerald"
-      ? "text-emerald-200"
+      ? "text-blue-200"
       : tone === "rose"
-        ? "text-rose-200"
+        ? "text-red-200"
         : tone === "blue"
           ? "text-blue-200"
-          : "text-cyan-200";
+          : "text-blue-200";
   return (
     <div className="panel-soft p-3">
       <p className="text-[11px] uppercase tracking-[0.12em] text-slate-500">{label}</p>
@@ -208,7 +208,7 @@ function PhotoStage({
         <span className="mono text-[11px] text-slate-500">{w} × {h} px</span>
       </div>
 
-      <div className="relative flex justify-center overflow-hidden rounded-xl border border-cyan-400/10 bg-black/70 p-2">
+      <div className="relative flex justify-center overflow-hidden rounded-xl border border-blue-400/10 bg-black/70 p-2">
         <div className="relative inline-block max-w-full">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -239,8 +239,8 @@ function PhotoStage({
                 width={box.width}
                 height={box.height}
                 rx={Math.max(4, box.width * 0.04)}
-                fill="rgba(34,211,238,0.05)"
-                stroke={isDetectionStep ? "#67e8f9" : "rgba(103,232,249,0.7)"}
+                fill="rgba(59,130,246,0.05)"
+                stroke={isDetectionStep ? "#60a5fa" : "rgba(147,197,253,0.7)"}
                 strokeWidth={strokeWidth}
                 strokeDasharray={boxPerimeter}
                 strokeDashoffset={boxDashOffset}
@@ -253,14 +253,14 @@ function PhotoStage({
                 height={box.height}
                 rx={Math.max(4, box.width * 0.04)}
                 fill="none"
-                stroke="rgba(103,232,249,0.22)"
+                stroke="rgba(147,197,253,0.22)"
                 strokeWidth={Math.max(1, strokeWidth * 0.35)}
                 strokeDasharray={`${Math.max(4, box.width * 0.06)} ${Math.max(4, box.width * 0.05)}`}
               />
               <text
                 x={box.x}
                 y={Math.max(labelSize, box.y - labelSize * 0.45)}
-                fill="#a5f3fc"
+                fill="#93c5fd"
                 fontSize={labelSize}
                 fontFamily="monospace"
               >
@@ -272,7 +272,7 @@ function PhotoStage({
                 y1={p0?.[1]}
                 x2={p1?.[0]}
                 y2={p1?.[1]}
-                stroke="rgba(103,232,249,0.55)"
+                stroke="rgba(147,197,253,0.55)"
                 strokeWidth={Math.max(1, strokeWidth * 0.5)}
                 strokeDasharray={`${Math.max(3, labelSize * 0.4)} ${Math.max(3, labelSize * 0.3)}`}
               />
@@ -287,7 +287,7 @@ function PhotoStage({
                         cy={ly}
                         r={pointRadius * 2}
                         fill="none"
-                        stroke="rgba(103,232,249,0.4)"
+                        stroke="rgba(147,197,253,0.4)"
                         strokeWidth={Math.max(1, strokeWidth * 0.4)}
                       >
                         <animate attributeName="r" values={`${pointRadius};${pointRadius * 3.2}`} dur="2.2s" repeatCount="indefinite" />
@@ -298,15 +298,15 @@ function PhotoStage({
                       cx={lx}
                       cy={ly}
                       r={pointRadius}
-                      fill="#67e8f9"
-                      stroke="#03131a"
+                      fill="#60a5fa"
+                      stroke="#0a0c10"
                       strokeWidth={Math.max(1, strokeWidth * 0.35)}
                       filter={isDetectionStep ? "url(#landmarkGlow)" : undefined}
                     />
                     <text
                       x={lx + pointRadius * 1.8}
                       y={ly - pointRadius * 1.5}
-                      fill="#cffafe"
+                      fill="#dbeafe"
                       fontSize={labelSize * 0.82}
                       fontFamily="monospace"
                     >
@@ -334,23 +334,23 @@ function PhotoStage({
             )}
           </svg>
           <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-lg">
-            <div className="animate-scan absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-300/75 to-transparent" />
+            <div className="animate-scan absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-blue-300/75 to-transparent" />
           </div>
         </div>
       </div>
 
       <div className="mt-3 grid grid-cols-3 gap-2">
-        <div className={`panel-soft overflow-hidden p-2 transition ${stepIndex === 0 || stepIndex >= 4 ? "border-cyan-300/35" : ""}`}>
+        <div className={`panel-soft overflow-hidden p-2 transition ${stepIndex === 0 || stepIndex >= 4 ? "border-blue-300/35" : ""}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={source} alt="Original submitted photograph thumbnail" className="mx-auto h-16 w-full rounded object-cover" />
           <p className="mt-1.5 text-center text-[10px] uppercase tracking-wider text-slate-400">Original</p>
         </div>
-        <div className={`panel-soft overflow-hidden p-2 transition ${stepIndex >= 1 && stepIndex <= 3 ? "border-cyan-300/40" : ""}`}>
+        <div className={`panel-soft overflow-hidden p-2 transition ${stepIndex >= 1 && stepIndex <= 3 ? "border-blue-300/40" : ""}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={trace.preprocessing.alignedImage} alt="Actual 112 by 112 aligned face crop" className="mx-auto h-16 w-full rounded object-contain" />
           <p className="mt-1.5 text-center text-[10px] uppercase tracking-wider text-slate-400">Aligned 112×112</p>
         </div>
-        <div className={`panel-soft overflow-hidden p-2 transition ${stepIndex === 1 ? "border-cyan-300/40" : ""}`}>
+        <div className={`panel-soft overflow-hidden p-2 transition ${stepIndex === 1 ? "border-blue-300/40" : ""}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={trace.preprocessing.grayscaleImage} alt="Actual grayscale aligned face crop" className="mx-auto h-16 w-full rounded object-contain" />
           <p className="mt-1.5 text-center text-[10px] uppercase tracking-wider text-slate-400">Grayscale</p>
@@ -360,7 +360,7 @@ function PhotoStage({
       <div className="mt-3 grid gap-2 sm:grid-cols-3">
         <div className="panel-soft p-2.5">
           <p className="text-[10px] uppercase tracking-wider text-slate-500">Detected face box</p>
-          <p className="mono mt-1 text-[11px] text-cyan-100">
+          <p className="mono mt-1 text-[11px] text-blue-100">
             x={box.x.toFixed(1)} y={box.y.toFixed(1)}
           </p>
           <p className="mono text-[11px] text-slate-400">
@@ -369,12 +369,12 @@ function PhotoStage({
         </div>
         <div className="panel-soft p-2.5">
           <p className="text-[10px] uppercase tracking-wider text-slate-500">Inter-ocular distance</p>
-          <p className="mono mt-1 text-[11px] text-cyan-100">{interocular.toFixed(2)} px</p>
+          <p className="mono mt-1 text-[11px] text-blue-100">{interocular.toFixed(2)} px</p>
           <p className="text-[10px] text-slate-500">from actual landmarks</p>
         </div>
         <div className="panel-soft p-2.5">
           <p className="text-[10px] uppercase tracking-wider text-slate-500">Detection score</p>
-          <p className="mono mt-1 text-[11px] text-cyan-100">{trace.detection.score.toFixed(4)}</p>
+          <p className="mono mt-1 text-[11px] text-blue-100">{trace.detection.score.toFixed(4)}</p>
           <p className="text-[10px] text-slate-500">threshold ≥ {trace.detection.scoreThreshold}</p>
         </div>
       </div>
@@ -409,7 +409,7 @@ function DetectionStep({ trace, progress }: { trace: VerifyTrace; progress: numb
       </div>
 
       <div className="panel-soft overflow-hidden">
-        <div className="flex items-center justify-between border-b border-cyan-400/10 px-3 py-2">
+        <div className="flex items-center justify-between border-b border-blue-400/10 px-3 py-2">
           <p className="text-xs font-medium text-slate-300">Detected facial landmarks (actual YuNet output)</p>
           <span className="mono text-[10px] text-slate-500">5 points</span>
         </div>
@@ -428,7 +428,7 @@ function DetectionStep({ trace, progress }: { trace: VerifyTrace; progress: numb
                 const visible = index < landmarksRevealed;
                 return (
                   <tr key={index} className="border-t border-white/[0.04]">
-                    <td className="px-3 py-1.5 text-cyan-300/80">L{index + 1}</td>
+                    <td className="px-3 py-1.5 text-blue-300/80">L{index + 1}</td>
                     <td className="px-3 py-1.5 font-sans text-slate-300">{d.landmarkLabels[index] || `landmark ${index + 1}`}</td>
                     <td className="px-3 py-1.5">{visible ? lx.toFixed(2) : "—"}</td>
                     <td className="px-3 py-1.5">{visible ? ly.toFixed(2) : "—"}</td>
@@ -477,10 +477,10 @@ function MatrixStep({ trace, progress }: { trace: VerifyTrace; progress: number 
             return (
               <div
                 key={index}
-                className="mono flex h-10 items-center justify-center rounded-md border border-cyan-400/10 text-[10px] transition-colors sm:h-11 sm:text-[11px]"
+                className="mono flex h-10 items-center justify-center rounded-md border border-blue-400/10 text-[10px] transition-colors sm:h-11 sm:text-[11px]"
                 style={{
                   backgroundColor: visible ? `rgba(34, 211, 238, ${0.05 + intensity * 0.3})` : "rgba(8,17,32,0.6)",
-                  color: visible ? (intensity > 0.55 ? "#f0fdff" : "#a5e9f5") : "#334155",
+                  color: visible ? (intensity > 0.55 ? "#eff6ff" : "#bfdbfe") : "#334155",
                 }}
               >
                 {visible ? value : "·"}
@@ -494,8 +494,8 @@ function MatrixStep({ trace, progress }: { trace: VerifyTrace; progress: number 
           <span>8 rows × 8 columns</span>
         </div>
       </div>
-      <div className="rounded-xl border border-cyan-400/12 bg-cyan-400/[0.04] p-3 text-xs leading-relaxed text-slate-400">
-        <span className="font-medium text-cyan-100/90">Sampled visualization:</span> {trace.preprocessing.matrixNote}
+      <div className="rounded-xl border border-blue-400/12 bg-blue-400/[0.04] p-3 text-xs leading-relaxed text-slate-400">
+        <span className="font-medium text-blue-100/90">Sampled visualization:</span> {trace.preprocessing.matrixNote}
       </div>
       <p className="text-xs leading-relaxed text-slate-500">
         A digital photograph is a matrix of pixel intensities. Linear algebra lets a computer store, transform and compare
@@ -518,18 +518,18 @@ function FeatureStep({ trace, progress }: { trace: VerifyTrace; progress: number
       <FormulaBox label="Feature mapping" formula="f_\theta : \mathbb{R}^{112 \times 112 \times 3} \longrightarrow \mathbb{R}^{128}" />
       <div className="panel-soft p-4">
         <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-stretch">
-          <div className="relative w-32 shrink-0 overflow-hidden rounded-xl border border-cyan-300/25 bg-black">
+          <div className="relative w-32 shrink-0 overflow-hidden rounded-xl border border-blue-300/25 bg-black">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={trace.preprocessing.alignedImage} alt="Actual aligned face crop processed by SFace" className="block h-32 w-32 object-cover" />
-            <div className="animate-scan pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-cyan-300/80" />
+            <div className="animate-scan pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-blue-300/80" />
           </div>
           <div className="flex flex-1 flex-col justify-center gap-2">
             {stages.map((stage) => {
               const active = p >= stage.at;
               return (
-                <div key={stage.label} className={`flex items-start gap-2.5 rounded-lg border p-2.5 transition ${active ? "border-cyan-300/25 bg-cyan-400/[0.06]" : "border-white/[0.04] bg-black/20"}`}>
+                <div key={stage.label} className={`flex items-start gap-2.5 rounded-lg border p-2.5 transition ${active ? "border-blue-300/25 bg-blue-400/[0.06]" : "border-white/[0.04] bg-black/20"}`}>
                   {active ? (
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" aria-hidden="true" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-300" aria-hidden="true" />
                   ) : (
                     <Circle className="mt-0.5 h-4 w-4 shrink-0 text-slate-600" aria-hidden="true" />
                   )}
@@ -549,7 +549,7 @@ function FeatureStep({ trace, progress }: { trace: VerifyTrace; progress: number
         <ValuePill label="Input tensor" value={`112 × 112 × ${trace.preprocessing.channels}`} reveal={p > 0.3} />
         <ValuePill label="Backend processing time" value={`${trace.session.processingMs.toFixed(2)} ms`} reveal={p > 0.5} tone="emerald" />
       </div>
-      <div className="rounded-xl border border-amber-400/15 bg-amber-400/[0.04] p-3 text-xs leading-relaxed text-amber-100/80">
+      <div className="rounded-xl border border-red-400/15 bg-red-400/[0.04] p-3 text-xs leading-relaxed text-red-100/80">
         Only the model&apos;s real output is shown. Internal hidden feature maps are not fabricated or displayed because
         they are not exposed by this model.
       </div>
@@ -581,16 +581,16 @@ function VectorStep({ trace, progress }: { trace: VerifyTrace; progress: number 
             const visible = index < revealed;
             const width = visible ? Math.max(4, (Math.abs(value) / maxAbs) * 100) : 0;
             return (
-              <div key={index} className="rounded-lg border border-cyan-400/10 bg-[#050d1b]/70 p-2">
+              <div key={index} className="rounded-lg border border-blue-400/10 bg-[#0e1217]/70 p-2">
                 <div className="flex items-center justify-between text-[10px] text-slate-500">
                   <span className="mono">v{index + 1}</span>
-                  <span className={`mono ${visible ? (value >= 0 ? "text-cyan-200" : "text-blue-300") : "text-slate-600"}`}>
+                  <span className={`mono ${visible ? (value >= 0 ? "text-blue-200" : "text-blue-300") : "text-slate-600"}`}>
                     {visible ? formatSigned(value, 4) : "—"}
                   </span>
                 </div>
                 <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/[0.05]">
                   <div
-                    className={`h-full rounded-full ${value >= 0 ? "bg-gradient-to-r from-cyan-400 to-sky-400" : "bg-gradient-to-r from-blue-500 to-indigo-400"}`}
+                    className={`h-full rounded-full ${value >= 0 ? "bg-gradient-to-r from-blue-400 to-blue-400" : "bg-gradient-to-r from-blue-500 to-blue-400"}`}
                     style={{ width: `${width}%`, transition: "width 120ms linear" }}
                   />
                 </div>
@@ -656,24 +656,24 @@ function DotProductStep({ trace, progress }: { trace: VerifyTrace; progress: num
                 width={Math.max(1, barWidth - 0.7)}
                 height={barHeight}
                 rx="0.6"
-                fill={term >= 0 ? "#22d3ee" : "#fb7185"}
+                fill={term >= 0 ? "#3b82f6" : "#f87171"}
                 opacity={visible ? 0.88 : 0.07}
               />
             );
           })}
           {revealed > 0 && revealed < n && (
-            <line x1={revealed * barWidth} y1="4" x2={revealed * barWidth} y2="126" stroke="#a5f3fc" strokeWidth="1.2" strokeDasharray="3 3" />
+            <line x1={revealed * barWidth} y1="4" x2={revealed * barWidth} y2="126" stroke="#93c5fd" strokeWidth="1.2" strokeDasharray="3 3" />
           )}
         </svg>
         <div className="mt-1 flex flex-wrap justify-between gap-2 text-[10px] text-slate-500">
-          <span><span className="text-cyan-300">■</span> positive product</span>
-          <span><span className="text-rose-400">■</span> negative product</span>
+          <span><span className="text-blue-300">■</span> positive product</span>
+          <span><span className="text-red-400">■</span> negative product</span>
           <span>Bar height = |Aᵢ × Bᵢ|</span>
         </div>
       </div>
 
       <div className="panel-soft overflow-hidden">
-        <div className="flex items-center justify-between border-b border-cyan-400/10 px-3 py-2">
+        <div className="flex items-center justify-between border-b border-blue-400/10 px-3 py-2">
           <p className="text-xs font-medium text-slate-300">Latest multiplied terms</p>
           <span className="mono text-[10px] text-slate-500">i · Aᵢ × Bᵢ</span>
         </div>
@@ -684,7 +684,7 @@ function DotProductStep({ trace, progress }: { trace: VerifyTrace; progress: num
             visibleRows.map(({ index, term }) => (
               <div key={index} className="flex items-center justify-between rounded px-2 py-1">
                 <span className="text-slate-500">i = {String(index + 1).padStart(3, "0")}</span>
-                <span className={term >= 0 ? "text-cyan-200" : "text-rose-300"}>{formatSigned(term, 6)}</span>
+                <span className={term >= 0 ? "text-blue-200" : "text-red-300"}>{formatSigned(term, 6)}</span>
               </div>
             ))
           )}
@@ -724,14 +724,14 @@ function MagnitudeStep({ trace, progress }: { trace: VerifyTrace; progress: numb
           <div className="mt-3 space-y-2">
             <div className="flex items-center justify-between text-sm">
               <span className="text-slate-400">Σ Aᵢ²</span>
-              <span className="mono text-cyan-200">{p > 0.25 ? formatFixed(m.sumSquaresA, 8) : "waiting…"}</span>
+              <span className="mono text-blue-200">{p > 0.25 ? formatFixed(m.sumSquaresA, 8) : "waiting…"}</span>
             </div>
             <div className="flex items-center justify-between text-sm">
               <span className="text-slate-400">√(Σ Aᵢ²) = ‖A‖</span>
-              <span className="mono font-semibold text-cyan-100">{p > 0.45 ? formatFixed(m.normA, 8) : "waiting…"}</span>
+              <span className="mono font-semibold text-blue-100">{p > 0.45 ? formatFixed(m.normA, 8) : "waiting…"}</span>
             </div>
             <div className="h-2 overflow-hidden rounded-full bg-white/[0.05]">
-              <div className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-blue-400" style={{ width: `${widthA}%` }} />
+              <div className="h-full rounded-full bg-gradient-to-r from-blue-400 to-blue-400" style={{ width: `${widthA}%` }} />
             </div>
           </div>
         </div>
@@ -744,14 +744,14 @@ function MagnitudeStep({ trace, progress }: { trace: VerifyTrace; progress: numb
           <div className="mt-3 space-y-2">
             <div className="flex items-center justify-between text-sm">
               <span className="text-slate-400">Σ Bᵢ²</span>
-              <span className="mono text-cyan-200">{p > 0.25 ? formatFixed(m.sumSquaresB, 8) : "waiting…"}</span>
+              <span className="mono text-blue-200">{p > 0.25 ? formatFixed(m.sumSquaresB, 8) : "waiting…"}</span>
             </div>
             <div className="flex items-center justify-between text-sm">
               <span className="text-slate-400">√(Σ Bᵢ²) = ‖B‖</span>
-              <span className="mono font-semibold text-cyan-100">{p > 0.45 ? formatFixed(m.normB, 8) : "waiting…"}</span>
+              <span className="mono font-semibold text-blue-100">{p > 0.45 ? formatFixed(m.normB, 8) : "waiting…"}</span>
             </div>
             <div className="h-2 overflow-hidden rounded-full bg-white/[0.05]">
-              <div className="h-full rounded-full bg-gradient-to-r from-blue-400 to-indigo-400" style={{ width: `${widthB}%` }} />
+              <div className="h-full rounded-full bg-gradient-to-r from-blue-400 to-blue-400" style={{ width: `${widthB}%` }} />
             </div>
           </div>
         </div>
@@ -764,16 +764,16 @@ function MagnitudeStep({ trace, progress }: { trace: VerifyTrace; progress: numb
         </div>
         <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
           {preview.map((value, index) => (
-            <div key={index} className="mono flex items-center justify-between rounded-md border border-cyan-400/10 bg-[#050d1b]/60 px-2 py-1.5 text-[11px]">
+            <div key={index} className="mono flex items-center justify-between rounded-md border border-blue-400/10 bg-[#0e1217]/60 px-2 py-1.5 text-[11px]">
               <span className="text-slate-500">B{index + 1}²</span>
-              <span className={index < revealed ? "text-cyan-200" : "text-slate-600"}>
+              <span className={index < revealed ? "text-blue-200" : "text-slate-600"}>
                 {index < revealed ? formatFixed(value * value, 4) : "—"}
               </span>
             </div>
           ))}
         </div>
       </div>
-      <div className="rounded-xl border border-cyan-400/12 bg-cyan-400/[0.04] p-3 text-xs leading-relaxed text-slate-400">
+      <div className="rounded-xl border border-blue-400/12 bg-blue-400/[0.04] p-3 text-xs leading-relaxed text-slate-400">
         Zero-vector safety: the backend rejects any vector with magnitude ≤ 10<sup>-12</sup> before dividing, so the
         cosine denominator can never be zero.
       </div>
@@ -813,20 +813,20 @@ function CosineStep({ trace, progress }: { trace: VerifyTrace; progress: number 
           <motion.p
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: p >= 0.72 ? 1 : 0.25, scale: p >= 0.72 ? 1 : 0.97 }}
-            className="mono text-3xl font-semibold text-cyan-100"
+            className="mono text-3xl font-semibold text-blue-100"
           >
             {p >= 0.72 ? formatFixed(s.value, 6) : "—"}
           </motion.p>
         </div>
 
-        <div className="relative mt-8 h-3 rounded-full bg-gradient-to-r from-rose-500/50 via-slate-600/50 to-cyan-400/60">
+        <div className="relative mt-8 h-3 rounded-full bg-gradient-to-r from-red-500/50 via-slate-600/50 to-blue-400/60">
           <div className="absolute -top-6 left-0 mono text-[10px] text-slate-500">-1</div>
           <div className="absolute -top-6 left-1/2 -translate-x-1/2 mono text-[10px] text-slate-500">0</div>
           <div className="absolute -top-6 right-0 mono text-[10px] text-slate-500">+1</div>
           <div className="absolute -bottom-6 left-0 mono text-[10px] text-slate-500">opposite</div>
           <div className="absolute -bottom-6 right-0 mono text-[10px] text-slate-500">identical</div>
-          <div className="absolute -top-1 h-5 w-px bg-amber-300/90" style={{ left: `${thresholdPercent}%` }}>
-            <span className="absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded border border-amber-300/25 bg-[#1a1508] px-1.5 py-0.5 text-[9px] text-amber-200">
+          <div className="absolute -top-1 h-5 w-px bg-red-300/90" style={{ left: `${thresholdPercent}%` }}>
+            <span className="absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded border border-red-300/25 bg-[#1a0d0d] px-1.5 py-0.5 text-[9px] text-red-200">
               threshold {formatFixed(threshold, 3)}
             </span>
           </div>
@@ -837,7 +837,7 @@ function CosineStep({ trace, progress }: { trace: VerifyTrace; progress: number 
               className="absolute -top-[7px] flex h-[26px] w-[3px] -translate-x-1/2 items-center justify-center"
               style={{ left: `${markerPercent}%` }}
             >
-              <span className="absolute h-5 w-5 rounded-full border-2 border-cyan-100 bg-cyan-400 shadow-[0_0_18px_rgba(34,211,238,0.7)]" />
+              <span className="absolute h-5 w-5 rounded-full border-2 border-blue-100 bg-blue-400 shadow-[0_0_18px_rgba(59,130,246,0.7)]" />
             </motion.div>
           )}
         </div>
@@ -851,17 +851,17 @@ function CosineStep({ trace, progress }: { trace: VerifyTrace; progress: number 
             denominator
           </div>
           <div className="panel-soft p-2">
-            <span className="mono block text-cyan-200">{p >= 0.72 ? formatFixed(s.value, 6) : "—"}</span>
+            <span className="mono block text-blue-200">{p >= 0.72 ? formatFixed(s.value, 6) : "—"}</span>
             similarity
           </div>
         </div>
       </div>
 
       {p >= 0.72 && p < 0.86 && (
-        <p className="text-center text-[11px] text-cyan-300/80">Relative direction of the two embeddings is shown on the scale above.</p>
+        <p className="text-center text-[11px] text-blue-300/80">Relative direction of the two embeddings is shown on the scale above.</p>
       )}
 
-      <div className="rounded-xl border border-amber-400/20 bg-amber-400/[0.05] p-3 text-xs leading-relaxed text-amber-100/85">
+      <div className="rounded-xl border border-red-400/20 bg-red-400/[0.05] p-3 text-xs leading-relaxed text-red-100/85">
         <span className="font-semibold">Similarity ≠ probability.</span> {s.warning}
       </div>
     </div>
@@ -890,11 +890,11 @@ function DecisionStep({ trace, progress }: { trace: VerifyTrace; progress: numbe
         <p className="text-xs font-medium uppercase tracking-wider text-slate-400">Backend comparison</p>
         <div className="mono mt-2 flex flex-wrap items-center gap-2 text-lg text-slate-100">
           <motion.span initial={{ opacity: 0 }} animate={{ opacity: p >= 0.5 ? 1 : 0.2 }}>{p >= 0.5 ? formatFixed(score, 6) : "—"}</motion.span>
-          <motion.span initial={{ opacity: 0 }} animate={{ opacity: p >= 0.5 ? 1 : 0.2 }} className="text-cyan-300">
+          <motion.span initial={{ opacity: 0 }} animate={{ opacity: p >= 0.5 ? 1 : 0.2 }} className="text-blue-300">
             {trace.threshold.operator}
           </motion.span>
           <motion.span initial={{ opacity: 0 }} animate={{ opacity: p >= 0.5 ? 1 : 0.2 }}>{p >= 0.5 ? formatFixed(threshold, 3) : "—"}</motion.span>
-          <motion.span initial={{ opacity: 0 }} animate={{ opacity: p >= 0.62 ? 1 : 0.2 }} className={matched ? "text-emerald-300" : "text-rose-300"}>
+          <motion.span initial={{ opacity: 0 }} animate={{ opacity: p >= 0.62 ? 1 : 0.2 }} className={matched ? "text-blue-300" : "text-red-300"}>
             → {p >= 0.62 ? (matched ? "TRUE" : "FALSE") : "…"}
           </motion.span>
         </div>
@@ -903,17 +903,17 @@ function DecisionStep({ trace, progress }: { trace: VerifyTrace; progress: numbe
       <motion.div
         initial={{ opacity: 0, y: 8, scale: 0.98 }}
         animate={{ opacity: p >= 0.68 ? 1 : 0.15, y: 0, scale: p >= 0.68 ? 1 : 0.98 }}
-        className={`rounded-2xl border p-5 ${matched ? "border-emerald-400/35 bg-emerald-400/[0.08]" : "border-rose-400/35 bg-rose-500/[0.08]"}`}
+        className={`rounded-2xl border p-5 ${matched ? "border-blue-400/35 bg-blue-400/[0.08]" : "border-red-400/35 bg-red-500/[0.08]"}`}
         aria-live="polite"
       >
         <div className="flex items-center gap-3">
           {matched ? (
-            <CheckCircle2 className="h-8 w-8 shrink-0 text-emerald-300" aria-hidden="true" />
+            <CheckCircle2 className="h-8 w-8 shrink-0 text-blue-300" aria-hidden="true" />
           ) : (
-            <XCircle className="h-8 w-8 shrink-0 text-rose-300" aria-hidden="true" />
+            <XCircle className="h-8 w-8 shrink-0 text-red-300" aria-hidden="true" />
           )}
           <div>
-            <p className={`text-xl font-semibold tracking-wide sm:text-2xl ${matched ? "text-emerald-100" : "text-rose-100"}`}>
+            <p className={`text-xl font-semibold tracking-wide sm:text-2xl ${matched ? "text-blue-100" : "text-red-100"}`}>
               {p >= 0.68 ? trace.decision.status : "Evaluating decision…"}
             </p>
             <p className="mt-1 text-xs text-slate-400">
@@ -923,21 +923,21 @@ function DecisionStep({ trace, progress }: { trace: VerifyTrace; progress: numbe
         </div>
 
         {p >= 0.68 && matched && trace.registered.name && (
-          <div className="mt-4 rounded-xl border border-emerald-400/20 bg-emerald-400/[0.06] p-3">
-            <p className="text-[11px] uppercase tracking-wider text-emerald-200/70">Previously registered identity</p>
+          <div className="mt-4 rounded-xl border border-blue-400/20 bg-blue-400/[0.06] p-3">
+            <p className="text-[11px] uppercase tracking-wider text-blue-200/70">Previously registered identity</p>
             <p className="mt-1 text-base font-medium text-slate-50">{trace.registered.name}</p>
-            <p className="mono mt-0.5 text-xs text-emerald-200/80">User ID: {trace.registered.userId}</p>
+            <p className="mono mt-0.5 text-xs text-blue-200/80">User ID: {trace.registered.userId}</p>
           </div>
         )}
         {p >= 0.68 && !matched && (
-          <p className="mt-4 rounded-xl border border-rose-400/20 bg-rose-500/[0.06] p-3 text-xs leading-relaxed text-rose-100/85">
+          <p className="mt-4 rounded-xl border border-red-400/20 bg-red-500/[0.06] p-3 text-xs leading-relaxed text-red-100/85">
             Identity not verified. No registered name is revealed for a mismatch.
           </p>
         )}
       </motion.div>
 
-      <div className="rounded-xl border border-cyan-400/12 bg-cyan-400/[0.04] p-3 text-xs leading-relaxed text-slate-400">
-        <span className="font-medium text-cyan-100/90">Threshold source:</span> {trace.threshold.source}
+      <div className="rounded-xl border border-blue-400/12 bg-blue-400/[0.04] p-3 text-xs leading-relaxed text-slate-400">
+        <span className="font-medium text-blue-100/90">Threshold source:</span> {trace.threshold.source}
       </div>
       <p className="text-xs leading-relaxed text-slate-500">
         The comparison uses the actual complete 128-dimensional embeddings. A score at or above the configured threshold
@@ -1074,11 +1074,11 @@ export function LiveMath({ trace, photoDataUrl, isReplay }: LiveMathProps) {
               {completedCount} completed · {pendingCount} pending · playback reveals the exact backend outputs (timings only control reveal)
             </p>
           </div>
-          <span className="mono text-xs text-cyan-200">{Math.round(overall)}%</span>
+          <span className="mono text-xs text-blue-200">{Math.round(overall)}%</span>
         </div>
 
         <div className="h-2 w-full overflow-hidden rounded-full bg-white/[0.06]" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(overall)} aria-label="Verification calculation progress">
-          <div className="h-full rounded-full bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500" style={{ width: `${overall}%` }} />
+          <div className="h-full rounded-full bg-gradient-to-r from-blue-400 via-blue-400 to-blue-500" style={{ width: `${overall}%` }} />
         </div>
 
         <div className="mt-4 grid grid-cols-4 gap-1.5 sm:grid-cols-8">
@@ -1096,30 +1096,30 @@ export function LiveMath({ trace, photoDataUrl, isReplay }: LiveMathProps) {
                 aria-label={`Step ${index + 1}: ${step.title}${isDone ? " (completed)" : isActive ? " (active)" : " (pending)"}`}
                 className={`relative overflow-hidden rounded-lg border px-1.5 py-2 text-left transition ${
                   isActive
-                    ? "border-cyan-300/50 bg-cyan-400/10"
+                    ? "border-blue-300/50 bg-blue-400/10"
                     : isDone
-                      ? "border-cyan-400/15 bg-cyan-400/[0.04] hover:border-cyan-300/30"
+                      ? "border-blue-400/15 bg-blue-400/[0.04] hover:border-blue-300/30"
                       : "border-white/[0.05] bg-white/[0.02] opacity-60"
                 } ${clickable ? "cursor-pointer" : "cursor-default"}`}
               >
                 <span className="flex items-center gap-1">
                   {isDone ? (
-                    <Check className="h-3 w-3 shrink-0 text-emerald-300" aria-hidden="true" />
+                    <Check className="h-3 w-3 shrink-0 text-blue-300" aria-hidden="true" />
                   ) : isActive ? (
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-300" />
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-300" />
                   ) : (
                     <Circle className="h-3 w-3 shrink-0 text-slate-600" aria-hidden="true" />
                   )}
-                  <span className={`mono text-[10px] ${isActive ? "text-cyan-100" : isDone ? "text-slate-300" : "text-slate-600"}`}>
+                  <span className={`mono text-[10px] ${isActive ? "text-blue-100" : isDone ? "text-slate-300" : "text-slate-600"}`}>
                     {String(index + 1).padStart(2, "0")}
                   </span>
                 </span>
-                <span className={`mt-1 block truncate text-[10px] font-medium ${isActive ? "text-cyan-50" : isDone ? "text-slate-300" : "text-slate-600"}`}>
+                <span className={`mt-1 block truncate text-[10px] font-medium ${isActive ? "text-blue-50" : isDone ? "text-slate-300" : "text-slate-600"}`}>
                   {step.title}
                 </span>
                 {isActive && (
-                  <span className="absolute inset-x-0 bottom-0 h-0.5 bg-cyan-400/20">
-                    <span className="block h-full bg-cyan-300" style={{ width: `${p * 100}%` }} />
+                  <span className="absolute inset-x-0 bottom-0 h-0.5 bg-blue-400/20">
+                    <span className="block h-full bg-blue-300" style={{ width: `${p * 100}%` }} />
                   </span>
                 )}
               </button>
@@ -1159,11 +1159,11 @@ export function LiveMath({ trace, photoDataUrl, isReplay }: LiveMathProps) {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             className={`mt-4 flex flex-col gap-3 rounded-xl border p-4 sm:flex-row sm:items-center sm:justify-between ${
-              trace.decision.matched ? "border-emerald-400/25 bg-emerald-400/[0.06]" : "border-rose-400/25 bg-rose-500/[0.06]"
+              trace.decision.matched ? "border-blue-400/25 bg-blue-400/[0.06]" : "border-red-400/25 bg-red-500/[0.06]"
             }`}
           >
             <div>
-              <p className={`text-sm font-semibold tracking-wide ${trace.decision.matched ? "text-emerald-100" : "text-rose-100"}`}>
+              <p className={`text-sm font-semibold tracking-wide ${trace.decision.matched ? "text-blue-100" : "text-red-100"}`}>
                 {trace.decision.status}
               </p>
               <p className="mt-0.5 text-xs text-slate-400">

@@ -46,11 +46,11 @@ const reveal = {
 };
 
 const CHART_TOOLTIP_STYLE = {
-  backgroundColor: "#081120",
-  border: "1px solid rgba(103,232,249,0.25)",
+  backgroundColor: "#141821",
+  border: "1px solid rgba(147,197,253,0.25)",
   borderRadius: "10px",
   fontSize: "11px",
-  color: "#e2f3ff",
+  color: "#e8f0fb",
 };
 
 function useMounted() {
@@ -61,7 +61,7 @@ function useMounted() {
 
 function ExampleBadge() {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/25 bg-amber-400/[0.06] px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.12em] text-amber-200/85">
+    <span className="inline-flex items-center gap-1 rounded-full border border-red-400/25 bg-red-400/[0.06] px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.12em] text-red-200/85">
       Educational example
     </span>
   );
@@ -92,24 +92,24 @@ function TopicCard({
       <div className="mt-4 grid min-w-0 gap-4 lg:grid-cols-[1.05fr_0.95fr]">
         <div className="min-w-0 space-y-3">
           <div className="panel-soft min-w-0 px-4 py-3">
-            <div className="mono min-w-0 overflow-x-auto text-[13px] text-cyan-100/95">
+            <div className="mono min-w-0 overflow-x-auto text-[13px] text-blue-100/95">
               <KatexFormula formula={formula} display />
             </div>
           </div>
-          <div className="rounded-xl border border-amber-400/12 bg-amber-400/[0.03] p-3.5">
-            <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-amber-200/70">
+          <div className="rounded-xl border border-red-400/12 bg-red-400/[0.03] p-3.5">
+            <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-red-200/70">
               Simple numerical example · illustrative numbers
             </p>
             <div className="mt-2 text-sm leading-relaxed text-slate-200">{example}</div>
           </div>
           <p className="text-xs leading-relaxed text-slate-400">
-            <span className="font-medium text-cyan-200/90">Application in face recognition:</span> {application}
+            <span className="font-medium text-blue-200/90">Application in face recognition:</span> {application}
           </p>
         </div>
 
         <div className="panel-soft flex min-w-0 flex-col p-4">
           <div className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.14em] text-slate-500">
-            <Activity className="h-3.5 w-3.5 text-cyan-400/70" aria-hidden="true" />
+            <Activity className="h-3.5 w-3.5 text-blue-400/70" aria-hidden="true" />
             Animated explanation · educational
           </div>
           <div className="mt-3 flex flex-1 items-center justify-center">{animation}</div>
@@ -136,7 +136,7 @@ function TopicSection({
   return (
     <section id={id} className="scroll-mt-24">
       <div className="flex items-start gap-3">
-        <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-300/25 bg-cyan-400/10 text-cyan-300">
+        <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-300/25 bg-blue-400/10 text-blue-300">
           {icon}
         </span>
         <div>
@@ -161,7 +161,7 @@ function MatrixAnim() {
             key={index}
             animate={{ opacity: [0.35, 1, 0.35], scale: [1, 1.03, 1] }}
             transition={{ duration: 2.4, repeat: Infinity, delay: index * 0.18, ease: "easeInOut" }}
-            className="mono flex h-12 items-center justify-center rounded-lg border border-cyan-400/20 bg-cyan-400/10 text-xs text-cyan-100"
+            className="mono flex h-12 items-center justify-center rounded-lg border border-blue-400/20 bg-blue-400/10 text-xs text-blue-100"
           >
             {value}
           </motion.div>
@@ -188,7 +188,7 @@ function VectorAnim() {
         y1="120"
         x2="120"
         y2="32"
-        stroke="#22d3ee"
+        stroke="#3b82f6"
         strokeWidth="2.5"
         strokeLinecap="round"
         animate={{ pathLength: [0, 1] }}
@@ -198,7 +198,7 @@ function VectorAnim() {
         cx="120"
         cy="32"
         r="4"
-        fill="#a5f3fc"
+        fill="#93c5fd"
         animate={{ opacity: [0, 1, 1, 0] }}
         transition={{ duration: 2.2, repeat: Infinity }}
       />
@@ -206,7 +206,7 @@ function VectorAnim() {
       <line x1="30" y1="120" x2="120" y2="120" stroke="rgba(96,165,250,0.45)" strokeDasharray="3 3" />
       <text x="72" y="138" fill="#93c5fd" fontSize="10" fontFamily="monospace">3</text>
       <text x="124" y="82" fill="#93c5fd" fontSize="10" fontFamily="monospace">4</text>
-      <text x="128" y="28" fill="#a5f3fc" fontSize="10" fontFamily="monospace">v = (3, 4)</text>
+      <text x="128" y="28" fill="#93c5fd" fontSize="10" fontFamily="monospace">v = (3, 4)</text>
     </svg>
   );
 }
@@ -223,19 +223,19 @@ function DotProductAnim() {
         {terms.map((term, index) => (
           <motion.div
             key={index}
-            animate={{ opacity: [0.4, 1, 0.4], borderColor: ["rgba(94,174,255,0.14)", "rgba(103,232,249,0.6)", "rgba(94,174,255,0.14)"] }}
+            animate={{ opacity: [0.4, 1, 0.4], borderColor: ["rgba(94,174,255,0.14)", "rgba(147,197,253,0.6)", "rgba(94,174,255,0.14)"] }}
             transition={{ duration: 2.4, repeat: Infinity, delay: index * 0.45 }}
-            className="mono flex items-center justify-between rounded-lg border bg-[#050d1b]/60 px-3 py-2 text-xs"
+            className="mono flex items-center justify-between rounded-lg border bg-[#0e1217]/60 px-3 py-2 text-xs"
           >
             <span className="text-slate-400">{term.a} × {term.b}</span>
-            <span className="text-cyan-200">= {term.p}</span>
+            <span className="text-blue-200">= {term.p}</span>
           </motion.div>
         ))}
       </div>
       <motion.div
         animate={{ opacity: [0.6, 1, 0.6] }}
         transition={{ duration: 2.4, repeat: Infinity, delay: 1.5 }}
-        className="mono mt-3 rounded-lg border border-cyan-300/25 bg-cyan-400/10 px-3 py-2 text-center text-sm text-cyan-100"
+        className="mono mt-3 rounded-lg border border-blue-300/25 bg-blue-400/10 px-3 py-2 text-center text-sm text-blue-100"
       >
         4 + 10 + 18 = 32
       </motion.div>
@@ -248,8 +248,8 @@ function MagnitudeAnim() {
     <svg viewBox="0 0 240 150" className="h-auto w-full max-w-[260px]" role="img" aria-label="Right triangle with legs 3 and 4 and hypotenuse 5">
       <motion.path
         d="M40 120 L160 120 L160 40 Z"
-        fill="rgba(34,211,238,0.06)"
-        stroke="#22d3ee"
+        fill="rgba(59,130,246,0.06)"
+        stroke="#3b82f6"
         strokeWidth="2.5"
         strokeLinejoin="round"
         animate={{ pathLength: [0, 1] }}
@@ -258,7 +258,7 @@ function MagnitudeAnim() {
       <rect x="146" y="106" width="14" height="14" fill="none" stroke="rgba(148,163,184,0.45)" />
       <text x="96" y="138" fill="#93c5fd" fontSize="11" fontFamily="monospace">3 (v₁)</text>
       <text x="170" y="84" fill="#93c5fd" fontSize="11" fontFamily="monospace">4 (v₂)</text>
-      <text x="62" y="72" fill="#a5f3fc" fontSize="11" fontFamily="monospace">‖v‖ = 5</text>
+      <text x="62" y="72" fill="#93c5fd" fontSize="11" fontFamily="monospace">‖v‖ = 5</text>
       <text x="40" y="24" fill="rgba(148,163,184,0.7)" fontSize="9" fontFamily="monospace">√(3² + 4²) = √25 = 5</text>
     </svg>
   );
@@ -275,14 +275,14 @@ function CoordinatesAnim() {
       {[20, 60, 100, 120].map((y) => (
         <line key={y} x1="16" y1={y} x2="24" y2={y} stroke="rgba(148,163,184,0.35)" />
       ))}
-      <line x1="60" y1="60" x2="180" y2="60" stroke="#22d3ee" strokeWidth="2" strokeDasharray="5 4" className="animate-dash" />
-      <circle cx="60" cy="60" r="5" fill="#67e8f9" />
-      <circle cx="180" cy="60" r="5" fill="#67e8f9" />
-      <motion.circle cx="60" cy="60" r="9" fill="none" stroke="rgba(103,232,249,0.5)" animate={{ r: [6, 15], opacity: [0.7, 0] }} transition={{ duration: 2.2, repeat: Infinity }} />
-      <motion.circle cx="180" cy="60" r="9" fill="none" stroke="rgba(103,232,249,0.5)" animate={{ r: [6, 15], opacity: [0.7, 0] }} transition={{ duration: 2.2, repeat: Infinity, delay: 0.4 }} />
-      <text x="46" y="50" fill="#a5f3fc" fontSize="10" fontFamily="monospace">(100, 80)</text>
-      <text x="166" y="50" fill="#a5f3fc" fontSize="10" fontFamily="monospace">(160, 80)</text>
-      <text x="104" y="78" fill="#fcd34d" fontSize="10" fontFamily="monospace">d = 60 px</text>
+      <line x1="60" y1="60" x2="180" y2="60" stroke="#3b82f6" strokeWidth="2" strokeDasharray="5 4" className="animate-dash" />
+      <circle cx="60" cy="60" r="5" fill="#60a5fa" />
+      <circle cx="180" cy="60" r="5" fill="#60a5fa" />
+      <motion.circle cx="60" cy="60" r="9" fill="none" stroke="rgba(147,197,253,0.5)" initial={{ r: 9, opacity: 0.7 }} animate={{ r: [6, 15], opacity: [0.7, 0] }} transition={{ duration: 2.2, repeat: Infinity }} />
+      <motion.circle cx="180" cy="60" r="9" fill="none" stroke="rgba(147,197,253,0.5)" initial={{ r: 9, opacity: 0.7 }} animate={{ r: [6, 15], opacity: [0.7, 0] }} transition={{ duration: 2.2, repeat: Infinity, delay: 0.4 }} />
+      <text x="46" y="50" fill="#93c5fd" fontSize="10" fontFamily="monospace">(100, 80)</text>
+      <text x="166" y="50" fill="#93c5fd" fontSize="10" fontFamily="monospace">(160, 80)</text>
+      <text x="104" y="78" fill="#f87171" fontSize="10" fontFamily="monospace">d = 60 px</text>
       <text x="26" y="140" fill="rgba(148,163,184,0.65)" fontSize="9" fontFamily="monospace">x →</text>
       <text x="8" y="20" fill="rgba(148,163,184,0.65)" fontSize="9" fontFamily="monospace">y ↑</text>
     </svg>
@@ -299,12 +299,12 @@ function LandmarksAnim() {
   ];
   return (
     <svg viewBox="0 0 220 150" className="h-auto w-full max-w-[250px]" role="img" aria-label="Five facial landmarks on a face outline">
-      <path d="M110 14 C64 14 44 48 46 86 C48 118 68 140 94 146 C102 148 118 148 126 146 C152 140 172 118 174 86 C176 48 156 14 110 14 Z" fill="rgba(8,24,44,0.5)" stroke="rgba(103,232,249,0.55)" strokeWidth="1.5" />
+      <path d="M110 14 C64 14 44 48 46 86 C48 118 68 140 94 146 C102 148 118 148 126 146 C152 140 172 118 174 86 C176 48 156 14 110 14 Z" fill="rgba(8,24,44,0.5)" stroke="rgba(147,197,253,0.55)" strokeWidth="1.5" />
       {points.map((point, index) => (
         <motion.g key={point.label} animate={{ opacity: [0.45, 1, 0.45] }} transition={{ duration: 2.2, repeat: Infinity, delay: index * 0.32 }}>
-          <circle cx={point.x} cy={point.y} r="10" fill="rgba(34,211,238,0.1)" />
-          <circle cx={point.x} cy={point.y} r="3.5" fill="#67e8f9" />
-          <text x={point.x + 8} y={point.y - 6} fill="#cffafe" fontSize="8" fontFamily="monospace">{point.label}</text>
+          <circle cx={point.x} cy={point.y} r="10" fill="rgba(59,130,246,0.1)" />
+          <circle cx={point.x} cy={point.y} r="3.5" fill="#60a5fa" />
+          <text x={point.x + 8} y={point.y - 6} fill="#dbeafe" fontSize="8" fontFamily="monospace">{point.label}</text>
         </motion.g>
       ))}
     </svg>
@@ -315,15 +315,15 @@ function AlignmentAnim() {
   return (
     <svg viewBox="0 0 300 150" className="h-auto w-full max-w-[320px]" role="img" aria-label="Face alignment from tilted landmarks to a canonical square">
       <g opacity="0.9">
-        <path d="M32 38 L102 28 L112 108 L40 118 Z" fill="rgba(34,211,238,0.05)" stroke="rgba(103,232,249,0.45)" strokeDasharray="4 3" />
-        <circle cx="52" cy="58" r="3" fill="#67e8f9" />
-        <circle cx="86" cy="53" r="3" fill="#67e8f9" />
-        <circle cx="71" cy="76" r="3" fill="#67e8f9" />
-        <circle cx="59" cy="98" r="3" fill="#67e8f9" />
-        <circle cx="82" cy="95" r="3" fill="#67e8f9" />
+        <path d="M32 38 L102 28 L112 108 L40 118 Z" fill="rgba(59,130,246,0.05)" stroke="rgba(147,197,253,0.45)" strokeDasharray="4 3" />
+        <circle cx="52" cy="58" r="3" fill="#60a5fa" />
+        <circle cx="86" cy="53" r="3" fill="#60a5fa" />
+        <circle cx="71" cy="76" r="3" fill="#60a5fa" />
+        <circle cx="59" cy="98" r="3" fill="#60a5fa" />
+        <circle cx="82" cy="95" r="3" fill="#60a5fa" />
         <text x="34" y="138" fill="rgba(148,163,184,0.7)" fontSize="9" fontFamily="monospace">detected (tilted)</text>
       </g>
-      <motion.path d="M138 76 L166 76 M158 68 L166 76 L158 84" fill="none" stroke="#38bdf8" strokeWidth="2" animate={{ x: [0, 6, 0] }} transition={{ duration: 1.8, repeat: Infinity }} />
+      <motion.path d="M138 76 L166 76 M158 68 L166 76 L158 84" fill="none" stroke="#3b82f6" strokeWidth="2" animate={{ x: [0, 6, 0] }} transition={{ duration: 1.8, repeat: Infinity }} />
       <g>
         <motion.rect
           x="200"
@@ -331,16 +331,16 @@ function AlignmentAnim() {
           width="72"
           height="72"
           rx="4"
-          fill="rgba(34,211,238,0.06)"
-          stroke="#22d3ee"
+          fill="rgba(59,130,246,0.06)"
+          stroke="#3b82f6"
           strokeWidth="2"
           animate={{ rotate: [0, 0, 0] }}
         />
-        <circle cx="222" cy="60" r="3" fill="#67e8f9" />
-        <circle cx="250" cy="60" r="3" fill="#67e8f9" />
-        <circle cx="236" cy="78" r="3" fill="#67e8f9" />
-        <circle cx="224" cy="94" r="3" fill="#67e8f9" />
-        <circle cx="248" cy="94" r="3" fill="#67e8f9" />
+        <circle cx="222" cy="60" r="3" fill="#60a5fa" />
+        <circle cx="250" cy="60" r="3" fill="#60a5fa" />
+        <circle cx="236" cy="78" r="3" fill="#60a5fa" />
+        <circle cx="224" cy="94" r="3" fill="#60a5fa" />
+        <circle cx="248" cy="94" r="3" fill="#60a5fa" />
         <text x="196" y="126" fill="rgba(148,163,184,0.7)" fontSize="9" fontFamily="monospace">canonical 112×112</text>
       </g>
     </svg>
@@ -358,13 +358,13 @@ function FarAnim() {
             key={i}
             animate={i < 2 ? { opacity: [0.3, 1, 0.3] } : undefined}
             transition={i < 2 ? { duration: 1.8, repeat: Infinity, delay: i * 0.3 } : undefined}
-            className={`h-3 rounded-[2px] ${i < 2 ? "bg-rose-400" : "bg-cyan-400/30"}`}
+            className={`h-3 rounded-[2px] ${i < 2 ? "bg-red-400" : "bg-blue-400/30"}`}
           />
         ))}
       </div>
       <div className="mono mt-3 flex items-center justify-between text-xs">
         <span className="text-slate-400">FAR = 2 / 1000</span>
-        <span className="text-rose-200">= 0.002 (0.2%)</span>
+        <span className="text-red-200">= 0.002 (0.2%)</span>
       </div>
     </div>
   );
@@ -381,13 +381,13 @@ function FrrAnim() {
             key={i}
             animate={i < 5 ? { opacity: [0.35, 1, 0.35] } : undefined}
             transition={i < 5 ? { duration: 1.8, repeat: Infinity, delay: i * 0.15 } : undefined}
-            className={`h-3 rounded-[2px] ${i < 5 ? "bg-amber-400" : "bg-cyan-400/30"}`}
+            className={`h-3 rounded-[2px] ${i < 5 ? "bg-red-400" : "bg-blue-400/30"}`}
           />
         ))}
       </div>
       <div className="mono mt-3 flex items-center justify-between text-xs">
         <span className="text-slate-400">FRR = 5 / 1000</span>
-        <span className="text-amber-200">= 0.005 (0.5%)</span>
+        <span className="text-red-200">= 0.005 (0.5%)</span>
       </div>
     </div>
   );
@@ -409,15 +409,15 @@ function CosineInteractive() {
       <svg viewBox="0 0 220 150" className="h-auto w-full" role="img" aria-label="Two unit vectors with adjustable angle showing cosine similarity">
         <line x1="20" y1={originY} x2="205" y2={originY} stroke="rgba(148,163,184,0.3)" />
         <line x1={originX} y1="135" x2={originX} y2="20" stroke="rgba(148,163,184,0.3)" />
-        <path d={`M ${originX + 24} ${originY} A 24 24 0 0 0 ${originX + 24 * Math.cos(radians)} ${originY - 24 * Math.sin(radians)}`} fill="none" stroke="rgba(251,191,36,0.75)" strokeWidth="1.5" />
-        <line x1={originX} y1={originY} x2={originX + scale} y2={originY} stroke="#22d3ee" strokeWidth="2.5" strokeLinecap="round" />
+        <path d={`M ${originX + 24} ${originY} A 24 24 0 0 0 ${originX + 24 * Math.cos(radians)} ${originY - 24 * Math.sin(radians)}`} fill="none" stroke="rgba(239,68,68,0.75)" strokeWidth="1.5" />
+        <line x1={originX} y1={originY} x2={originX + scale} y2={originY} stroke="#3b82f6" strokeWidth="2.5" strokeLinecap="round" />
         <line x1={originX} y1={originY} x2={endX} y2={endY} stroke="#60a5fa" strokeWidth="2.5" strokeLinecap="round" />
-        <circle cx={originX + scale} cy={originY} r="3.5" fill="#a5f3fc" />
+        <circle cx={originX + scale} cy={originY} r="3.5" fill="#93c5fd" />
         <circle cx={endX} cy={endY} r="3.5" fill="#bfdbfe" />
-        <text x={originX + scale + 4} y={originY + 12} fill="#a5f3fc" fontSize="9" fontFamily="monospace">A=(1,0)</text>
+        <text x={originX + scale + 4} y={originY + 12} fill="#93c5fd" fontSize="9" fontFamily="monospace">A=(1,0)</text>
         <text x={Math.min(178, endX + 4)} y={Math.max(16, endY - 4)} fill="#bfdbfe" fontSize="9" fontFamily="monospace">B</text>
-        <text x="72" y="142" fill="#fcd34d" fontSize="10" fontFamily="monospace">θ = {angle}°</text>
-        <text x="130" y="142" fill="#a5f3fc" fontSize="10" fontFamily="monospace">cos θ = {cosine.toFixed(4)}</text>
+        <text x="72" y="142" fill="#f87171" fontSize="10" fontFamily="monospace">θ = {angle}°</text>
+        <text x="130" y="142" fill="#93c5fd" fontSize="10" fontFamily="monospace">cos θ = {cosine.toFixed(4)}</text>
       </svg>
       <label htmlFor="cosine-angle" className="mt-1 block text-[11px] text-slate-400">
         Drag to change the angle between the two vectors (educational example)
@@ -430,7 +430,7 @@ function CosineInteractive() {
         step={1}
         value={angle}
         onChange={(event) => setAngle(Number(event.target.value))}
-        className="mt-2 w-full accent-cyan-400"
+        className="mt-2 w-full accent-blue-400"
       />
       <div className="mono mt-2 flex justify-between text-[10px] text-slate-500">
         <span>θ=0° → cos=1</span>
@@ -448,24 +448,24 @@ function VectorCompareAnim() {
       {[0, 1, 2, 3, 4, 5, 6, 7].map((n) => (
         <line key={n} x1={25 + n * 24} y1="125" x2={25 + n * 24} y2="129" stroke="rgba(148,163,184,0.35)" />
       ))}
-      <line x1="25" y1="125" x2="49" y2="101" stroke="#22d3ee" strokeWidth="2.5" strokeLinecap="round" />
+      <line x1="25" y1="125" x2="49" y2="101" stroke="#3b82f6" strokeWidth="2.5" strokeLinecap="round" />
       <line x1="25" y1="125" x2="121" y2="53" stroke="#60a5fa" strokeWidth="2.5" strokeLinecap="round" />
       <motion.line
         x1="49"
         y1="101"
         x2="121"
         y2="53"
-        stroke="#fbbf24"
+        stroke="#ef4444"
         strokeWidth="2"
         strokeDasharray="5 4"
         animate={{ opacity: [0.35, 1, 0.35] }}
         transition={{ duration: 1.8, repeat: Infinity }}
       />
-      <circle cx="49" cy="101" r="3.5" fill="#a5f3fc" />
+      <circle cx="49" cy="101" r="3.5" fill="#93c5fd" />
       <circle cx="121" cy="53" r="3.5" fill="#bfdbfe" />
-      <text x="52" y="94" fill="#a5f3fc" fontSize="10" fontFamily="monospace">A=(1,2)</text>
+      <text x="52" y="94" fill="#93c5fd" fontSize="10" fontFamily="monospace">A=(1,2)</text>
       <text x="116" y="46" fill="#bfdbfe" fontSize="10" fontFamily="monospace">B=(4,6)</text>
-      <text x="70" y="92" fill="#fcd34d" fontSize="10" fontFamily="monospace">d = 5</text>
+      <text x="70" y="92" fill="#f87171" fontSize="10" fontFamily="monospace">d = 5</text>
     </svg>
   );
 }
@@ -493,9 +493,9 @@ function ScoreDistributionChart() {
           <XAxis dataKey="x" type="number" domain={[-0.4, 0.9]} tick={{ fill: "#7c93b0", fontSize: 10 }} stroke="rgba(148,163,184,0.25)" tickCount={7} />
           <YAxis tick={{ fill: "#7c93b0", fontSize: 10 }} stroke="rgba(148,163,184,0.25)" />
           <Tooltip contentStyle={CHART_TOOLTIP_STYLE} labelFormatter={(v) => `score ${Number(v).toFixed(2)}`} formatter={(value, name) => [String(value), name === "genuine" ? "genuine (illustrative)" : "impostor (illustrative)"]} />
-          <ReferenceLine x={0.363} stroke="#fbbf24" strokeDasharray="4 4" label={{ value: "0.363", fill: "#fcd34d", fontSize: 10, position: "insideTopRight" }} />
-          <Area type="monotone" dataKey="impostor" stroke="#fb7185" fill="rgba(251,113,133,0.16)" strokeWidth={1.8} isAnimationActive />
-          <Area type="monotone" dataKey="genuine" stroke="#22d3ee" fill="rgba(34,211,238,0.16)" strokeWidth={1.8} isAnimationActive />
+          <ReferenceLine x={0.363} stroke="#ef4444" strokeDasharray="4 4" label={{ value: "0.363", fill: "#f87171", fontSize: 10, position: "insideTopRight" }} />
+          <Area type="monotone" dataKey="impostor" stroke="#f87171" fill="rgba(248,113,113,0.16)" strokeWidth={1.8} isAnimationActive />
+          <Area type="monotone" dataKey="genuine" stroke="#3b82f6" fill="rgba(59,130,246,0.16)" strokeWidth={1.8} isAnimationActive />
         </AreaChart>
       </ResponsiveContainer>
     </div>
@@ -523,8 +523,8 @@ function FarFrrChart() {
           <XAxis dataKey="t" type="number" domain={[-0.3, 1.05]} tick={{ fill: "#7c93b0", fontSize: 10 }} stroke="rgba(148,163,184,0.25)" tickCount={7} />
           <YAxis domain={[0, 100]} tick={{ fill: "#7c93b0", fontSize: 10 }} stroke="rgba(148,163,184,0.25)" />
           <Tooltip contentStyle={CHART_TOOLTIP_STYLE} labelFormatter={(v) => `threshold ${Number(v).toFixed(2)}`} formatter={(value, name) => [`${value}%`, name === "far" ? "FAR (illustrative)" : "FRR (illustrative)"]} />
-          <ReferenceLine x={0.363} stroke="#fbbf24" strokeDasharray="4 4" label={{ value: "0.363", fill: "#fcd34d", fontSize: 10, position: "insideTopRight" }} />
-          <Line type="monotone" dataKey="far" stroke="#fb7185" strokeWidth={2} dot={false} />
+          <ReferenceLine x={0.363} stroke="#ef4444" strokeDasharray="4 4" label={{ value: "0.363", fill: "#f87171", fontSize: 10, position: "insideTopRight" }} />
+          <Line type="monotone" dataKey="far" stroke="#f87171" strokeWidth={2} dot={false} />
           <Line type="monotone" dataKey="frr" stroke="#60a5fa" strokeWidth={2} dot={false} />
         </LineChart>
       </ResponsiveContainer>
@@ -552,8 +552,8 @@ function GradientChart() {
           <XAxis dataKey="step" tick={{ fill: "#7c93b0", fontSize: 10 }} stroke="rgba(148,163,184,0.25)" label={{ value: "step t", position: "insideBottom", offset: -2, fill: "#7c93b0", fontSize: 10 }} />
           <YAxis domain={[0, 3.4]} tick={{ fill: "#7c93b0", fontSize: 10 }} stroke="rgba(148,163,184,0.25)" />
           <Tooltip contentStyle={CHART_TOOLTIP_STYLE} formatter={(value) => [String(value), "weight w"]} labelFormatter={(v) => `step ${v}`} />
-          <ReferenceLine y={3} stroke="#fbbf24" strokeDasharray="4 4" label={{ value: "minimum w = 3", fill: "#fcd34d", fontSize: 10, position: "insideTopLeft" }} />
-          <Line type="monotone" dataKey="weight" stroke="#22d3ee" strokeWidth={2.2} dot={{ r: 3, fill: "#22d3ee" }} isAnimationActive />
+          <ReferenceLine y={3} stroke="#ef4444" strokeDasharray="4 4" label={{ value: "minimum w = 3", fill: "#f87171", fontSize: 10, position: "insideTopLeft" }} />
+          <Line type="monotone" dataKey="weight" stroke="#3b82f6" strokeWidth={2.2} dot={{ r: 3, fill: "#3b82f6" }} isAnimationActive />
         </LineChart>
       </ResponsiveContainer>
     </div>
@@ -579,8 +579,8 @@ function SigmoidChart() {
           <XAxis dataKey="z" type="number" domain={[-6, 6]} tick={{ fill: "#7c93b0", fontSize: 10 }} stroke="rgba(148,163,184,0.25)" tickCount={7} />
           <YAxis domain={[0, 1]} tick={{ fill: "#7c93b0", fontSize: 10 }} stroke="rgba(148,163,184,0.25)" />
           <Tooltip contentStyle={CHART_TOOLTIP_STYLE} formatter={(value) => [String(value), "illustrative probability"]} labelFormatter={(v) => `z = ${v}`} />
-          <ReferenceLine y={0.5} stroke="#fbbf24" strokeDasharray="4 4" />
-          <Line type="monotone" dataKey="p" stroke="#818cf8" strokeWidth={2.2} dot={false} />
+          <ReferenceLine y={0.5} stroke="#ef4444" strokeDasharray="4 4" />
+          <Line type="monotone" dataKey="p" stroke="#60a5fa" strokeWidth={2.2} dot={false} />
         </LineChart>
       </ResponsiveContainer>
     </div>
@@ -608,15 +608,15 @@ export default function LearnPage() {
         description="Formulas, simple numerical examples and animated explanations for every mathematical area used in this project. All examples on this page use fixed illustrative numbers and are clearly labelled."
       />
 
-      <div className="mb-8 flex items-start gap-3 rounded-2xl border border-cyan-400/15 bg-cyan-400/[0.04] p-4 text-sm leading-relaxed text-slate-300">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" aria-hidden="true" />
+      <div className="mb-8 flex items-start gap-3 rounded-2xl border border-blue-400/15 bg-blue-400/[0.04] p-4 text-sm leading-relaxed text-slate-300">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue-300" aria-hidden="true" />
         <p>
-          <span className="font-medium text-cyan-100">Educational examples ≠ your verification data.</span> Everything
+          <span className="font-medium text-blue-100">Educational examples ≠ your verification data.</span> Everything
           below illustrates the concepts with fixed example numbers. Your own actual calculations — using your submitted
           photograph and real model outputs — appear only on the{" "}
-          <Link href="/verify" className="text-cyan-300 underline-offset-4 hover:underline">Verify</Link> live
+          <Link href="/verify" className="text-blue-300 underline-offset-4 hover:underline">Verify</Link> live
           calculation screen and your{" "}
-          <Link href="/result" className="text-cyan-300 underline-offset-4 hover:underline">Result</Link> page.
+          <Link href="/result" className="text-blue-300 underline-offset-4 hover:underline">Result</Link> page.
         </p>
       </div>
 
@@ -625,7 +625,7 @@ export default function LearnPage() {
           <a
             key={item.href}
             href={item.href}
-            className="shrink-0 rounded-full border border-cyan-400/15 bg-[#081120]/70 px-3.5 py-1.5 text-xs font-medium text-slate-300 transition hover:border-cyan-300/40 hover:text-cyan-100"
+            className="shrink-0 rounded-full border border-blue-400/15 bg-[#141821]/70 px-3.5 py-1.5 text-xs font-medium text-slate-300 transition hover:border-blue-300/40 hover:text-blue-100"
           >
             {item.label}
           </a>
@@ -645,7 +645,7 @@ export default function LearnPage() {
             example={
               <p>
                 A tiny 3 × 3 grayscale patch can be written as{" "}
-                <span className="mono text-cyan-200">A = [[120, 85, 200], [42, 190, 77], [160, 230, 95]]</span> — nine
+                <span className="mono text-blue-200">A = [[120, 85, 200], [42, 190, 77], [160, 230, 95]]</span> — nine
                 pixel intensities, each between 0 and 255.
               </p>
             }
@@ -658,7 +658,7 @@ export default function LearnPage() {
             formula="\vec{v} = \begin{bmatrix} v_1 \\ v_2 \\ \vdots \\ v_n \end{bmatrix} \in \mathbb{R}^n"
             example={
               <p>
-                A 2-dimensional vector <span className="mono text-cyan-200">v = (3, 4)</span> has two components: a
+                A 2-dimensional vector <span className="mono text-blue-200">v = (3, 4)</span> has two components: a
                 horizontal part of 3 and a vertical part of 4. A 128-dimensional embedding has 128 such components.
               </p>
             }
@@ -671,9 +671,9 @@ export default function LearnPage() {
             formula="A \cdot B = \sum_{i=1}^{n} a_i b_i = a_1b_1 + a_2b_2 + \cdots + a_nb_n"
             example={
               <p>
-                For <span className="mono text-cyan-200">A = (1, 2, 3)</span> and{" "}
-                <span className="mono text-cyan-200">B = (4, 5, 6)</span>:{" "}
-                <span className="mono text-cyan-100">A · B = 1×4 + 2×5 + 3×6 = 4 + 10 + 18 = 32</span>.
+                For <span className="mono text-blue-200">A = (1, 2, 3)</span> and{" "}
+                <span className="mono text-blue-200">B = (4, 5, 6)</span>:{" "}
+                <span className="mono text-blue-100">A · B = 1×4 + 2×5 + 3×6 = 4 + 10 + 18 = 32</span>.
               </p>
             }
             application="During verification the backend multiplies corresponding components of your registered template A and your new embedding B across all 128 dimensions and sums them. This dot product is the numerator of cosine similarity."
@@ -685,8 +685,8 @@ export default function LearnPage() {
             formula="\|v\| = \sqrt{\sum_{i=1}^{n} v_i^2} = \sqrt{v_1^2 + v_2^2 + \cdots + v_n^2}"
             example={
               <p>
-                For <span className="mono text-cyan-200">v = (3, 4)</span>:{" "}
-                <span className="mono text-cyan-100">‖v‖ = √(3² + 4²) = √(9 + 16) = √25 = 5</span>.
+                For <span className="mono text-blue-200">v = (3, 4)</span>:{" "}
+                <span className="mono text-blue-100">‖v‖ = √(3² + 4²) = √(9 + 16) = √25 = 5</span>.
               </p>
             }
             application="Cosine similarity divides by the product of both vector magnitudes (‖A‖ × ‖B‖), so longer vectors are normalised and only direction matters. The backend guards against zero magnitudes before dividing."
@@ -706,9 +706,9 @@ export default function LearnPage() {
             formula="P = (x, y), \qquad d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}"
             example={
               <p>
-                Left eye at <span className="mono text-cyan-200">(100, 80)</span> and right eye at{" "}
-                <span className="mono text-cyan-200">(160, 80)</span>:{" "}
-                <span className="mono text-cyan-100">d = √((160−100)² + (80−80)²) = √3600 = 60 px</span>.
+                Left eye at <span className="mono text-blue-200">(100, 80)</span> and right eye at{" "}
+                <span className="mono text-blue-200">(160, 80)</span>:{" "}
+                <span className="mono text-blue-100">d = √((160−100)² + (80−80)²) = √3600 = 60 px</span>.
               </p>
             }
             application="YuNet reports a bounding box (x, y, width, height) and landmark points in pixel coordinates. The live screen computes the actual inter-ocular distance from your detected eye landmarks using this distance formula."
@@ -721,7 +721,7 @@ export default function LearnPage() {
             example={
               <p>
                 Example landmark set:{" "}
-                <span className="mono text-cyan-200">L1=(70,62), L2=(150,62), L3=(110,88), L4=(84,112), L5=(136,112)</span>.
+                <span className="mono text-blue-200">L1=(70,62), L2=(150,62), L3=(110,88), L4=(84,112), L5=(136,112)</span>.
                 These five labelled points describe the pose and scale of a face.
               </p>
             }
@@ -735,9 +735,9 @@ export default function LearnPage() {
             example={
               <p>
                 A simple scale-and-shift transform{" "}
-                <span className="mono text-cyan-200">(x′, y′) = (0.5x + 10, 0.5y + 20)</span> maps{" "}
-                <span className="mono text-cyan-200">(100, 160)</span> to{" "}
-                <span className="mono text-cyan-100">(60, 100)</span>.
+                <span className="mono text-blue-200">(x′, y′) = (0.5x + 10, 0.5y + 20)</span> maps{" "}
+                <span className="mono text-blue-200">(100, 160)</span> to{" "}
+                <span className="mono text-blue-100">(60, 100)</span>.
               </p>
             }
             application="OpenCV's SFace alignment uses the five landmarks to estimate an affine transform that warps every detected face to a canonical 112 × 112 crop. This makes comparisons consistent regardless of head tilt or scale."
@@ -758,8 +758,8 @@ export default function LearnPage() {
             example={
               <p>
                 Illustration: genuine comparisons might have mean score{" "}
-                <span className="mono text-cyan-200">μ = 0.62</span> while impostor comparisons have mean{" "}
-                <span className="mono text-cyan-200">μ = 0.12</span>. A threshold such as 0.363 separates much of the two
+                <span className="mono text-blue-200">μ = 0.62</span> while impostor comparisons have mean{" "}
+                <span className="mono text-blue-200">μ = 0.12</span>. A threshold such as 0.363 separates much of the two
                 distributions.
               </p>
             }
@@ -773,7 +773,7 @@ export default function LearnPage() {
             example={
               <p>
                 If an impostor test set has 1,000 attempts and 2 are incorrectly accepted:{" "}
-                <span className="mono text-cyan-100">FAR = 2 / 1000 = 0.002 = 0.2%</span>.
+                <span className="mono text-blue-100">FAR = 2 / 1000 = 0.002 = 0.2%</span>.
               </p>
             }
             application="FAR measures how often a different person is wrongly accepted. In security-sensitive use, a higher threshold lowers FAR at the cost of rejecting more genuine users."
@@ -786,7 +786,7 @@ export default function LearnPage() {
             example={
               <p>
                 If there are 1,000 genuine attempts and 5 are incorrectly rejected:{" "}
-                <span className="mono text-cyan-100">FRR = 5 / 1000 = 0.005 = 0.5%</span>.
+                <span className="mono text-blue-100">FRR = 5 / 1000 = 0.005 = 0.5%</span>.
               </p>
             }
             application="FRR measures how often a registered user fails verification. Raising the threshold reduces false accepts but increases false rejects, so FAR and FRR are traded off together."
@@ -798,8 +798,8 @@ export default function LearnPage() {
             formula="\text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}, \qquad \text{balanced view: FAR and FRR}"
             example={
               <p>
-                Example confusion counts: <span className="mono text-cyan-200">TP = 95, TN = 998, FP = 2, FN = 5</span>.
-                Then accuracy = <span className="mono text-cyan-100">(95 + 998) / 1100 ≈ 0.9936 = 99.36%</span>.
+                Example confusion counts: <span className="mono text-blue-200">TP = 95, TN = 998, FP = 2, FN = 5</span>.
+                Then accuracy = <span className="mono text-blue-100">(95 + 998) / 1100 ≈ 0.9936 = 99.36%</span>.
                 Because impostor attempts dominate, accuracy alone can hide errors — always inspect FAR and FRR too.
               </p>
             }
@@ -820,9 +820,9 @@ export default function LearnPage() {
             formula="0 \le P(E) \le 1, \qquad P(A \mid B) = \frac{P(A \cap B)}{P(B)}, \qquad -1 \le \cos\theta \le 1"
             example={
               <p>
-                A fair coin has <span className="mono text-cyan-200">P(heads) = 0.5</span> — a probability. Two identical
-                vectors have <span className="mono text-cyan-200">cos θ = 1</span> — a similarity, not a 100% probability
-                of identity. Two orthogonal vectors have <span className="mono text-cyan-200">cos θ = 0</span>.
+                A fair coin has <span className="mono text-blue-200">P(heads) = 0.5</span> — a probability. Two identical
+                vectors have <span className="mono text-blue-200">cos θ = 1</span> — a similarity, not a 100% probability
+                of identity. Two orthogonal vectors have <span className="mono text-blue-200">cos θ = 0</span>.
               </p>
             }
             application="The verification screen reports cosine similarity and never displays it as a probability or confidence percentage. A score of 0.88 is a geometric similarity, not an 88% chance that the person is who they claim."
@@ -830,11 +830,11 @@ export default function LearnPage() {
               <div className="w-full max-w-[300px] space-y-4">
                 <div>
                   <div className="flex justify-between text-[11px] text-slate-400"><span>Probability scale</span><span className="mono">0 → 1</span></div>
-                  <div className="mt-1 h-2 rounded-full bg-gradient-to-r from-slate-700 via-indigo-500 to-cyan-300" />
+                  <div className="mt-1 h-2 rounded-full bg-gradient-to-r from-slate-700 via-blue-500 to-blue-300" />
                 </div>
                 <div>
                   <div className="flex justify-between text-[11px] text-slate-400"><span>Cosine similarity scale</span><span className="mono">−1 → +1</span></div>
-                  <div className="relative mt-1 h-2 rounded-full bg-gradient-to-r from-rose-500 via-slate-600 to-cyan-300">
+                  <div className="relative mt-1 h-2 rounded-full bg-gradient-to-r from-red-500 via-slate-600 to-blue-300">
                     <motion.span
                       className="absolute -top-1 h-4 w-1 rounded bg-white"
                       animate={{ left: ["0%", "50%", "80%", "50%", "0%"] }}
@@ -853,7 +853,7 @@ export default function LearnPage() {
             example={
               <p>
                 A calibrated classifier could convert a score into an illustrative probability such as{" "}
-                <span className="mono text-cyan-200">P(match | score) = 0.92</span> after training on labelled genuine and
+                <span className="mono text-blue-200">P(match | score) = 0.92</span> after training on labelled genuine and
                 impostor pairs. This example is illustrative only.
               </p>
             }
@@ -874,10 +874,10 @@ export default function LearnPage() {
             formula="f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}, \qquad \nabla L = \left[\frac{\partial L}{\partial w_1}, \ldots, \frac{\partial L}{\partial w_k}\right]"
             example={
               <p>
-                For <span className="mono text-cyan-200">f(x) = x²</span>, the derivative is{" "}
-                <span className="mono text-cyan-200">f′(x) = 2x</span>, so at{" "}
-                <span className="mono text-cyan-200">x = 3</span> the slope is{" "}
-                <span className="mono text-cyan-100">f′(3) = 6</span>. A gradient collects these partial derivatives for
+                For <span className="mono text-blue-200">f(x) = x²</span>, the derivative is{" "}
+                <span className="mono text-blue-200">f′(x) = 2x</span>, so at{" "}
+                <span className="mono text-blue-200">x = 3</span> the slope is{" "}
+                <span className="mono text-blue-100">f′(3) = 6</span>. A gradient collects these partial derivatives for
                 every weight in the network.
               </p>
             }
@@ -886,20 +886,20 @@ export default function LearnPage() {
               <svg viewBox="0 0 260 150" className="h-auto w-full max-w-[280px]" role="img" aria-label="Parabola with tangent line at x equals 3">
                 <line x1="20" y1="130" x2="245" y2="130" stroke="rgba(148,163,184,0.3)" />
                 <line x1="30" y1="15" x2="30" y2="135" stroke="rgba(148,163,184,0.3)" />
-                <path d="M45 120 Q120 10 215 110" fill="none" stroke="#38bdf8" strokeWidth="2" />
+                <path d="M45 120 Q120 10 215 110" fill="none" stroke="#3b82f6" strokeWidth="2" />
                 <motion.line
                   x1="120"
                   y1="112"
                   x2="200"
                   y2="22"
-                  stroke="#fbbf24"
+                  stroke="#ef4444"
                   strokeWidth="2"
                   strokeDasharray="5 3"
                   animate={{ opacity: [0.35, 1, 0.35] }}
                   transition={{ duration: 2, repeat: Infinity }}
                 />
-                <circle cx="160" cy="67" r="4.5" fill="#fcd34d" />
-                <text x="166" y="62" fill="#fcd34d" fontSize="9" fontFamily="monospace">x = 3, slope = 6</text>
+                <circle cx="160" cy="67" r="4.5" fill="#f87171" />
+                <text x="166" y="62" fill="#f87171" fontSize="9" fontFamily="monospace">x = 3, slope = 6</text>
                 <text x="190" y="144" fill="rgba(148,163,184,0.65)" fontSize="9" fontFamily="monospace">x</text>
                 <text x="14" y="22" fill="rgba(148,163,184,0.65)" fontSize="9" fontFamily="monospace">f(x)</text>
               </svg>
@@ -911,9 +911,9 @@ export default function LearnPage() {
             formula="w_{t+1} = w_t - \eta \, \nabla L(w_t)"
             example={
               <p>
-                Minimise <span className="mono text-cyan-200">L(w) = (w − 3)²</span> with learning rate{" "}
-                <span className="mono text-cyan-200">η = 0.2</span>, starting at w₀ = 0. Updates:{" "}
-                <span className="mono text-cyan-100">0 → 1.2 → 1.92 → 2.352 → 2.6112 → 2.7667 → … → 3</span>.
+                Minimise <span className="mono text-blue-200">L(w) = (w − 3)²</span> with learning rate{" "}
+                <span className="mono text-blue-200">η = 0.2</span>, starting at w₀ = 0. Updates:{" "}
+                <span className="mono text-blue-100">0 → 1.2 → 1.92 → 2.352 → 2.6112 → 2.7667 → … → 3</span>.
               </p>
             }
             application="Gradient descent and its variants optimise network weights during training so that embeddings of the same person become close in direction. At verification time the weights are fixed; the app computes dot product and cosine similarity with NumPy instead."
@@ -933,9 +933,9 @@ export default function LearnPage() {
             formula="\cos\theta = \frac{A \cdot B}{\|A\|\,\|B\|} = \frac{\sum_{i=1}^{n} A_i B_i}{\sqrt{\sum A_i^2}\,\sqrt{\sum B_i^2}}"
             example={
               <p>
-                For <span className="mono text-cyan-200">A = (1, 0)</span> and{" "}
-                <span className="mono text-cyan-200">B = (1, 1)</span>:{" "}
-                <span className="mono text-cyan-100">cos θ = 1 / (1 × √2) = 1/√2 ≈ 0.7071</span>, corresponding to an
+                For <span className="mono text-blue-200">A = (1, 0)</span> and{" "}
+                <span className="mono text-blue-200">B = (1, 1)</span>:{" "}
+                <span className="mono text-blue-100">cos θ = 1 / (1 × √2) = 1/√2 ≈ 0.7071</span>, corresponding to an
                 angle of 45°.
               </p>
             }
@@ -948,10 +948,10 @@ export default function LearnPage() {
             formula="d(A, B) = \|A - B\| = \sqrt{\sum_{i=1}^{n}(A_i - B_i)^2}"
             example={
               <p>
-                For <span className="mono text-cyan-200">A = (1, 2)</span> and{" "}
-                <span className="mono text-cyan-200">B = (4, 6)</span>:{" "}
-                <span className="mono text-cyan-100">A − B = (−3, −4)</span>, so{" "}
-                <span className="mono text-cyan-100">d = √((−3)² + (−4)²) = √25 = 5</span>.
+                For <span className="mono text-blue-200">A = (1, 2)</span> and{" "}
+                <span className="mono text-blue-200">B = (4, 6)</span>:{" "}
+                <span className="mono text-blue-100">A − B = (−3, −4)</span>, so{" "}
+                <span className="mono text-blue-100">d = √((−3)² + (−4)²) = √25 = 5</span>.
               </p>
             }
             application="Euclidean distance measures how far apart two embeddings are geometrically; smaller means more similar. Dot product and cosine similarity measure alignment; SFace's documented threshold is defined for cosine similarity, so this project uses that metric."
