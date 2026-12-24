@@ -17,7 +17,7 @@ export function PageHeader({ eyebrow, title, description, icon }: PageHeaderProp
       <h1 className="text-gradient mt-4 text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.6rem] lg:leading-tight">
         {title}
       </h1>
-      {description && <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">{description}</p>}
+      {description && <p className="mt-3 text-sm leading-relaxed text-stone-600 sm:text-base">{description}</p>}
     </div>
   );
 }

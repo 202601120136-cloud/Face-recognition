@@ -50,32 +50,32 @@ function ProcessingPhoto({ photo }: { photo: string | null }) {
           <ScanFace className="h-3.5 w-3.5" aria-hidden="true" />
           Your photograph
         </span>
-        <span className="mono text-[11px] text-slate-500">processing in memory</span>
+        <span className="mono text-[11px] text-stone-500">processing in memory</span>
       </div>
-      <div className="relative mx-auto flex min-h-[300px] w-full items-center justify-center overflow-hidden rounded-xl border border-blue-400/10 bg-black/70 p-2">
+      <div className="relative mx-auto flex min-h-[300px] w-full items-center justify-center overflow-hidden rounded-xl border border-sky-400/25 bg-black/70 p-2">
         {photo ? (
           <div className="relative inline-block max-w-full">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={photo} alt="Actual photograph submitted for live verification" className="block max-h-[500px] max-w-full rounded-lg object-contain" />
             <div className="pointer-events-none absolute inset-0">
-              <span className="absolute left-2 top-2 h-6 w-6 border-l-2 border-t-2 border-blue-300/70" />
-              <span className="absolute right-2 top-2 h-6 w-6 border-r-2 border-t-2 border-blue-300/70" />
-              <span className="absolute bottom-2 left-2 h-6 w-6 border-b-2 border-l-2 border-blue-300/70" />
-              <span className="absolute bottom-2 right-2 h-6 w-6 border-b-2 border-r-2 border-blue-300/70" />
+              <span className="absolute left-2 top-2 h-6 w-6 border-l-2 border-t-2 border-sky-400/85" />
+              <span className="absolute right-2 top-2 h-6 w-6 border-r-2 border-t-2 border-sky-400/85" />
+              <span className="absolute bottom-2 left-2 h-6 w-6 border-b-2 border-l-2 border-sky-400/85" />
+              <span className="absolute bottom-2 right-2 h-6 w-6 border-b-2 border-r-2 border-sky-400/85" />
             </div>
             <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-lg">
-              <div className="animate-scan absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-blue-300/80 to-transparent" />
+              <div className="animate-scan absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-sky-300/80 to-transparent" />
             </div>
-            <span className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full border border-blue-300/25 bg-[#0b0d11]/85 px-3 py-1 text-[10px] tracking-wider text-blue-100 backdrop-blur">
+            <span className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full border border-sky-400/40 bg-[#ffffff]/85 px-3 py-1 text-[10px] tracking-wider text-orange-700 backdrop-blur">
               DETECTING FACE · ALIGNING · EXTRACTING EMBEDDING
             </span>
           </div>
         ) : (
-          <Loader2 className="h-6 w-6 animate-spin text-blue-300" aria-hidden="true" />
+          <Loader2 className="h-6 w-6 animate-spin text-sky-700" aria-hidden="true" />
         )}
       </div>
-      <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-slate-500">
-        <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-400/70" aria-hidden="true" />
+      <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-stone-500">
+        <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-600/70" aria-hidden="true" />
         Your photograph stays in this browser session and server memory. The original image is never written to the
         database.
       </p>
@@ -229,8 +229,8 @@ export default function VerifyLivePage() {
       />
 
       {phase === "loading" && (
-        <div className="panel flex min-h-[320px] items-center justify-center gap-2 p-8 text-sm text-slate-400">
-          <Loader2 className="h-4 w-4 animate-spin text-blue-300" aria-hidden="true" />
+        <div className="panel flex min-h-[320px] items-center justify-center gap-2 p-8 text-sm text-stone-600">
+          <Loader2 className="h-4 w-4 animate-spin text-sky-700" aria-hidden="true" />
           Loading verification session…
         </div>
       )}
@@ -244,12 +244,12 @@ export default function VerifyLivePage() {
                 <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
                 Backend processing
               </span>
-              <span className="mono text-[11px] text-slate-500">
+              <span className="mono text-[11px] text-stone-500">
                 {pending?.userId} · {elapsed.toFixed(1)} s
               </span>
             </div>
-            <h2 className="mt-4 text-xl font-semibold text-slate-50">Waiting for real model output</h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-400">
+            <h2 className="mt-4 text-xl font-semibold text-stone-950">Waiting for real model output</h2>
+            <p className="mt-2 text-sm leading-relaxed text-stone-600">
               YuNet is locating your face and SFace is generating your embedding. Numerical values will appear only when
               the backend returns real calculations — no placeholder numbers are invented while waiting.
             </p>
@@ -263,34 +263,34 @@ export default function VerifyLivePage() {
                     key={stage.label}
                     className={`flex items-start gap-3 rounded-xl border p-3 transition ${
                       isActive
-                        ? "border-blue-300/30 bg-blue-400/[0.06]"
+                        ? "border-sky-400/45 bg-sky-400/[0.09]"
                         : isDone
-                          ? "border-blue-400/15 bg-blue-400/[0.03]"
-                          : "border-white/[0.05] bg-white/[0.02]"
+                          ? "border-sky-400/30 bg-sky-400/[0.06]"
+                          : "border-stone-200/70 bg-stone-50"
                     }`}
                   >
                     {isDone ? (
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-300" aria-hidden="true" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sky-700" aria-hidden="true" />
                     ) : isActive ? (
-                      <Loader2 className="mt-0.5 h-4 w-4 shrink-0 animate-spin text-blue-300" aria-hidden="true" />
+                      <Loader2 className="mt-0.5 h-4 w-4 shrink-0 animate-spin text-sky-700" aria-hidden="true" />
                     ) : (
-                      <Circle className="mt-0.5 h-4 w-4 shrink-0 text-slate-600" aria-hidden="true" />
+                      <Circle className="mt-0.5 h-4 w-4 shrink-0 text-stone-400" aria-hidden="true" />
                     )}
                     <div>
-                      <p className={`text-sm font-medium ${isActive ? "text-blue-50" : isDone ? "text-slate-200" : "text-slate-500"}`}>
+                      <p className={`text-sm font-medium ${isActive ? "text-orange-700" : isDone ? "text-stone-800" : "text-stone-500"}`}>
                         {stage.label}
                       </p>
-                      <p className="mt-0.5 text-xs text-slate-500">{stage.detail}</p>
+                      <p className="mt-0.5 text-xs text-stone-500">{stage.detail}</p>
                     </div>
                   </li>
                 );
               })}
             </ol>
-            <div className="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
-              <div className="h-full w-1/3 animate-pulse rounded-full bg-gradient-to-r from-blue-400 to-blue-500" />
+            <div className="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-orange-100/80">
+              <div className="h-full w-1/3 animate-pulse rounded-full bg-gradient-to-r from-sky-400 to-orange-500" />
             </div>
-            <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-slate-500">
-              <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-400/70" aria-hidden="true" />
+            <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-stone-500">
+              <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-600/70" aria-hidden="true" />
               Typical processing time is a few seconds. If it fails, a clear error with a recovery action appears here —
               never an infinite loading screen.
             </p>
@@ -307,34 +307,34 @@ export default function VerifyLivePage() {
           {photo ? (
             <div className="panel p-3 sm:p-4">
               <div className="mb-3 flex items-center gap-2">
-                <span className="chip border-red-400/25 bg-red-500/10 text-red-200">Processing stopped</span>
+                <span className="chip border-rose-400/40 bg-rose-500/13 text-rose-700">Processing stopped</span>
               </div>
-              <div className="flex justify-center overflow-hidden rounded-xl border border-red-400/15 bg-black/70 p-2">
+              <div className="flex justify-center overflow-hidden rounded-xl border border-rose-400/30 bg-black/70 p-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={photo} alt="Photograph that could not be verified" className="block max-h-[480px] max-w-full rounded-lg object-contain opacity-75" />
               </div>
             </div>
           ) : null}
 
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="panel border-red-400/25 p-5 sm:p-7" role="alert">
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="panel border-rose-400/40 p-5 sm:p-7" role="alert">
             <div className="flex items-start gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-red-400/30 bg-red-500/10 text-red-300">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-rose-400/45 bg-rose-500/13 text-rose-600">
                 <AlertTriangle className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <h2 className="text-xl font-semibold text-slate-50">Verification could not be completed</h2>
-                <p className="mt-1 text-sm leading-relaxed text-slate-300">{error?.message || "An unexpected error occurred."}</p>
+                <h2 className="text-xl font-semibold text-stone-950">Verification could not be completed</h2>
+                <p className="mt-1 text-sm leading-relaxed text-stone-700">{error?.message || "An unexpected error occurred."}</p>
               </div>
             </div>
             {error?.recovery && (
-              <p className="mt-4 rounded-xl border border-red-400/15 bg-red-500/[0.06] p-3 text-sm leading-relaxed text-red-100/85">
+              <p className="mt-4 rounded-xl border border-rose-400/30 bg-rose-500/[0.09] p-3 text-sm leading-relaxed text-rose-800/85">
                 <span className="font-medium">What to do:</span> {error.recovery}
               </p>
             )}
-            <p className="mono mt-3 text-[10px] uppercase tracking-wider text-red-300/60">
+            <p className="mono mt-3 text-[10px] uppercase tracking-wider text-rose-600/60">
               Error code: {error?.code || "UNKNOWN"} · HTTP status {error?.status ?? "unknown"}
             </p>
-            <p className="mt-3 text-xs leading-relaxed text-slate-500">
+            <p className="mt-3 text-xs leading-relaxed text-stone-500">
               No successful result was produced and no calculation values are shown when processing fails.
             </p>
             <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
@@ -359,11 +359,11 @@ export default function VerifyLivePage() {
 
       {phase === "empty" && (
         <div className="panel mx-auto max-w-2xl p-7 text-center sm:p-9">
-          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-300/25 bg-blue-400/10 text-blue-300">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-sky-400/40 bg-sky-400/13 text-sky-700">
             <ShieldCheck className="h-7 w-7" aria-hidden="true" />
           </span>
-          <h2 className="mt-4 text-xl font-semibold text-slate-50">No verification session in progress</h2>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-400">
+          <h2 className="mt-4 text-xl font-semibold text-stone-950">No verification session in progress</h2>
+          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-stone-600">
             Start a verification with your User ID and a new selfie. Your photograph will open here for the live
             mathematical calculation.
           </p>

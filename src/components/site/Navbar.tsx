@@ -29,14 +29,14 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 px-3 pt-3 sm:px-5">
       <div className="mx-auto w-full max-w-7xl">
-        <div className="glass flex h-16 items-center justify-between gap-4 rounded-2xl border border-white/10 px-3 shadow-[0_20px_50px_-30px_rgba(0,0,0,0.9)] sm:px-4">
+        <div className="glass flex h-16 items-center justify-between gap-4 rounded-2xl border border-stone-200/80 px-3 shadow-[0_20px_50px_-30px_rgba(120,80,50,0.38)] sm:px-4">
           <Link href="/" className="group flex items-center gap-2.5" aria-label="FACE MATH AI home">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-blue-300/30 bg-gradient-to-br from-blue-500/30 to-blue-700/15 text-blue-200 transition group-hover:border-blue-300/60">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-sky-400/45 bg-gradient-to-br from-orange-500/30 to-orange-700/15 text-orange-700 transition group-hover:border-sky-400/75">
               <ScanFace className="h-5 w-5" aria-hidden="true" />
             </span>
             <span className="flex flex-col leading-none">
-              <span className="text-sm font-semibold tracking-[0.16em] text-slate-50">FACE MATH AI</span>
-              <span className="mt-1 text-[10px] tracking-[0.12em] text-slate-400">MATHEMATICS × VISION</span>
+              <span className="text-sm font-semibold tracking-[0.16em] text-stone-950">FACE MATH AI</span>
+              <span className="mt-1 text-[10px] tracking-[0.12em] text-stone-600">MATHEMATICS × VISION</span>
             </span>
           </Link>
 
@@ -48,8 +48,8 @@ export function Navbar() {
                 aria-current={isActive(link.href) ? "page" : undefined}
                 className={`rounded-lg px-3 py-2 text-sm font-medium transition ${
                   isActive(link.href)
-                    ? "border border-blue-400/30 bg-blue-500/15 text-blue-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
-                    : "text-slate-300 hover:bg-white/[0.06] hover:text-slate-50"
+                    ? "border border-sky-400/45 bg-orange-500/18 text-orange-700 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]"
+                    : "text-stone-700 hover:bg-orange-500/10 hover:text-stone-950"
                 }`}
               >
                 {link.label}
@@ -58,8 +58,8 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <span className="hidden items-center gap-1.5 rounded-full border border-blue-400/25 bg-blue-500/10 px-2.5 py-1 text-[10px] font-medium tracking-[0.1em] text-blue-200/90 lg:inline-flex">
-              <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
+            <span className="hidden items-center gap-1.5 rounded-full border border-sky-400/40 bg-orange-500/13 px-2.5 py-1 text-[10px] font-medium tracking-[0.1em] text-orange-700/90 lg:inline-flex">
+              <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
               REAL MODEL · NO MOCK DATA
             </span>
             <button
@@ -76,7 +76,7 @@ export function Navbar() {
         </div>
 
         {open && (
-          <div id="mobile-navigation" className="glass mt-2 rounded-2xl border border-white/10 px-3 pb-3 pt-2 md:hidden">
+          <div id="mobile-navigation" className="glass mt-2 rounded-2xl border border-stone-200/80 px-3 pb-3 pt-2 md:hidden">
             <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
               {LINKS.map((link) => (
                 <Link
@@ -85,8 +85,8 @@ export function Navbar() {
                   aria-current={isActive(link.href) ? "page" : undefined}
                   className={`rounded-lg px-3 py-2.5 text-sm font-medium transition ${
                     isActive(link.href)
-                      ? "border border-blue-400/30 bg-blue-500/15 text-blue-100"
-                      : "text-slate-300 hover:bg-white/[0.06] hover:text-slate-50"
+                      ? "border border-sky-400/45 bg-orange-500/18 text-orange-700"
+                      : "text-stone-700 hover:bg-orange-500/10 hover:text-stone-950"
                   }`}
                 >
                   {link.label}
@@ -94,7 +94,7 @@ export function Navbar() {
               ))}
               <Link
                 href="/data"
-                className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-400 hover:bg-white/[0.06] hover:text-slate-200"
+                className="rounded-lg px-3 py-2.5 text-sm font-medium text-stone-600 hover:bg-orange-500/10 hover:text-stone-800"
               >
                 Delete My Data
               </Link>

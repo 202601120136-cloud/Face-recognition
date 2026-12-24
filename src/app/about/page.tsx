@@ -86,17 +86,17 @@ export default function AboutPage() {
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               What is face recognition?
             </span>
-            <h2 className="mt-4 text-2xl font-semibold tracking-tight text-slate-50">
+            <h2 className="mt-4 text-2xl font-semibold tracking-tight text-stone-950">
               Turning a face into numbers a computer can compare
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-300">
+            <p className="mt-3 text-sm leading-relaxed text-stone-700">
               Face recognition is a computer vision task where an image is searched for a human face, the face is aligned,
-              and a numerical representation called an <span className="text-blue-200">embedding</span> is extracted. Two
+              and a numerical representation called an <span className="text-orange-700">embedding</span> is extracted. Two
               embeddings can then be compared mathematically to estimate whether they belong to the same person.
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-slate-400">
-              FACE MATH AI demonstrates this with real open models: <span className="text-slate-200">YuNet</span> for
-              detection and <span className="text-slate-200">SFace</span> for recognition. Every number shown on the live
+            <p className="mt-3 text-sm leading-relaxed text-stone-600">
+              FACE MATH AI demonstrates this with real open models: <span className="text-stone-800">YuNet</span> for
+              detection and <span className="text-stone-800">SFace</span> for recognition. Every number shown on the live
               calculation screen comes from the photograph you submit and the model&apos;s actual output.
             </p>
           </div>
@@ -108,8 +108,8 @@ export default function AboutPage() {
               { label: "Threshold", value: "0.363 cosine" },
             ].map((item) => (
               <div key={item.label} className="panel-soft p-4">
-                <p className="text-[10px] uppercase tracking-wider text-slate-500">{item.label}</p>
-                <p className="mono mt-1 text-sm font-semibold text-blue-100">{item.value}</p>
+                <p className="text-[10px] uppercase tracking-wider text-stone-500">{item.label}</p>
+                <p className="mono mt-1 text-sm font-semibold text-orange-700">{item.value}</p>
               </div>
             ))}
           </div>
@@ -122,8 +122,8 @@ export default function AboutPage() {
             <BrainCircuit className="h-3.5 w-3.5" aria-hidden="true" />
             How does it work?
           </span>
-          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-slate-50">From selfie to decision</h2>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-400">
+          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-stone-950">From selfie to decision</h2>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-stone-600">
             Registration and verification share the same front half of the pipeline. Verification adds the comparison
             mathematics and a threshold decision.
           </p>
@@ -143,9 +143,9 @@ export default function AboutPage() {
               transition={{ duration: 0.4, delay: index * 0.05 }}
               className="panel p-5"
             >
-              <span className="mono text-[11px] tracking-widest text-blue-300/70">{step.n}</span>
-              <h3 className="mt-2 text-base font-semibold text-slate-50">{step.title}</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{step.text}</p>
+              <span className="mono text-[11px] tracking-widest text-sky-700/70">{step.n}</span>
+              <h3 className="mt-2 text-base font-semibold text-stone-950">{step.title}</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-stone-600">{step.text}</p>
             </motion.div>
           ))}
         </div>
@@ -157,27 +157,27 @@ export default function AboutPage() {
             <Sigma className="h-3.5 w-3.5" aria-hidden="true" />
             Why is mathematics important?
           </span>
-          <h2 className="mt-4 text-2xl font-semibold tracking-tight text-slate-50">
+          <h2 className="mt-4 text-2xl font-semibold tracking-tight text-stone-950">
             AI is applied mathematics with learned parameters
           </h2>
           <div className="mt-4 grid gap-4 md:grid-cols-3">
             <div className="panel-soft p-4">
-              <h3 className="text-sm font-semibold text-blue-100">Representation</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
+              <h3 className="text-sm font-semibold text-orange-700">Representation</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-stone-600">
                 Matrices store pixels and neural network weights. Vectors represent faces in a high-dimensional space where
                 geometric relationships become meaningful.
               </p>
             </div>
             <div className="panel-soft p-4">
-              <h3 className="text-sm font-semibold text-blue-100">Comparison</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
+              <h3 className="text-sm font-semibold text-orange-700">Comparison</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-stone-600">
                 The dot product, magnitudes and cosine similarity turn two lists of 128 numbers into one interpretable
                 similarity score in [-1, 1].
               </p>
             </div>
             <div className="panel-soft p-4">
-              <h3 className="text-sm font-semibold text-blue-100">Decision-making</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
+              <h3 className="text-sm font-semibold text-orange-700">Decision-making</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-stone-600">
                 Statistics and probability quantify error rates, choose thresholds and explain the trade-off between false
                 accepts and false rejects.
               </p>
@@ -196,35 +196,35 @@ export default function AboutPage() {
             <Camera className="h-3.5 w-3.5" aria-hidden="true" />
             Real-life applications
           </span>
-          <h2 className="mt-4 text-xl font-semibold text-slate-50">Where face recognition is used</h2>
-          <ul className="mt-4 space-y-3 text-sm leading-relaxed text-slate-300">
-            <li className="flex gap-2.5"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-blue-300" /> Unlocking phones, laptops and secure devices.</li>
-            <li className="flex gap-2.5"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-blue-300" /> Attendance systems and workplace access control.</li>
-            <li className="flex gap-2.5"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-blue-300" /> Banking identity checks and remote onboarding (usually combined with liveness and other factors).</li>
-            <li className="flex gap-2.5"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-blue-300" /> Photo libraries that group faces of people you know.</li>
-            <li className="flex gap-2.5"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-blue-300" /> Assistive identification and locating missing persons, under strict consent and oversight.</li>
-            <li className="flex gap-2.5"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-blue-300" /> Airport and border verification where regulated and legally authorised.</li>
+          <h2 className="mt-4 text-xl font-semibold text-stone-950">Where face recognition is used</h2>
+          <ul className="mt-4 space-y-3 text-sm leading-relaxed text-stone-700">
+            <li className="flex gap-2.5"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-sky-300" /> Unlocking phones, laptops and secure devices.</li>
+            <li className="flex gap-2.5"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-sky-300" /> Attendance systems and workplace access control.</li>
+            <li className="flex gap-2.5"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-sky-300" /> Banking identity checks and remote onboarding (usually combined with liveness and other factors).</li>
+            <li className="flex gap-2.5"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-sky-300" /> Photo libraries that group faces of people you know.</li>
+            <li className="flex gap-2.5"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-sky-300" /> Assistive identification and locating missing persons, under strict consent and oversight.</li>
+            <li className="flex gap-2.5"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-sky-300" /> Airport and border verification where regulated and legally authorised.</li>
           </ul>
-          <p className="mt-4 rounded-lg border border-red-400/15 bg-red-400/[0.04] p-3 text-xs leading-relaxed text-red-100/75">
+          <p className="mt-4 rounded-lg border border-rose-400/30 bg-rose-400/[0.07] p-3 text-xs leading-relaxed text-rose-800/75">
             Face recognition is sensitive biometric technology. Real deployments need consent, data protection, liveness
             checks, human oversight and legal compliance. FACE MATH AI is only an educational demonstration.
           </p>
         </motion.div>
 
         <motion.div {...reveal} id="limitations" className="panel scroll-mt-24 p-6 sm:p-7">
-          <span className="chip border-red-400/25 bg-red-400/[0.06] text-red-100/90">
+          <span className="chip border-rose-400/40 bg-rose-400/[0.09] text-rose-800/90">
             <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
             Limitations
           </span>
-          <h2 className="mt-4 text-xl font-semibold text-slate-50">What this system cannot do</h2>
-          <ul className="mt-4 space-y-3 text-sm leading-relaxed text-slate-300">
-            <li className="flex gap-2.5"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-red-300/80" /> <span><strong className="font-medium text-slate-100">No liveness detection.</strong> A printed photo or screen image could be accepted; this is not anti-spoofing.</span></li>
-            <li className="flex gap-2.5"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-red-300/80" /> <span><strong className="font-medium text-slate-100">Only registered users.</strong> It cannot identify arbitrary people and never reveals a name on a mismatch.</span></li>
-            <li className="flex gap-2.5"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-red-300/80" /> <span><strong className="font-medium text-slate-100">Sensitive to image quality.</strong> Poor lighting, strong pose, occlusion, blur or very small faces can prevent detection or lower similarity.</span></li>
-            <li className="flex gap-2.5"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-red-300/80" /> <span><strong className="font-medium text-slate-100">Age and appearance changes.</strong> A template reflects one moment in time; appearance changes can cause false rejects.</span></li>
-            <li className="flex gap-2.5"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-red-300/80" /> <span><strong className="font-medium text-slate-100">Threshold trade-off.</strong> The 0.363 SFace cosine threshold balances false accepts and false rejects for that model; no threshold is universally perfect.</span></li>
-            <li className="flex gap-2.5"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-red-300/80" /> <span><strong className="font-medium text-slate-100">Bias and fairness.</strong> Model accuracy can vary across demographics; published benchmarks do not guarantee fairness for every group.</span></li>
-            <li className="flex gap-2.5"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-red-300/80" /> <span><strong className="font-medium text-slate-100">Similarity is not probability.</strong> A cosine score is not a confidence percentage and must not be presented as one.</span></li>
+          <h2 className="mt-4 text-xl font-semibold text-stone-950">What this system cannot do</h2>
+          <ul className="mt-4 space-y-3 text-sm leading-relaxed text-stone-700">
+            <li className="flex gap-2.5"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-rose-400/83" /> <span><strong className="font-medium text-stone-900">No liveness detection.</strong> A printed photo or screen image could be accepted; this is not anti-spoofing.</span></li>
+            <li className="flex gap-2.5"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-rose-400/83" /> <span><strong className="font-medium text-stone-900">Only registered users.</strong> It cannot identify arbitrary people and never reveals a name on a mismatch.</span></li>
+            <li className="flex gap-2.5"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-rose-400/83" /> <span><strong className="font-medium text-stone-900">Sensitive to image quality.</strong> Poor lighting, strong pose, occlusion, blur or very small faces can prevent detection or lower similarity.</span></li>
+            <li className="flex gap-2.5"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-rose-400/83" /> <span><strong className="font-medium text-stone-900">Age and appearance changes.</strong> A template reflects one moment in time; appearance changes can cause false rejects.</span></li>
+            <li className="flex gap-2.5"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-rose-400/83" /> <span><strong className="font-medium text-stone-900">Threshold trade-off.</strong> The 0.363 SFace cosine threshold balances false accepts and false rejects for that model; no threshold is universally perfect.</span></li>
+            <li className="flex gap-2.5"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-rose-400/83" /> <span><strong className="font-medium text-stone-900">Bias and fairness.</strong> Model accuracy can vary across demographics; published benchmarks do not guarantee fairness for every group.</span></li>
+            <li className="flex gap-2.5"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-rose-400/83" /> <span><strong className="font-medium text-stone-900">Similarity is not probability.</strong> A cosine score is not a confidence percentage and must not be presented as one.</span></li>
           </ul>
         </motion.div>
       </section>
@@ -235,7 +235,7 @@ export default function AboutPage() {
             <Sigma className="h-3.5 w-3.5" aria-hidden="true" />
             Mathematical concepts involved
           </span>
-          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-slate-50">The mathematics behind the demo</h2>
+          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-stone-950">The mathematics behind the demo</h2>
         </motion.div>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CONCEPTS.map((concept, index) => {
@@ -249,12 +249,12 @@ export default function AboutPage() {
                 transition={{ duration: 0.4, delay: (index % 3) * 0.05 }}
                 className="panel flex flex-col p-5"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-300/20 bg-blue-400/[0.08] text-blue-300">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-400/35 bg-sky-400/[0.11] text-sky-700">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <h3 className="mt-3 text-base font-semibold text-slate-50">{concept.title}</h3>
-                <p className="mt-1.5 flex-1 text-xs leading-relaxed text-slate-400">{concept.body}</p>
-                <Link href={concept.href} className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-blue-300 transition hover:text-blue-100">
+                <h3 className="mt-3 text-base font-semibold text-stone-950">{concept.title}</h3>
+                <p className="mt-1.5 flex-1 text-xs leading-relaxed text-stone-600">{concept.body}</p>
+                <Link href={concept.href} className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-sky-700 transition hover:text-orange-700">
                   Explore topic
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
@@ -270,11 +270,11 @@ export default function AboutPage() {
             <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
             Technologies used
           </span>
-          <h2 className="mt-4 text-2xl font-semibold tracking-tight text-slate-50">Real models, real calculations</h2>
+          <h2 className="mt-4 text-2xl font-semibold tracking-tight text-stone-950">Real models, real calculations</h2>
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             <div className="panel-soft p-4">
-              <h3 className="text-sm font-semibold text-blue-100">Interface &amp; visualisation</h3>
-              <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-400">
+              <h3 className="text-sm font-semibold text-orange-700">Interface &amp; visualisation</h3>
+              <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-stone-600">
                 <li>• React 19 + TypeScript</li>
                 <li>• Next.js 16 App Router (server route handlers + client pages)</li>
                 <li>• Tailwind CSS 4 for the dark navy / electric cyan interface</li>
@@ -284,8 +284,8 @@ export default function AboutPage() {
               </ul>
             </div>
             <div className="panel-soft p-4">
-              <h3 className="text-sm font-semibold text-blue-100">Recognition engine &amp; data</h3>
-              <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-400">
+              <h3 className="text-sm font-semibold text-orange-700">Recognition engine &amp; data</h3>
+              <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-stone-600">
                 <li>• Python 3 with OpenCV (opencv-contrib-python)</li>
                 <li>• OpenCV YuNet 2023mar — face detection + 5 landmarks</li>
                 <li>• OpenCV SFace 2021dec — alignment + 128-D embeddings</li>
@@ -295,8 +295,8 @@ export default function AboutPage() {
               </ul>
             </div>
           </div>
-          <p className="mt-4 rounded-xl border border-blue-400/12 bg-blue-400/[0.04] p-3 text-xs leading-relaxed text-slate-400">
-            <span className="font-medium text-blue-100/90">Architecture note:</span> this sandbox provides a single Next.js
+          <p className="mt-4 rounded-xl border border-sky-400/27 bg-sky-400/[0.07] p-3 text-xs leading-relaxed text-stone-600">
+            <span className="font-medium text-orange-700/90">Architecture note:</span> this sandbox provides a single Next.js
             runtime, so the modular Python recognition engine (<span className="mono">backend/face_engine.py</span>) is
             called by server-side Next.js route handlers instead of a separate FastAPI process. Detection, alignment,
             embeddings, NumPy mathematics and SQLite persistence are all genuinely executed by Python and OpenCV.
@@ -310,25 +310,25 @@ export default function AboutPage() {
             <Lock className="h-3.5 w-3.5" aria-hidden="true" />
             Privacy, consent &amp; security
           </span>
-          <h2 className="mt-4 text-2xl font-semibold tracking-tight text-slate-50">Biometric data is sensitive personal data</h2>
+          <h2 className="mt-4 text-2xl font-semibold tracking-tight text-stone-950">Biometric data is sensitive personal data</h2>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
-            <ul className="space-y-3 text-sm leading-relaxed text-slate-300">
-              <li className="flex gap-2.5"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-blue-300/80" aria-hidden="true" /> Explicit consent is required before registration.</li>
-              <li className="flex gap-2.5"><Database className="mt-0.5 h-4 w-4 shrink-0 text-blue-300/80" aria-hidden="true" /> Original photographs are never stored on disk or in SQLite; only the 128-number template is kept.</li>
-              <li className="flex gap-2.5"><Lock className="mt-0.5 h-4 w-4 shrink-0 text-blue-300/80" aria-hidden="true" /> Stored embeddings are never returned by any API. Only derived values needed for the live trace are sent back.</li>
-              <li className="flex gap-2.5"><Fingerprint className="mt-0.5 h-4 w-4 shrink-0 text-blue-300/80" aria-hidden="true" /> Uploaded files are validated by size, type and actual image decoding; SQL uses parameterised queries.</li>
+            <ul className="space-y-3 text-sm leading-relaxed text-stone-700">
+              <li className="flex gap-2.5"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-sky-700/80" aria-hidden="true" /> Explicit consent is required before registration.</li>
+              <li className="flex gap-2.5"><Database className="mt-0.5 h-4 w-4 shrink-0 text-sky-700/80" aria-hidden="true" /> Original photographs are never stored on disk or in SQLite; only the 128-number template is kept.</li>
+              <li className="flex gap-2.5"><Lock className="mt-0.5 h-4 w-4 shrink-0 text-sky-700/80" aria-hidden="true" /> Stored embeddings are never returned by any API. Only derived values needed for the live trace are sent back.</li>
+              <li className="flex gap-2.5"><Fingerprint className="mt-0.5 h-4 w-4 shrink-0 text-sky-700/80" aria-hidden="true" /> Uploaded files are validated by size, type and actual image decoding; SQL uses parameterised queries.</li>
             </ul>
-            <ul className="space-y-3 text-sm leading-relaxed text-slate-300">
-              <li className="flex gap-2.5"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-blue-300/80" aria-hidden="true" /> Sensitive biometric payloads are not logged by the API routes.</li>
-              <li className="flex gap-2.5"><ScanFace className="mt-0.5 h-4 w-4 shrink-0 text-blue-300/80" aria-hidden="true" /> Mismatches never reveal another user&apos;s name.</li>
-              <li className="flex gap-2.5"><Database className="mt-0.5 h-4 w-4 shrink-0 text-blue-300/80" aria-hidden="true" /> Delete My Data removes the template and all verification records for a User ID.</li>
-              <li className="flex gap-2.5"><AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-300/80" aria-hidden="true" /> This is an educational project, not a production identity security system. A real deployment would require HTTPS, authentication, encryption at rest, liveness detection and legal compliance.</li>
+            <ul className="space-y-3 text-sm leading-relaxed text-stone-700">
+              <li className="flex gap-2.5"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-sky-700/80" aria-hidden="true" /> Sensitive biometric payloads are not logged by the API routes.</li>
+              <li className="flex gap-2.5"><ScanFace className="mt-0.5 h-4 w-4 shrink-0 text-sky-700/80" aria-hidden="true" /> Mismatches never reveal another user&apos;s name.</li>
+              <li className="flex gap-2.5"><Database className="mt-0.5 h-4 w-4 shrink-0 text-sky-700/80" aria-hidden="true" /> Delete My Data removes the template and all verification records for a User ID.</li>
+              <li className="flex gap-2.5"><AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600/80" aria-hidden="true" /> This is an educational project, not a production identity security system. A real deployment would require HTTPS, authentication, encryption at rest, liveness detection and legal compliance.</li>
             </ul>
           </div>
           <div className="mt-5 flex flex-wrap gap-2">
             <Link href="/data" className="btn-secondary">Delete My Data</Link>
-            <Link href="/register" className="btn-ghost border border-blue-400/15">Try Registration</Link>
-            <Link href="/verify" className="btn-ghost border border-blue-400/15">Try Verification</Link>
+            <Link href="/register" className="btn-ghost border border-sky-400/30">Try Registration</Link>
+            <Link href="/verify" className="btn-ghost border border-sky-400/30">Try Verification</Link>
           </div>
         </motion.div>
       </section>

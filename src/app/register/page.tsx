@@ -165,30 +165,30 @@ export default function RegisterPage() {
           {result ? (
             <div aria-live="polite">
               <div className="flex items-center gap-3">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-blue-300/30 bg-blue-400/10 text-blue-300">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-sky-400/45 bg-sky-400/13 text-sky-700">
                   <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <div>
-                  <h2 className="text-2xl font-semibold text-slate-50">Registration Successful</h2>
-                  <p className="text-sm text-slate-400">Your face template is stored securely on the server.</p>
+                  <h2 className="text-2xl font-semibold text-stone-950">Registration Successful</h2>
+                  <p className="text-sm text-stone-600">Your face template is stored securely on the server.</p>
                 </div>
               </div>
 
-              <div className="mt-6 rounded-2xl border border-blue-300/25 bg-gradient-to-br from-blue-400/[0.08] to-blue-500/[0.04] p-5">
-                <p className="text-xs font-medium uppercase tracking-[0.16em] text-blue-200/70">Your unique User ID</p>
+              <div className="mt-6 rounded-2xl border border-sky-400/40 bg-gradient-to-br from-sky-400/[0.08] to-orange-500/[0.04] p-5">
+                <p className="text-xs font-medium uppercase tracking-[0.16em] text-orange-700/70">Your unique User ID</p>
                 <div className="mt-2 flex flex-wrap items-center gap-3">
-                  <span className="mono text-2xl font-semibold tracking-wider text-blue-100 sm:text-3xl">{result.user.userId}</span>
+                  <span className="mono text-2xl font-semibold tracking-wider text-orange-700 sm:text-3xl">{result.user.userId}</span>
                   <button
                     type="button"
                     onClick={copyUserId}
-                    className="btn-ghost border border-blue-400/20"
+                    className="btn-ghost border border-sky-400/35"
                     aria-label="Copy User ID"
                   >
-                    {copied ? <Check className="h-4 w-4 text-blue-300" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
+                    {copied ? <Check className="h-4 w-4 text-sky-700" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
                     {copied ? "Copied" : "Copy"}
                   </button>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-slate-400">
+                <p className="mt-2 text-xs leading-relaxed text-stone-600">
                   Save this ID. You need it to verify your identity later. It is also shown in your dashboard only for
                   this session — we do not send it by email.
                 </p>
@@ -196,26 +196,26 @@ export default function RegisterPage() {
 
               <dl className="mt-5 grid gap-3 sm:grid-cols-2">
                 <div className="panel-soft p-4">
-                  <dt className="text-xs text-slate-500">Registered name</dt>
-                  <dd className="mt-1 text-sm font-medium text-slate-100">{result.user.name}</dd>
+                  <dt className="text-xs text-stone-500">Registered name</dt>
+                  <dd className="mt-1 text-sm font-medium text-stone-900">{result.user.name}</dd>
                 </div>
                 <div className="panel-soft p-4">
-                  <dt className="text-xs text-slate-500">Registered at</dt>
-                  <dd className="mt-1 text-sm text-slate-200">{new Date(result.user.createdAt).toLocaleString()}</dd>
+                  <dt className="text-xs text-stone-500">Registered at</dt>
+                  <dd className="mt-1 text-sm text-stone-800">{new Date(result.user.createdAt).toLocaleString()}</dd>
                 </div>
                 <div className="panel-soft p-4">
-                  <dt className="text-xs text-slate-500">Face template</dt>
-                  <dd className="mt-1 text-sm text-slate-200">{result.user.embeddingDimension}-dimensional SFace embedding stored</dd>
+                  <dt className="text-xs text-stone-500">Face template</dt>
+                  <dd className="mt-1 text-sm text-stone-800">{result.user.embeddingDimension}-dimensional SFace embedding stored</dd>
                 </div>
                 <div className="panel-soft p-4">
-                  <dt className="text-xs text-slate-500">Detection</dt>
-                  <dd className="mt-1 text-sm text-slate-200">
+                  <dt className="text-xs text-stone-500">Detection</dt>
+                  <dd className="mt-1 text-sm text-stone-800">
                     1 face · YuNet score {result.detection.score.toFixed(4)}
                   </dd>
                 </div>
               </dl>
 
-              <div className="mt-5 flex items-start gap-2 rounded-xl border border-blue-400/15 bg-blue-400/[0.04] p-3 text-xs leading-relaxed text-blue-100/80">
+              <div className="mt-5 flex items-start gap-2 rounded-xl border border-sky-400/30 bg-sky-400/[0.07] p-3 text-xs leading-relaxed text-orange-700/80">
                 <Lock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 The original photograph was not stored. Only the mathematical face template (embedding) is kept, and it
                 is never returned by the API.
@@ -239,8 +239,8 @@ export default function RegisterPage() {
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="full-name" className="mb-1.5 block text-sm font-medium text-slate-200">
-                    Full Name <span className="text-blue-300">*</span>
+                  <label htmlFor="full-name" className="mb-1.5 block text-sm font-medium text-stone-800">
+                    Full Name <span className="text-sky-700">*</span>
                   </label>
                   <input
                     id="full-name"
@@ -257,13 +257,13 @@ export default function RegisterPage() {
                     className="input-field"
                   />
                   {fieldErrors.name && (
-                    <p id="full-name-error" role="alert" className="mt-1.5 text-xs text-red-300">{fieldErrors.name}</p>
+                    <p id="full-name-error" role="alert" className="mt-1.5 text-xs text-rose-600">{fieldErrors.name}</p>
                   )}
                 </div>
 
                 <div>
-                  <label htmlFor="age" className="mb-1.5 block text-sm font-medium text-slate-200">
-                    Age <span className="text-xs font-normal text-slate-500">(optional)</span>
+                  <label htmlFor="age" className="mb-1.5 block text-sm font-medium text-stone-800">
+                    Age <span className="text-xs font-normal text-stone-500">(optional)</span>
                   </label>
                   <input
                     id="age"
@@ -281,14 +281,14 @@ export default function RegisterPage() {
                     className="input-field"
                   />
                   {fieldErrors.age && (
-                    <p id="age-error" role="alert" className="mt-1.5 text-xs text-red-300">{fieldErrors.age}</p>
+                    <p id="age-error" role="alert" className="mt-1.5 text-xs text-rose-600">{fieldErrors.age}</p>
                   )}
                 </div>
               </div>
 
               <div>
-                <label htmlFor="user-id" className="mb-1.5 block text-sm font-medium text-slate-200">
-                  Unique User ID <span className="text-xs font-normal text-slate-500">(automatically generated)</span>
+                <label htmlFor="user-id" className="mb-1.5 block text-sm font-medium text-stone-800">
+                  Unique User ID <span className="text-xs font-normal text-stone-500">(automatically generated)</span>
                 </label>
                 <div className="flex gap-2">
                   <input
@@ -297,7 +297,7 @@ export default function RegisterPage() {
                     type="text"
                     value={userId}
                     readOnly
-                    className="input-field mono tracking-wider text-blue-100"
+                    className="input-field mono tracking-wider text-orange-700"
                     aria-describedby="user-id-help"
                   />
                   <button
@@ -311,23 +311,23 @@ export default function RegisterPage() {
                     <RefreshCw className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
-                <p id="user-id-help" className="mt-1.5 text-xs text-slate-500">
+                <p id="user-id-help" className="mt-1.5 text-xs text-stone-500">
                   Generated for you. Save it after registration — you will need it on the verification page.
                 </p>
               </div>
 
               <div>
-                <p className="mb-1.5 text-sm font-medium text-slate-200">
-                  Photograph <span className="text-blue-300">*</span>
+                <p className="mb-1.5 text-sm font-medium text-stone-800">
+                  Photograph <span className="text-sky-700">*</span>
                 </p>
                 <PhotoInput value={photo} onChange={setPhoto} disabled={submitting} idPrefix="register" />
                 {fieldErrors.photo && (
-                  <p role="alert" className="mt-1.5 text-xs text-red-300">{fieldErrors.photo}</p>
+                  <p role="alert" className="mt-1.5 text-xs text-rose-600">{fieldErrors.photo}</p>
                 )}
               </div>
 
               <div>
-                <label htmlFor="consent" className="flex cursor-pointer items-start gap-3 rounded-xl border border-blue-400/15 bg-[#0e1217]/70 p-3.5 text-sm leading-relaxed text-slate-300 transition hover:border-blue-400/25">
+                <label htmlFor="consent" className="flex cursor-pointer items-start gap-3 rounded-xl border border-sky-400/30 bg-[#fff7ed]/70 p-3.5 text-sm leading-relaxed text-stone-700 transition hover:border-sky-400/40">
                   <input
                     id="consent"
                     name="consent"
@@ -337,27 +337,27 @@ export default function RegisterPage() {
                     disabled={submitting}
                     aria-invalid={Boolean(fieldErrors.consent)}
                     aria-describedby={fieldErrors.consent ? "consent-error" : undefined}
-                    className="mt-0.5 h-4 w-4 shrink-0 accent-blue-400"
+                    className="mt-0.5 h-4 w-4 shrink-0 accent-orange-500"
                   />
                   <span>
-                    <span className="font-medium text-slate-100">I give explicit consent</span> to create a 128-number
+                    <span className="font-medium text-stone-900">I give explicit consent</span> to create a 128-number
                     face template from this photograph for this educational demonstration. I understand the original
                     photograph is not stored and I can delete my registration at any time.
                   </span>
                 </label>
                 {fieldErrors.consent && (
-                  <p id="consent-error" role="alert" className="mt-1.5 text-xs text-red-300">{fieldErrors.consent}</p>
+                  <p id="consent-error" role="alert" className="mt-1.5 text-xs text-rose-600">{fieldErrors.consent}</p>
                 )}
               </div>
 
               {apiError && (
-                <div role="alert" className="rounded-xl border border-red-400/25 bg-red-500/10 p-3.5 text-sm text-red-100">
+                <div role="alert" className="rounded-xl border border-rose-400/40 bg-rose-500/13 p-3.5 text-sm text-rose-800">
                   <div className="flex items-start gap-2">
                     <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                     <div>
                       <p className="font-medium">{apiError.message}</p>
-                      {apiError.recovery && <p className="mt-1 text-xs leading-relaxed text-red-200/80">{apiError.recovery}</p>}
-                      <p className="mono mt-1.5 text-[10px] uppercase tracking-wider text-red-300/60">Code: {apiError.code}</p>
+                      {apiError.recovery && <p className="mt-1 text-xs leading-relaxed text-rose-700/80">{apiError.recovery}</p>}
+                      <p className="mono mt-1.5 text-[10px] uppercase tracking-wider text-rose-600/60">Code: {apiError.code}</p>
                     </div>
                   </div>
                 </div>
@@ -377,13 +377,13 @@ export default function RegisterPage() {
                 )}
               </button>
               {submitting && (
-                <p className="text-center text-xs text-slate-500">
+                <p className="text-center text-xs text-stone-500">
                   Detecting one face, aligning the crop and generating your SFace embedding. This can take a few seconds.
                 </p>
               )}
-              <p className="text-center text-xs text-slate-500">
+              <p className="text-center text-xs text-stone-500">
                 Already registered?{" "}
-                <Link href="/verify" className="text-blue-300 underline-offset-4 hover:underline">
+                <Link href="/verify" className="text-sky-700 underline-offset-4 hover:underline">
                   Verify your face
                 </Link>
               </p>
@@ -397,11 +397,11 @@ export default function RegisterPage() {
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
               Registration workflow
             </span>
-            <h2 className="mt-4 text-lg font-semibold text-slate-50">What happens when you submit</h2>
+            <h2 className="mt-4 text-lg font-semibold text-stone-950">What happens when you submit</h2>
             <ol className="mt-4 space-y-3">
               {PIPELINE.map((item, index) => (
-                <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-slate-300">
-                  <span className="mono mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-blue-400/20 bg-blue-400/[0.07] text-[10px] text-blue-200">
+                <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-stone-700">
+                  <span className="mono mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-sky-400/35 bg-sky-400/[0.10] text-[10px] text-orange-700">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   {item}
@@ -411,14 +411,14 @@ export default function RegisterPage() {
           </div>
 
           <div className="panel p-6">
-            <h2 className="text-base font-semibold text-slate-50">Photograph checklist</h2>
-            <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-300">
-              <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-blue-300/80" aria-hidden="true" /> One face only — multiple faces are rejected.</li>
-              <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-blue-300/80" aria-hidden="true" /> Face the camera directly with even lighting.</li>
-              <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-blue-300/80" aria-hidden="true" /> Keep your whole face visible without sunglasses or heavy blur.</li>
-              <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-blue-300/80" aria-hidden="true" /> Maximum upload size is 8 MB (JPEG, PNG or WebP).</li>
+            <h2 className="text-base font-semibold text-stone-950">Photograph checklist</h2>
+            <ul className="mt-3 space-y-2 text-sm leading-relaxed text-stone-700">
+              <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-sky-700/80" aria-hidden="true" /> One face only — multiple faces are rejected.</li>
+              <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-sky-700/80" aria-hidden="true" /> Face the camera directly with even lighting.</li>
+              <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-sky-700/80" aria-hidden="true" /> Keep your whole face visible without sunglasses or heavy blur.</li>
+              <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-sky-700/80" aria-hidden="true" /> Maximum upload size is 8 MB (JPEG, PNG or WebP).</li>
             </ul>
-            <p className="mt-4 rounded-lg border border-blue-400/10 bg-blue-400/[0.04] p-3 text-xs leading-relaxed text-slate-400">
+            <p className="mt-4 rounded-lg border border-sky-400/25 bg-sky-400/[0.07] p-3 text-xs leading-relaxed text-stone-600">
               This is an educational demonstration. Do not upload photographs of other people without their permission.
             </p>
           </div>

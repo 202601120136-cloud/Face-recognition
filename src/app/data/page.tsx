@@ -96,14 +96,14 @@ export default function DeleteDataPage() {
           {deletedId ? (
             <div aria-live="polite">
               <div className="flex items-start gap-3">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-blue-300/30 bg-blue-400/10 text-blue-300">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-sky-400/45 bg-sky-400/13 text-sky-700">
                   <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <div>
-                  <h2 className="text-xl font-semibold text-slate-50">Data deleted</h2>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-400">
+                  <h2 className="text-xl font-semibold text-stone-950">Data deleted</h2>
+                  <p className="mt-1 text-sm leading-relaxed text-stone-600">
                     The face template and all verification records for{" "}
-                    <span className="mono text-blue-200">{deletedId}</span> were permanently removed. You can register
+                    <span className="mono text-orange-700">{deletedId}</span> were permanently removed. You can register
                     again at any time.
                   </p>
                 </div>
@@ -116,8 +116,8 @@ export default function DeleteDataPage() {
           ) : (
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
               <div>
-                <label htmlFor="delete-user-id" className="mb-1.5 block text-sm font-medium text-slate-200">
-                  Registered User ID <span className="text-blue-300">*</span>
+                <label htmlFor="delete-user-id" className="mb-1.5 block text-sm font-medium text-stone-800">
+                  Registered User ID <span className="text-sky-700">*</span>
                 </label>
                 <input
                   id="delete-user-id"
@@ -131,19 +131,19 @@ export default function DeleteDataPage() {
                   disabled={deleting}
                   className="input-field mono tracking-[0.12em] uppercase"
                 />
-                <p className="mt-1.5 text-xs text-slate-500">
+                <p className="mt-1.5 text-xs text-stone-500">
                   This is the ID you received when registering your face.
                 </p>
               </div>
 
-              <label htmlFor="delete-confirm" className="flex cursor-pointer items-start gap-3 rounded-xl border border-red-400/15 bg-red-500/[0.04] p-3.5 text-sm leading-relaxed text-slate-300">
+              <label htmlFor="delete-confirm" className="flex cursor-pointer items-start gap-3 rounded-xl border border-rose-400/30 bg-rose-500/[0.07] p-3.5 text-sm leading-relaxed text-stone-700">
                 <input
                   id="delete-confirm"
                   type="checkbox"
                   checked={confirm}
                   onChange={(event) => setConfirm(event.target.checked)}
                   disabled={deleting}
-                  className="mt-0.5 h-4 w-4 shrink-0 accent-red-400"
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-rose-500"
                 />
                 <span>
                   I understand this permanently deletes my face template and verification records. This action cannot be
@@ -152,17 +152,17 @@ export default function DeleteDataPage() {
               </label>
 
               {(error || apiError) && (
-                <div role="alert" className="flex items-start gap-2 rounded-xl border border-red-400/25 bg-red-500/10 p-3.5 text-sm text-red-100">
+                <div role="alert" className="flex items-start gap-2 rounded-xl border border-rose-400/40 bg-rose-500/13 p-3.5 text-sm text-rose-800">
                   <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                   <div>
                     <p className="font-medium">{apiError?.message || error}</p>
-                    {apiError?.recovery && <p className="mt-1 text-xs leading-relaxed text-red-200/80">{apiError.recovery}</p>}
-                    {apiError && <p className="mono mt-1.5 text-[10px] uppercase tracking-wider text-red-300/60">Code: {apiError.code}</p>}
+                    {apiError?.recovery && <p className="mt-1 text-xs leading-relaxed text-rose-700/80">{apiError.recovery}</p>}
+                    {apiError && <p className="mono mt-1.5 text-[10px] uppercase tracking-wider text-rose-600/60">Code: {apiError.code}</p>}
                   </div>
                 </div>
               )}
 
-              <button type="submit" disabled={deleting} className="btn-primary w-full bg-gradient-to-r from-red-300 to-red-400 text-red-950">
+              <button type="submit" disabled={deleting} className="btn-primary w-full bg-gradient-to-r from-rose-400 to-rose-500 text-white">
                 {deleting ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -184,26 +184,26 @@ export default function DeleteDataPage() {
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
             What is stored
           </span>
-          <h2 className="mt-4 text-lg font-semibold text-slate-50">Data inventory</h2>
-          <ul className="mt-4 space-y-3 text-sm leading-relaxed text-slate-300">
+          <h2 className="mt-4 text-lg font-semibold text-stone-950">Data inventory</h2>
+          <ul className="mt-4 space-y-3 text-sm leading-relaxed text-stone-700">
             <li>
-              <span className="font-medium text-slate-100">Stored:</span> name, optional age, User ID, 128-number face
+              <span className="font-medium text-stone-900">Stored:</span> name, optional age, User ID, 128-number face
               template, consent flag and registration timestamp.
             </li>
             <li>
-              <span className="font-medium text-slate-100">Stored per verification:</span> verification ID, User ID,
+              <span className="font-medium text-stone-900">Stored per verification:</span> verification ID, User ID,
               cosine similarity, threshold, status, model name and timestamp.
             </li>
             <li>
-              <span className="font-medium text-slate-100">Never stored:</span> original photographs, aligned crops,
+              <span className="font-medium text-stone-900">Never stored:</span> original photographs, aligned crops,
               grayscale previews, raw pixel matrices or session calculation traces on the server.
             </li>
             <li>
-              <span className="font-medium text-slate-100">Deletion:</span> removes your user row and every verification
+              <span className="font-medium text-stone-900">Deletion:</span> removes your user row and every verification
               record associated with your User ID, and clears cached session results in this browser tab.
             </li>
           </ul>
-          <Link href="/about#privacy" className="btn-ghost mt-4 border border-blue-400/15">
+          <Link href="/about#privacy" className="btn-ghost mt-4 border border-sky-400/30">
             Read the privacy section
           </Link>
         </motion.aside>
