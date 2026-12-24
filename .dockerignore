@@ -1,0 +1,22 @@
+# Build context excludes — keeps the image small and avoids shipping local state
+node_modules
+.next
+.git
+.gitignore
+data
+*.log
+npm-debug.log*
+yarn-debug.log*
+bun-debug.log*
+.env
+.env.*
+!.env.example
+.ideavo
+.ideavo-attachments
+coverage
+.nyc_output
+.playwright*
+tmp
+temp
+.DS_Store
+README*.local.md
