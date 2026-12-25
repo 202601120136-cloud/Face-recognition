@@ -8,7 +8,7 @@ export function Footer() {
         <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-sky-400/40 bg-orange-500/18 text-orange-700">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-orange-300/60 bg-orange-500/15 text-orange-700">
                 <ScanFace className="h-4 w-4" aria-hidden="true" />
               </span>
               <span className="text-sm font-semibold tracking-[0.16em] text-stone-900">FACE MATH AI</span>

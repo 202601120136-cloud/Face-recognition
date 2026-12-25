@@ -217,7 +217,7 @@ export function PhotoInput({ value, onChange, disabled = false, idPrefix = "phot
 
       {value ? (
         <div className="panel-soft relative overflow-hidden p-3">
-          <div className="relative overflow-hidden rounded-xl border border-stone-200/80 bg-black/40">
+          <div className="relative overflow-hidden rounded-xl border border-stone-200/80 bg-stone-100">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={value} alt="Selected photograph preview" className="mx-auto max-h-[360px] w-full object-contain" />
             <button
@@ -227,7 +227,7 @@ export function PhotoInput({ value, onChange, disabled = false, idPrefix = "phot
                 setFileError(null);
               }}
               disabled={disabled || busy}
-              className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-lg border border-stone-200/80 bg-black/60 text-stone-800 backdrop-blur transition hover:border-rose-400/55 hover:text-rose-700 disabled:opacity-50"
+              className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-lg border border-white/25 bg-black/55 text-white backdrop-blur transition hover:border-rose-300/50 hover:text-rose-200 disabled:opacity-50"
               aria-label="Remove photograph"
             >
               <X className="h-4 w-4" aria-hidden="true" />
@@ -265,10 +265,10 @@ export function PhotoInput({ value, onChange, disabled = false, idPrefix = "phot
         </div>
       ) : cameraOpen && captured ? (
         <div className="panel-soft p-3">
-          <div className="relative overflow-hidden rounded-xl border border-sky-400/35 bg-black/40">
+          <div className="relative overflow-hidden rounded-xl border border-sky-400/35 bg-stone-100">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={captured} alt="Captured photograph preview" className="mx-auto max-h-[380px] w-full object-contain" />
-            <span className="absolute left-2 top-2 rounded-full border border-sky-400/45 bg-black/60 px-2.5 py-1 text-[10px] tracking-wider text-orange-700 backdrop-blur">
+            <span className="absolute left-2 top-2 rounded-full border border-white/25 bg-black/60 px-2.5 py-1 text-[10px] tracking-wider text-white backdrop-blur">
               CAPTURED PHOTOGRAPH
             </span>
           </div>
@@ -302,17 +302,17 @@ export function PhotoInput({ value, onChange, disabled = false, idPrefix = "phot
               aria-label="Live camera preview"
             />
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-              <div className="h-[78%] w-[46%] rounded-[50%] border border-sky-400/55 shadow-[0_0_0_9999px_rgba(36,31,28,0.34)]" />
+              <div className="h-[78%] w-[46%] rounded-[50%] border border-orange-300/80 shadow-[0_0_0_9999px_rgba(36,31,28,0.34)]" />
               <div className="animate-scan absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-sky-400/80 to-transparent" />
             </div>
             {!cameraReady && !cameraError && (
-              <div className="absolute inset-0 flex items-center justify-center gap-2 bg-[#ffffff]/70 text-sm text-orange-700">
+              <div className="absolute inset-0 flex items-center justify-center gap-2 bg-white/75 text-sm text-orange-700">
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                 Starting camera…
               </div>
             )}
             {cameraError && (
-              <div className="absolute inset-0 flex items-center justify-center p-4 text-center text-sm text-rose-800">
+              <div className="absolute inset-0 flex items-center justify-center bg-black/60 p-4 text-center text-sm text-rose-100">
                 Camera unavailable
               </div>
             )}

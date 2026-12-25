@@ -239,8 +239,8 @@ function PhotoStage({
                 width={box.width}
                 height={box.height}
                 rx={Math.max(4, box.width * 0.04)}
-                fill="rgba(249,115,22,0.06)"
-                stroke={isDetectionStep ? "#0ea5e9" : "rgba(14,165,233,0.82)"}
+                fill="rgba(251,146,60,0.14)"
+                stroke={isDetectionStep ? "#fb923c" : "rgba(253,186,116,0.9)"}
                 strokeWidth={strokeWidth}
                 strokeDasharray={boxPerimeter}
                 strokeDashoffset={boxDashOffset}
@@ -253,14 +253,17 @@ function PhotoStage({
                 height={box.height}
                 rx={Math.max(4, box.width * 0.04)}
                 fill="none"
-                stroke="rgba(14,165,233,0.38)"
+                stroke="rgba(253,186,116,0.55)"
                 strokeWidth={Math.max(1, strokeWidth * 0.35)}
                 strokeDasharray={`${Math.max(4, box.width * 0.06)} ${Math.max(4, box.width * 0.05)}`}
               />
               <text
                 x={box.x}
                 y={Math.max(labelSize, box.y - labelSize * 0.45)}
-                fill="#0369a1"
+                fill="#fff7ed"
+                stroke="rgba(36,31,28,0.75)"
+                strokeWidth={Math.max(1, labelSize * 0.08)}
+                paintOrder="stroke"
                 fontSize={labelSize}
                 fontFamily="monospace"
               >
@@ -272,7 +275,7 @@ function PhotoStage({
                 y1={p0?.[1]}
                 x2={p1?.[0]}
                 y2={p1?.[1]}
-                stroke="rgba(14,165,233,0.70)"
+                stroke="rgba(125,211,252,0.9)"
                 strokeWidth={Math.max(1, strokeWidth * 0.5)}
                 strokeDasharray={`${Math.max(3, labelSize * 0.4)} ${Math.max(3, labelSize * 0.3)}`}
               />
@@ -287,7 +290,7 @@ function PhotoStage({
                         cy={ly}
                         r={pointRadius * 2}
                         fill="none"
-                        stroke="rgba(14,165,233,0.58)"
+                        stroke="rgba(125,211,252,0.85)"
                         strokeWidth={Math.max(1, strokeWidth * 0.4)}
                       >
                         <animate attributeName="r" values={`${pointRadius};${pointRadius * 3.2}`} dur="2.2s" repeatCount="indefinite" />
@@ -298,7 +301,7 @@ function PhotoStage({
                       cx={lx}
                       cy={ly}
                       r={pointRadius}
-                      fill="#0ea5e9"
+                      fill="#38bdf8"
                       stroke="#241f1c"
                       strokeWidth={Math.max(1, strokeWidth * 0.35)}
                       filter={isDetectionStep ? "url(#landmarkGlow)" : undefined}
@@ -306,7 +309,10 @@ function PhotoStage({
                     <text
                       x={lx + pointRadius * 1.8}
                       y={ly - pointRadius * 1.5}
-                      fill="#7c2d12"
+                      fill="#ffffff"
+                      stroke="rgba(36,31,28,0.75)"
+                      strokeWidth={Math.max(1, labelSize * 0.07)}
+                      paintOrder="stroke"
                       fontSize={labelSize * 0.82}
                       fontFamily="monospace"
                     >
@@ -325,7 +331,7 @@ function PhotoStage({
                   width={box.width}
                   height={box.height}
                   fill="none"
-                  stroke="#0ea5e9"
+                  stroke="#fb923c"
                   strokeWidth={strokeWidth}
                   strokeDasharray={`${Math.max(5, box.width * 0.04)} ${Math.max(4, box.width * 0.03)}`}
                   className="animate-dash"
@@ -334,7 +340,7 @@ function PhotoStage({
             )}
           </svg>
           <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-lg">
-            <div className="animate-scan absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-sky-300/75 to-transparent" />
+            <div className="animate-scan absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-orange-300/85 to-transparent" />
           </div>
         </div>
       </div>
@@ -479,8 +485,8 @@ function MatrixStep({ trace, progress }: { trace: VerifyTrace; progress: number 
                 key={index}
                 className="mono flex h-10 items-center justify-center rounded-md border border-sky-400/25 text-[10px] transition-colors sm:h-11 sm:text-[11px]"
                 style={{
-                  backgroundColor: visible ? `rgba(34, 211, 238, ${0.05 + intensity * 0.3})` : "rgba(120,90,70,0.08)",
-                  color: visible ? (intensity > 0.55 ? "#7c2d12" : "#075985") : "#a8a29e",
+                  backgroundColor: visible ? `rgba(56, 189, 248, ${0.06 + intensity * 0.34})` : "rgba(120,90,70,0.08)",
+                  color: visible ? (intensity > 0.55 ? "#0c4a6e" : "#075985") : "#a8a29e",
                 }}
               >
                 {visible ? value : "·"}
@@ -527,7 +533,7 @@ function FeatureStep({ trace, progress }: { trace: VerifyTrace; progress: number
             {stages.map((stage) => {
               const active = p >= stage.at;
               return (
-                <div key={stage.label} className={`flex items-start gap-2.5 rounded-lg border p-2.5 transition ${active ? "border-sky-400/40 bg-sky-400/[0.09]" : "border-stone-200/60 bg-black/20"}`}>
+                <div key={stage.label} className={`flex items-start gap-2.5 rounded-lg border p-2.5 transition ${active ? "border-sky-400/40 bg-sky-400/[0.09]" : "border-stone-200/60 bg-orange-50/50"}`}>
                   {active ? (
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sky-700" aria-hidden="true" />
                   ) : (
@@ -581,16 +587,16 @@ function VectorStep({ trace, progress }: { trace: VerifyTrace; progress: number 
             const visible = index < revealed;
             const width = visible ? Math.max(4, (Math.abs(value) / maxAbs) * 100) : 0;
             return (
-              <div key={index} className="rounded-lg border border-sky-400/25 bg-[#fff7ed]/70 p-2">
+              <div key={index} className="rounded-lg border border-sky-400/25 bg-orange-50/70 p-2">
                 <div className="flex items-center justify-between text-[10px] text-stone-500">
                   <span className="mono">v{index + 1}</span>
-                  <span className={`mono ${visible ? (value >= 0 ? "text-orange-700" : "text-sky-700") : "text-stone-400"}`}>
+                  <span className={`mono ${visible ? (value >= 0 ? "text-orange-700" : "text-rose-600") : "text-stone-400"}`}>
                     {visible ? formatSigned(value, 4) : "—"}
                   </span>
                 </div>
                 <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-orange-100/80">
                   <div
-                    className={`h-full rounded-full ${value >= 0 ? "bg-gradient-to-r from-sky-400 to-sky-400" : "bg-gradient-to-r from-orange-500 to-sky-400"}`}
+                    className={`h-full rounded-full ${value >= 0 ? "bg-gradient-to-r from-sky-400 to-sky-300" : "bg-gradient-to-r from-pink-400 to-rose-400"}`}
                     style={{ width: `${width}%`, transition: "width 120ms linear" }}
                   />
                 </div>
@@ -731,7 +737,7 @@ function MagnitudeStep({ trace, progress }: { trace: VerifyTrace; progress: numb
               <span className="mono font-semibold text-orange-700">{p > 0.45 ? formatFixed(m.normA, 8) : "waiting…"}</span>
             </div>
             <div className="h-2 overflow-hidden rounded-full bg-orange-100/80">
-              <div className="h-full rounded-full bg-gradient-to-r from-sky-400 to-sky-400" style={{ width: `${widthA}%` }} />
+              <div className="h-full rounded-full bg-gradient-to-r from-sky-400 to-sky-300" style={{ width: `${widthA}%` }} />
             </div>
           </div>
         </div>
@@ -751,7 +757,7 @@ function MagnitudeStep({ trace, progress }: { trace: VerifyTrace; progress: numb
               <span className="mono font-semibold text-orange-700">{p > 0.45 ? formatFixed(m.normB, 8) : "waiting…"}</span>
             </div>
             <div className="h-2 overflow-hidden rounded-full bg-orange-100/80">
-              <div className="h-full rounded-full bg-gradient-to-r from-sky-400 to-sky-400" style={{ width: `${widthB}%` }} />
+              <div className="h-full rounded-full bg-gradient-to-r from-sky-400 to-sky-300" style={{ width: `${widthB}%` }} />
             </div>
           </div>
         </div>
@@ -764,7 +770,7 @@ function MagnitudeStep({ trace, progress }: { trace: VerifyTrace; progress: numb
         </div>
         <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
           {preview.map((value, index) => (
-            <div key={index} className="mono flex items-center justify-between rounded-md border border-sky-400/25 bg-[#fff7ed]/60 px-2 py-1.5 text-[11px]">
+            <div key={index} className="mono flex items-center justify-between rounded-md border border-sky-400/25 bg-orange-50/60 px-2 py-1.5 text-[11px]">
               <span className="text-stone-500">B{index + 1}²</span>
               <span className={index < revealed ? "text-orange-700" : "text-stone-400"}>
                 {index < revealed ? formatFixed(value * value, 4) : "—"}
@@ -819,14 +825,14 @@ function CosineStep({ trace, progress }: { trace: VerifyTrace; progress: number 
           </motion.p>
         </div>
 
-        <div className="relative mt-8 h-3 rounded-full bg-gradient-to-r from-rose-500/50 via-stone-400/50 to-sky-400/60">
+        <div className="relative mt-8 h-3 rounded-full bg-gradient-to-r from-rose-400 via-stone-200 to-sky-400">
           <div className="absolute -top-6 left-0 mono text-[10px] text-stone-500">-1</div>
           <div className="absolute -top-6 left-1/2 -translate-x-1/2 mono text-[10px] text-stone-500">0</div>
           <div className="absolute -top-6 right-0 mono text-[10px] text-stone-500">+1</div>
           <div className="absolute -bottom-6 left-0 mono text-[10px] text-stone-500">opposite</div>
           <div className="absolute -bottom-6 right-0 mono text-[10px] text-stone-500">identical</div>
           <div className="absolute -top-1 h-5 w-px bg-rose-400/92" style={{ left: `${thresholdPercent}%` }}>
-            <span className="absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded border border-rose-400/40 bg-[#ffffff] px-1.5 py-0.5 text-[9px] text-rose-700">
+            <span className="absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded border border-rose-400/40 bg-white px-1.5 py-0.5 text-[9px] text-rose-700">
               threshold {formatFixed(threshold, 3)}
             </span>
           </div>
@@ -1078,7 +1084,7 @@ export function LiveMath({ trace, photoDataUrl, isReplay }: LiveMathProps) {
         </div>
 
         <div className="h-2 w-full overflow-hidden rounded-full bg-orange-100/80" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(overall)} aria-label="Verification calculation progress">
-          <div className="h-full rounded-full bg-gradient-to-r from-sky-400 via-sky-400 to-orange-500" style={{ width: `${overall}%` }} />
+          <div className="h-full rounded-full bg-gradient-to-r from-sky-400 via-orange-400 to-pink-400" style={{ width: `${overall}%` }} />
         </div>
 
         <div className="mt-4 grid grid-cols-4 gap-1.5 sm:grid-cols-8">

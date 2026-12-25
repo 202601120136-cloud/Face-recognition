@@ -327,7 +327,7 @@ export default function RegisterPage() {
               </div>
 
               <div>
-                <label htmlFor="consent" className="flex cursor-pointer items-start gap-3 rounded-xl border border-sky-400/30 bg-[#fff7ed]/70 p-3.5 text-sm leading-relaxed text-stone-700 transition hover:border-sky-400/40">
+                <label htmlFor="consent" className="flex cursor-pointer items-start gap-3 rounded-xl border border-sky-400/30 bg-orange-50/70 p-3.5 text-sm leading-relaxed text-stone-700 transition hover:border-sky-400/40">
                   <input
                     id="consent"
                     name="consent"

@@ -277,7 +277,7 @@ export default function AboutPage() {
               <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-stone-600">
                 <li>• React 19 + TypeScript</li>
                 <li>• Next.js 16 App Router (server route handlers + client pages)</li>
-                <li>• Tailwind CSS 4 for the dark navy / electric cyan interface</li>
+                <li>• Tailwind CSS 4 for the white / orange / light blue / light pink interface</li>
                 <li>• Framer Motion for animated transitions and live step playback</li>
                 <li>• Recharts for statistical and optimisation charts</li>
                 <li>• KaTeX for rendered mathematical formulas</li>

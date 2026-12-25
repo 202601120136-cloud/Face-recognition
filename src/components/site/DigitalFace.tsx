@@ -43,8 +43,8 @@ export function DigitalFace() {
         <svg viewBox="0 0 400 400" className="relative h-full w-full" role="img" aria-label="Animated digital face landmark mesh illustrating face recognition mathematics">
           <defs>
             <linearGradient id="faceStroke" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#0ea5e9" />
-              <stop offset="55%" stopColor="#f97316" />
+              <stop offset="0%" stopColor="#f97316" />
+              <stop offset="55%" stopColor="#f472b6" />
               <stop offset="100%" stopColor="#0ea5e9" />
             </linearGradient>
             <radialGradient id="coreGlow" cx="50%" cy="45%" r="50%">
@@ -124,7 +124,7 @@ export function DigitalFace() {
                 animate={{ r: [7, 13], opacity: [0.55, 0] }}
                 transition={{ duration: 2.8, repeat: Infinity, delay: index * 0.35, ease: "easeOut" }}
               />
-              <circle cx={point.x} cy={point.y} r="3.4" fill="#0ea5e9" />
+              <circle cx={point.x} cy={point.y} r="3.4" fill="#f97316" />
             </motion.g>
           ))}
 
@@ -143,7 +143,7 @@ export function DigitalFace() {
             y="180"
             width="184"
             height="2"
-            fill="#0ea5e9"
+            fill="#f97316"
             opacity="0.7"
             animate={{ y: [180, 392, 180] }}
             transition={{ duration: 4.4, repeat: Infinity, ease: "easeInOut" }}
@@ -156,7 +156,7 @@ export function DigitalFace() {
           </g>
         </svg>
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#ffffff] to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white to-transparent" />
       </motion.div>
 
       {CHIPS.map((chip, index) => (

@@ -31,7 +31,7 @@ export function Navbar() {
       <div className="mx-auto w-full max-w-7xl">
         <div className="glass flex h-16 items-center justify-between gap-4 rounded-2xl border border-stone-200/80 px-3 shadow-[0_20px_50px_-30px_rgba(120,80,50,0.38)] sm:px-4">
           <Link href="/" className="group flex items-center gap-2.5" aria-label="FACE MATH AI home">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-sky-400/45 bg-gradient-to-br from-orange-500/30 to-orange-700/15 text-orange-700 transition group-hover:border-sky-400/75">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-orange-300/60 bg-gradient-to-br from-orange-500/25 to-pink-500/15 text-orange-700 transition group-hover:border-orange-400/80">
               <ScanFace className="h-5 w-5" aria-hidden="true" />
             </span>
             <span className="flex flex-col leading-none">
@@ -48,7 +48,7 @@ export function Navbar() {
                 aria-current={isActive(link.href) ? "page" : undefined}
                 className={`rounded-lg px-3 py-2 text-sm font-medium transition ${
                   isActive(link.href)
-                    ? "border border-sky-400/45 bg-orange-500/18 text-orange-700 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]"
+                    ? "border border-orange-400/50 bg-orange-500/15 text-orange-700 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]"
                     : "text-stone-700 hover:bg-orange-500/10 hover:text-stone-950"
                 }`}
               >
@@ -58,8 +58,8 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <span className="hidden items-center gap-1.5 rounded-full border border-sky-400/40 bg-orange-500/13 px-2.5 py-1 text-[10px] font-medium tracking-[0.1em] text-orange-700/90 lg:inline-flex">
-              <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
+            <span className="hidden items-center gap-1.5 rounded-full border border-pink-400/50 bg-pink-50 px-2.5 py-1 text-[10px] font-medium tracking-[0.1em] text-pink-700 lg:inline-flex">
+              <span className="h-1.5 w-1.5 rounded-full bg-pink-400" />
               REAL MODEL · NO MOCK DATA
             </span>
             <button
@@ -85,7 +85,7 @@ export function Navbar() {
                   aria-current={isActive(link.href) ? "page" : undefined}
                   className={`rounded-lg px-3 py-2.5 text-sm font-medium transition ${
                     isActive(link.href)
-                      ? "border border-sky-400/45 bg-orange-500/18 text-orange-700"
+                      ? "border border-orange-400/50 bg-orange-500/15 text-orange-700"
                       : "text-stone-700 hover:bg-orange-500/10 hover:text-stone-950"
                   }`}
                 >

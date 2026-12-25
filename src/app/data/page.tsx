@@ -162,7 +162,7 @@ export default function DeleteDataPage() {
                 </div>
               )}
 
-              <button type="submit" disabled={deleting} className="btn-primary w-full bg-gradient-to-r from-rose-400 to-rose-500 text-white">
+              <button type="submit" disabled={deleting} className="btn-danger w-full">
                 {deleting ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

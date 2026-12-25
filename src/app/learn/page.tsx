@@ -225,7 +225,7 @@ function DotProductAnim() {
             key={index}
             animate={{ opacity: [0.4, 1, 0.4], borderColor: ["rgba(249,115,22,0.18)", "rgba(14,165,233,0.75)", "rgba(249,115,22,0.18)"] }}
             transition={{ duration: 2.4, repeat: Infinity, delay: index * 0.45 }}
-            className="mono flex items-center justify-between rounded-lg border bg-[#fff7ed]/60 px-3 py-2 text-xs"
+            className="mono flex items-center justify-between rounded-lg border bg-orange-50/60 px-3 py-2 text-xs"
           >
             <span className="text-stone-600">{term.a} × {term.b}</span>
             <span className="text-orange-700">= {term.p}</span>
@@ -625,7 +625,7 @@ export default function LearnPage() {
           <a
             key={item.href}
             href={item.href}
-            className="shrink-0 rounded-full border border-sky-400/30 bg-[#ffffff]/70 px-3.5 py-1.5 text-xs font-medium text-stone-700 transition hover:border-sky-400/55 hover:text-orange-700"
+            className="shrink-0 rounded-full border border-sky-400/30 bg-white/70 px-3.5 py-1.5 text-xs font-medium text-stone-700 transition hover:border-sky-400/55 hover:text-orange-700"
           >
             {item.label}
           </a>

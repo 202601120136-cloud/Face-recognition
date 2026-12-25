@@ -66,7 +66,7 @@ function ProcessingPhoto({ photo }: { photo: string | null }) {
             <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-lg">
               <div className="animate-scan absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-sky-300/80 to-transparent" />
             </div>
-            <span className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full border border-sky-400/40 bg-[#ffffff]/85 px-3 py-1 text-[10px] tracking-wider text-orange-700 backdrop-blur">
+            <span className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full border border-sky-400/40 bg-white/85 px-3 py-1 text-[10px] tracking-wider text-orange-700 backdrop-blur">
               DETECTING FACE · ALIGNING · EXTRACTING EMBEDDING
             </span>
           </div>

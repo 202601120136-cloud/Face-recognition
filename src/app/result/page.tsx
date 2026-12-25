@@ -157,7 +157,7 @@ export default function ResultPage() {
           </div>
 
           {photoDataUrl && (
-            <div className="relative mt-6 flex flex-col gap-4 rounded-2xl border border-stone-200/70 bg-black/30 p-3 sm:flex-row sm:items-center">
+            <div className="relative mt-6 flex flex-col gap-4 rounded-2xl border border-stone-200/70 bg-orange-50/60 p-3 sm:flex-row sm:items-center">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={photoDataUrl} alt="Selfie used for this verification" className="max-h-40 w-auto rounded-xl object-contain" />
               <div className="text-xs leading-relaxed text-stone-600">
