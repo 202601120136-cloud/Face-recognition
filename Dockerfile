@@ -47,7 +47,6 @@ ENV NODE_ENV=production
 # SQLite lives on a Railway volume so registrations survive redeploys.
 ENV FACEMATH_DB_PATH=/data/facetmath.db
 RUN mkdir -p /data
-VOLUME ["/data"]
 
 # Next.js reads PORT (injected by Railway) and binds 0.0.0.0 by default.
 EXPOSE 3000
