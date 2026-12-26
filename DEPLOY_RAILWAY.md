@@ -83,10 +83,13 @@ No credentials or Google links are sent to the browser and no admin page exists.
    - `GOOGLE_CLIENT_ID`
    - `GOOGLE_CLIENT_SECRET`
    - `GOOGLE_REFRESH_TOKEN`
-   - optionally `GOOGLE_SHEETS_SPREADSHEET_ID` and `GOOGLE_DRIVE_FOLDER_ID`
-     (if omitted, a private spreadsheet with the sheets **Registered Users** and
-     **Verification History** and a private Drive folder **FACE MATH AI** are
-     created on first use).
+   - optionally `GOOGLE_DRIVE_FOLDER_ID` (if omitted, a private Drive folder
+     **FACE MATH AI** is created on first use).
+   - The spreadsheet `1ICAahMGch-VQBdBGn3zedZncqB5pAgNe2ZYJ3jAqdVw` is used by
+     default; make sure it is private and owned/shared with the admin OAuth
+     account. Missing tabs **Registered Users** and **Verification History**
+     (and their header rows) are created automatically on first use. Override
+     with `GOOGLE_SHEETS_SPREADSHEET_ID` only if a different sheet is needed.
 4. Successful records are appended to the matching sheet; photographs are stored
    in Drive under `Registrations/<User ID>/` or `Verifications/<User ID>/` using
    `UserID_YYYYMMDD-HHMMSS_<event>.jpg`. Only a private `gdrive:<fileId>`

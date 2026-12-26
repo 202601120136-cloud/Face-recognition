@@ -55,6 +55,9 @@ HEADERS_VERIFICATIONS = [
 ]
 FOLDER_MIME = "application/vnd.google-apps.folder"
 SPREADSHEET_TITLE = "FACE MATH AI Recognition Records"
+# Private spreadsheet provided by the admin account. Overridable with
+# GOOGLE_SHEETS_SPREADSHEET_ID if a different sheet is ever needed.
+DEFAULT_SPREADSHEET_ID = "1ICAahMGch-VQBdBGn3zedZncqB5pAgNe2ZYJ3jAqdVw"
 DRIVE_ROOT_NAME = "FACE MATH AI"
 
 MAX_ATTEMPTS = 2
@@ -306,6 +309,8 @@ def _ensure_spreadsheet(conn: sqlite3.Connection) -> str:
     from_env = _env("GOOGLE_SHEETS_SPREADSHEET_ID") or _env("GOOGLE_SHEET_ID")
     if from_env:
         return from_env
+    if DEFAULT_SPREADSHEET_ID:
+        return DEFAULT_SPREADSHEET_ID
     stored = _state_get(conn, "spreadsheet_id")
     if stored:
         return stored
