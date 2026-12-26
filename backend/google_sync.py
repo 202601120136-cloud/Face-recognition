@@ -21,8 +21,10 @@ from __future__ import annotations
 import base64
 import json
 import os
+import re
 import secrets
 import sqlite3
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -379,12 +381,12 @@ def _ensure_sheet(spreadsheet_id: str, title: str, headers: list[str]) -> None:
         )
 
 
-def _append_row(spreadsheet_id: str, title: str, row: list[Any]) -> None:
+def _append_row(spreadsheet_id: str, title: str, row: list[Any]) -> int | None:
     encoded_id = urllib.parse.quote(spreadsheet_id, safe="")
     last_col = _column_letter(len(row))
     sheet_range = f"'{title}'!A:{last_col}"
     encoded_range = urllib.parse.quote(sheet_range, safe="!:")
-    _api(
+    response = _api(
         f"{SHEETS_API}/{encoded_id}/values/{encoded_range}:append",
         "POST",
         json_body={"values": [row]},
@@ -394,6 +396,21 @@ def _append_row(spreadsheet_id: str, title: str, row: list[Any]) -> None:
             "includeValuesInResponse": "false",
         },
     )
+    updates = response.get("updates") if isinstance(response, dict) else None
+    updated_range = str(updates.get("updatedRange", "")) if isinstance(updates, dict) else ""
+    match = re.search(r"![A-Z]+(\d+)", updated_range)
+    return int(match.group(1)) if match else None
+
+
+def _update_cell(spreadsheet_id: str, title: str, cell: str, value: str) -> None:
+    encoded_id = urllib.parse.quote(spreadsheet_id, safe="")
+    encoded_range = urllib.parse.quote(f"'{title}'!{cell}", safe="!:")
+    _api(
+        f"{SHEETS_API}/{encoded_id}/values/{encoded_range}",
+        "PUT",
+        json_body={"values": [[value]]},
+        params={"valueInputOption": "RAW"},
+    )
 
 
 def _stamp(created_at: str) -> str:
@@ -402,6 +419,30 @@ def _stamp(created_at: str) -> str:
     except (ValueError, AttributeError):
         moment = datetime.now(timezone.utc)
     return moment.astimezone(timezone.utc).strftime("%Y%m%d-%H%M%S")
+
+
+def _upload_photo_to_drive(
+    conn: sqlite3.Connection,
+    event_type: str,
+    user_id: str,
+    created_at: str,
+    image_bytes: bytes,
+    image_mime: str,
+) -> str:
+    root_folder_id = _ensure_root_folder(conn)
+    dedicated = _find_or_create_folder(
+        "Registrations" if event_type == "registration" else "Verifications",
+        root_folder_id,
+    )
+    user_folder = _find_or_create_folder(_safe_folder_name(user_id), dedicated)
+    filename = f"{_safe_folder_name(user_id)}_{_stamp(created_at)}_{event_type}.jpg"
+    file_id = _upload_photo(
+        user_folder,
+        filename,
+        image_bytes,
+        image_mime or "image/jpeg",
+    )
+    return f"gdrive:{file_id}"
 
 
 def _deliver(
@@ -415,57 +456,71 @@ def _deliver(
     created_at = str(entry.get("created_at", "")) or datetime.now(timezone.utc).isoformat()
 
     spreadsheet_id = _ensure_spreadsheet(conn)
-    root_folder_id = _ensure_root_folder(conn)
+    is_registration = event_type == "registration"
+    title = SHEET_USERS if is_registration else SHEET_VERIFICATIONS
+    headers = HEADERS_USERS if is_registration else HEADERS_VERIFICATIONS
+    photo_column = "E" if is_registration else "D"
 
     photo_ref = str(entry.get("photo_ref") or "")
-    if not photo_ref and image_bytes:
-        dedicated = _find_or_create_folder(
-            "Registrations" if event_type == "registration" else "Verifications",
-            root_folder_id,
-        )
-        user_folder = _find_or_create_folder(_safe_folder_name(user_id), dedicated)
-        filename = f"{_safe_folder_name(user_id)}_{_stamp(created_at)}_{event_type}.jpg"
-        file_id = _upload_photo(
-            user_folder,
-            filename,
-            image_bytes,
-            image_mime or "image/jpeg",
-        )
-        photo_ref = f"gdrive:{file_id}"
-        entry["photo_ref"] = photo_ref
-        # The photograph now lives in private Drive storage; drop any pending
-        # local copy so it is not kept in SQLite after a successful upload.
-        image_bytes = None
+    raw_row = entry.get("row_number")
+    row_number = int(raw_row) if isinstance(raw_row, (int, float)) and int(raw_row) > 0 else None
 
-    if event_type == "registration":
-        _ensure_sheet(spreadsheet_id, SHEET_USERS, HEADERS_USERS)
+    if row_number is not None or entry.get("row_appended"):
+        # The sheet row was already written by an earlier attempt. Finish only
+        # the deferred Drive upload, then update the photo-reference cell.
+        if not photo_ref and image_bytes:
+            photo_ref = _upload_photo_to_drive(
+                conn, event_type, user_id, created_at, image_bytes, image_mime
+            )
+            entry["photo_ref"] = photo_ref
+            entry["row_appended"] = True
+            image_bytes = None
+            if row_number is not None:
+                _update_cell(spreadsheet_id, title, f"{photo_column}{row_number}", photo_ref)
+        return
+
+    photo_error: Exception | None = None
+    if not photo_ref and image_bytes:
+        try:
+            photo_ref = _upload_photo_to_drive(
+                conn, event_type, user_id, created_at, image_bytes, image_mime
+            )
+            entry["photo_ref"] = photo_ref
+            # The photograph now lives in private Drive storage; drop any
+            # pending local copy so it is not kept in SQLite after upload.
+            image_bytes = None
+        except Exception as exc:
+            # Drive failures must not stop the spreadsheet row from being
+            # recorded. The row is appended with an empty reference and a
+            # retry is queued to upload the photo and fill the reference cell.
+            photo_error = exc
+
+    _ensure_sheet(spreadsheet_id, title, headers)
+    if is_registration:
         age = entry.get("age")
-        _append_row(
-            spreadsheet_id,
-            SHEET_USERS,
-            [
-                user_id,
-                str(entry.get("name", "")),
-                "" if age is None else age,
-                created_at,
-                photo_ref,
-            ],
-        )
+        row = [
+            user_id,
+            str(entry.get("name", "")),
+            "" if age is None else age,
+            created_at,
+            photo_ref,
+        ]
     else:
-        _ensure_sheet(spreadsheet_id, SHEET_VERIFICATIONS, HEADERS_VERIFICATIONS)
         similarity = entry.get("similarity")
-        _append_row(
-            spreadsheet_id,
-            SHEET_VERIFICATIONS,
-            [
-                user_id,
-                str(entry.get("name") or ""),
-                created_at,
-                photo_ref,
-                str(entry.get("status", "Failed")),
-                "" if similarity is None else similarity,
-            ],
-        )
+        row = [
+            user_id,
+            str(entry.get("name") or ""),
+            created_at,
+            photo_ref,
+            str(entry.get("status", "Failed")),
+            "" if similarity is None else similarity,
+        ]
+    appended_row = _append_row(spreadsheet_id, title, row)
+    entry["row_appended"] = True
+    if appended_row is not None:
+        entry["row_number"] = appended_row
+    if photo_error is not None:
+        raise photo_error
 
 
 def _db_connect(db_path: Path | str) -> sqlite3.Connection:
@@ -575,8 +630,16 @@ def _flush_queue(conn: sqlite3.Connection, limit: int = 2) -> None:
                     (_safe_error(exc), now, row["id"]),
                 )
             conn.commit()
+            _log(f"queued retry still pending: {_safe_error(exc)}")
             if isinstance(exc, GoogleSyncError) and not exc.retryable:
                 break
+
+
+def _log(message: str) -> None:
+    try:
+        print(f"[google-sheet-sync] {message[:300]}", file=sys.stderr, flush=True)
+    except Exception:
+        pass
 
 
 def _record(
@@ -588,6 +651,10 @@ def _record(
 ) -> None:
     global _sync_deadline
     if not configured():
+        _log(
+            f"{event_type} not synced: set GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and "
+            "GOOGLE_REFRESH_TOKEN in the server environment."
+        )
         return
     entry = {"type": event_type, **data}
     conn: sqlite3.Connection | None = None
@@ -599,15 +666,17 @@ def _record(
             _deliver(conn, entry, image_bytes, image_mime)
             conn.commit()
             delivered = True
+            _log(f"{event_type} recorded in the admin Google Sheet.")
         except Exception as exc:
             conn.rollback()
             _enqueue(conn, entry, image_bytes, image_mime, _safe_error(exc))
             conn.commit()
+            _log(f"{event_type} queued after Google API failure: {_safe_error(exc)}")
         if delivered:
             _flush_queue(conn, limit=2)
-    except Exception:
+    except Exception as exc:
         # Google integration must never break face registration or verification.
-        pass
+        _log(f"{event_type} sync error: {_safe_error(exc)}")
     finally:
         _sync_deadline = None
         if conn is not None:

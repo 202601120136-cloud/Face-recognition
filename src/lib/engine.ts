@@ -91,6 +91,11 @@ export async function callEngine(payload: Record<string, unknown>): Promise<Engi
     });
 
     child.on("close", () => {
+      for (const line of stderr.split(/\r?\n/)) {
+        if (line.startsWith("[google-sheet-sync]")) {
+          console.error(line.slice(0, 300));
+        }
+      }
       if (settled) return;
       const text = stdout.trim();
       if (!text) {
