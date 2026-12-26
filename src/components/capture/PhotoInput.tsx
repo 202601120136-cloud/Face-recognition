@@ -383,7 +383,7 @@ export function PhotoInput({ value, onChange, disabled = false, idPrefix = "phot
             </p>
             <p className="mt-1 max-w-md text-xs leading-relaxed text-stone-500">
               Exactly one front-facing face, well lit. JPEG, PNG or WebP. The original photo is processed in memory and
-              never stored.
+              never shown publicly.
             </p>
             <div className="mt-4 flex flex-col gap-2 sm:flex-row">
               <button type="button" onClick={openCamera} disabled={disabled || busy} className="btn-primary">

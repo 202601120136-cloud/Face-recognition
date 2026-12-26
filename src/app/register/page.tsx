@@ -34,7 +34,7 @@ const PIPELINE = [
   "Align the face to a canonical 112 × 112 crop",
   "Preprocess the aligned image and extract real pixels",
   "Generate a 128-dimensional SFace embedding",
-  "Store only the template, name, User ID and timestamp",
+  "Store the template, name, User ID and timestamp",
 ];
 
 export default function RegisterPage() {
@@ -217,8 +217,8 @@ export default function RegisterPage() {
 
               <div className="mt-5 flex items-start gap-2 rounded-xl border border-sky-400/30 bg-sky-400/[0.07] p-3 text-xs leading-relaxed text-orange-700/80">
                 <Lock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                The original photograph was not stored. Only the mathematical face template (embedding) is kept, and it
-                is never returned by the API.
+                Only the mathematical face template (embedding) is kept in the local database, and it is never returned
+                by the API.
               </div>
 
               <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
@@ -327,24 +327,39 @@ export default function RegisterPage() {
               </div>
 
               <div>
-                <label htmlFor="consent" className="flex cursor-pointer items-start gap-3 rounded-xl border border-sky-400/30 bg-orange-50/70 p-3.5 text-sm leading-relaxed text-stone-700 transition hover:border-sky-400/40">
-                  <input
-                    id="consent"
-                    name="consent"
-                    type="checkbox"
-                    checked={consent}
-                    onChange={(event) => setConsent(event.target.checked)}
-                    disabled={submitting}
-                    aria-invalid={Boolean(fieldErrors.consent)}
-                    aria-describedby={fieldErrors.consent ? "consent-error" : undefined}
-                    className="mt-0.5 h-4 w-4 shrink-0 accent-orange-500"
-                  />
-                  <span>
-                    <span className="font-medium text-stone-900">I give explicit consent</span> to create a 128-number
-                    face template from this photograph for this educational demonstration. I understand the original
-                    photograph is not stored and I can delete my registration at any time.
-                  </span>
-                </label>
+                <div
+                  role="group"
+                  aria-labelledby="consent-message"
+                  aria-invalid={Boolean(fieldErrors.consent)}
+                  aria-describedby={fieldErrors.consent ? "consent-error" : undefined}
+                  className={`rounded-xl border p-3.5 text-sm leading-relaxed text-stone-700 transition ${
+                    consent ? "border-orange-400/60 bg-orange-50" : "border-sky-400/30 bg-orange-50/70"
+                  }`}
+                >
+                  <p id="consent-message" className="text-stone-700">
+                    I give explicit consent to create a 128-number face template from this photograph for this
+                    educational demonstration. I can delete my registration at any time.
+                  </p>
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setConsent(true)}
+                      disabled={submitting}
+                      aria-pressed={consent}
+                      className={consent ? "btn-primary px-3 py-2 text-xs" : "btn-secondary px-3 py-2 text-xs"}
+                    >
+                      I Agree &amp; Continue
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConsent(false)}
+                      disabled={submitting}
+                      className="btn-ghost px-3 py-2 text-xs"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </div>
                 {fieldErrors.consent && (
                   <p id="consent-error" role="alert" className="mt-1.5 text-xs text-rose-600">{fieldErrors.consent}</p>
                 )}

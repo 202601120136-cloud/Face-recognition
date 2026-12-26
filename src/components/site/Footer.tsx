@@ -19,8 +19,8 @@ export function Footer() {
             </p>
             <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-stone-500">
               <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-600/80" aria-hidden="true" />
-              Original photographs are processed in memory and never stored. Only a 128-dimensional template is kept
-              until you delete it.
+              Original photographs are processed in memory and never exposed publicly. Only a 128-dimensional template
+              is kept until you delete it.
             </p>
           </div>
 

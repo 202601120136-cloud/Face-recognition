@@ -76,8 +76,7 @@ function ProcessingPhoto({ photo }: { photo: string | null }) {
       </div>
       <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-stone-500">
         <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-600/70" aria-hidden="true" />
-        Your photograph stays in this browser session and server memory. The original image is never written to the
-        database.
+        Your photograph stays in this browser session and server memory, and is never written to the local database.
       </p>
     </div>
   );

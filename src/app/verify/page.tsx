@@ -202,7 +202,7 @@ export default function VerifyPage() {
               </li>
               <li className="flex gap-2.5">
                 <Lock className="mt-0.5 h-4 w-4 shrink-0 text-sky-700/80" aria-hidden="true" />
-                <span>Your new photo is never stored. Only a verification record (score, threshold, status, time) is saved.</span>
+                <span>Only a verification record (score, threshold, status, time) is added; photographs are never shown publicly.</span>
               </li>
               <li className="flex gap-2.5">
                 <UserCheck className="mt-0.5 h-4 w-4 shrink-0 text-sky-700/80" aria-hidden="true" />

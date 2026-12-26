@@ -6,7 +6,9 @@ NumPy similarity mathematics and SQLite persistence. Invoked as a JSON CLI by
 the Next.js API routes so that biometric data never leaves the server raw.
 
 Privacy notes:
-- Original photographs are never written to disk or the database.
+- Images are processed in memory; when the private Google integration is
+  configured, registration/verification photographs are archived in the
+  admin-only Google Drive and never exposed publicly.
 - Registered embeddings are stored as binary templates and are never returned.
 - Only derived, non-reversible computation trace values are returned to the UI.
 """
@@ -30,6 +32,8 @@ os.environ.setdefault("OPENCV_LOG_LEVEL", "SILENT")
 
 import cv2
 import numpy as np
+
+import google_sync
 
 BASE_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = BASE_DIR.parent
@@ -337,6 +341,14 @@ def encode_preview(aligned: np.ndarray) -> dict[str, Any]:
     }
 
 
+def encode_photo_jpeg(image: np.ndarray) -> bytes | None:
+    try:
+        ok, buffer = cv2.imencode(".jpg", image, [int(cv2.IMWRITE_JPEG_QUALITY), 88])
+        return buffer.tobytes() if ok else None
+    except Exception:
+        return None
+
+
 def generate_user_id(conn: sqlite3.Connection) -> str:
     for _ in range(20):
         candidate = f"FM-{''.join(secrets.choice(ALPHABET) for _ in range(4))}-{''.join(secrets.choice(ALPHABET) for _ in range(4))}"
@@ -455,6 +467,20 @@ def action_register(payload: dict[str, Any]) -> dict[str, Any]:
     finally:
         conn.close()
 
+    try:
+        google_sync.record_registration(
+            {
+                "user_id": user_id,
+                "name": name,
+                "age": age,
+                "created_at": created_at,
+            },
+            encode_photo_jpeg(image),
+            DB_PATH,
+        )
+    except Exception:
+        pass
+
     processing_ms = round((time.perf_counter() - started) * 1000, 2)
     return {
         "ok": True,
@@ -544,6 +570,21 @@ def action_verify(payload: dict[str, Any]) -> dict[str, Any]:
         conn.close()
         raise db_error(exc) from exc
     conn.close()
+
+    try:
+        google_sync.record_verification(
+            {
+                "user_id": user_id,
+                "name": str(user["name"]),
+                "created_at": created_at,
+                "status": "Success" if matched else "Failed",
+                "similarity": round(similarity, 6),
+            },
+            encode_photo_jpeg(image),
+            DB_PATH,
+        )
+    except Exception:
+        pass
 
     processing_ms = round((time.perf_counter() - started) * 1000, 2)
     return {

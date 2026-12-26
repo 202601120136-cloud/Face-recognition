@@ -67,6 +67,34 @@ satisfy it. In that case run the exact same `Dockerfile` on an India-region host
 
 The image is self-contained, so `docker build` / `docker run -e FACEMATH_DB_PATH=/data/facetmath.db -v facetmath:/data -p 3000:3000` works on all of them.
 
+## Private Google Sheets + Google Drive setup
+
+The server records registrations and verifications in a private spreadsheet and
+uploads photographs to private Drive folders owned by **dnyashwarinde2@gmail.com**.
+No credentials or Google links are sent to the browser and no admin page exists.
+
+1. In Google Cloud Console create an OAuth 2.0 **Web** client for the admin
+   account and add the scopes
+   `https://www.googleapis.com/auth/spreadsheets` and
+   `https://www.googleapis.com/auth/drive`.
+2. Authorise the admin account once and obtain a **refresh token** (for example
+   with the Google OAuth 2.0 Playground using your own client id/secret).
+3. In Railway → Variables add:
+   - `GOOGLE_CLIENT_ID`
+   - `GOOGLE_CLIENT_SECRET`
+   - `GOOGLE_REFRESH_TOKEN`
+   - optionally `GOOGLE_SHEETS_SPREADSHEET_ID` and `GOOGLE_DRIVE_FOLDER_ID`
+     (if omitted, a private spreadsheet with the sheets **Registered Users** and
+     **Verification History** and a private Drive folder **FACE MATH AI** are
+     created on first use).
+4. Successful records are appended to the matching sheet; photographs are stored
+   in Drive under `Registrations/<User ID>/` or `Verifications/<User ID>/` using
+   `UserID_YYYYMMDD-HHMMSS_<event>.jpg`. Only a private `gdrive:<fileId>`
+   reference is written into the sheet.
+5. If a Google request fails, the event is queued in SQLite (`google_sync_queue`)
+   and retried on the next registration/verification; face registration and
+   verification themselves never fail because of Google availability.
+
 ## Runtime requirements & caveats
 
 - **Memory:** allocate **at least 1 GB RAM**. The SFace recognizer (~37 MB) is

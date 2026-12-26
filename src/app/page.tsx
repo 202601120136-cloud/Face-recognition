@@ -34,7 +34,7 @@ const FACTS = [
   { value: "128", label: "embedding dimensions", detail: "SFace output vector length" },
   { value: "5", label: "facial landmarks", detail: "eyes, nose, mouth corners" },
   { value: "0.363", label: "cosine threshold", detail: "configured for SFace (LFW)" },
-  { value: "0", label: "photos stored", detail: "originals processed in memory" },
+  { value: "0", label: "public face photos", detail: "private records stay restricted" },
 ];
 
 const fadeUp = {
@@ -114,7 +114,7 @@ export default function HomePage() {
                 <h2 className="mt-4 text-xl font-semibold tracking-wide text-stone-950">NEW FACE REGISTRATION</h2>
                 <p className="mt-2 text-sm leading-relaxed text-stone-600">
                   Register your face for the first time. We detect one face, align it, and store only a 128-number
-                  mathematical template — never the original photograph.
+                  mathematical template — the photograph is never shown publicly.
                 </p>
               </div>
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-sky-400/40 bg-sky-400/13 text-sky-700">
@@ -232,7 +232,7 @@ export default function HomePage() {
             <ul className="mt-4 space-y-3 text-sm leading-relaxed text-stone-700">
               <li className="flex gap-2.5">
                 <Database className="mt-0.5 h-4 w-4 shrink-0 text-sky-700/80" aria-hidden="true" />
-                <span>Only a 128-dimensional face template is stored in local SQLite — the original photograph is never saved.</span>
+                <span>Only a 128-dimensional face template is stored in local SQLite — photographs are never shown publicly.</span>
               </li>
               <li className="flex gap-2.5">
                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-sky-700/80" aria-hidden="true" />

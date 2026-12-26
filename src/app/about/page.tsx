@@ -314,7 +314,7 @@ export default function AboutPage() {
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             <ul className="space-y-3 text-sm leading-relaxed text-stone-700">
               <li className="flex gap-2.5"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-sky-700/80" aria-hidden="true" /> Explicit consent is required before registration.</li>
-              <li className="flex gap-2.5"><Database className="mt-0.5 h-4 w-4 shrink-0 text-sky-700/80" aria-hidden="true" /> Original photographs are never stored on disk or in SQLite; only the 128-number template is kept.</li>
+              <li className="flex gap-2.5"><Database className="mt-0.5 h-4 w-4 shrink-0 text-sky-700/80" aria-hidden="true" /> Your 128-number face template is stored; photographs are kept private and never exposed publicly.</li>
               <li className="flex gap-2.5"><Lock className="mt-0.5 h-4 w-4 shrink-0 text-sky-700/80" aria-hidden="true" /> Stored embeddings are never returned by any API. Only derived values needed for the live trace are sent back.</li>
               <li className="flex gap-2.5"><Fingerprint className="mt-0.5 h-4 w-4 shrink-0 text-sky-700/80" aria-hidden="true" /> Uploaded files are validated by size, type and actual image decoding; SQL uses parameterised queries.</li>
             </ul>

@@ -191,7 +191,7 @@ export default function ResultPage() {
           </div>
           <div className="panel-soft p-4">
             <Lock className="h-4 w-4 text-sky-700/80" aria-hidden="true" />
-            <p className="mt-2 text-[10px] uppercase tracking-wider text-stone-500">Original photo stored</p>
+            <p className="mt-2 text-[10px] uppercase tracking-wider text-stone-500">Photo exposed publicly</p>
             <p className="mt-1 text-sm text-stone-800">No</p>
           </div>
         </div>

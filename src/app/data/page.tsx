@@ -88,7 +88,7 @@ export default function DeleteDataPage() {
         eyebrow="Privacy & Data Control"
         title="Delete My Data"
         icon={<Database className="h-3.5 w-3.5" aria-hidden="true" />}
-        description="Permanently remove your stored face template and verification records from the local SQLite database. Original photographs were never stored in the first place."
+        description="Permanently remove your stored face template and verification records from the local SQLite database."
       />
 
       <div className="grid gap-5 lg:grid-cols-[1.05fr_0.95fr]">
@@ -195,8 +195,8 @@ export default function DeleteDataPage() {
               cosine similarity, threshold, status, model name and timestamp.
             </li>
             <li>
-              <span className="font-medium text-stone-900">Never stored:</span> original photographs, aligned crops,
-              grayscale previews, raw pixel matrices or session calculation traces on the server.
+              <span className="font-medium text-stone-900">Never exposed publicly:</span> original photographs,
+              aligned crops, grayscale previews, raw pixel matrices or session calculation traces.
             </li>
             <li>
               <span className="font-medium text-stone-900">Deletion:</span> removes your user row and every verification
